@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casa</title>
+<meta name="theme-color" content="#F3F0EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0D0C" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="modulepreload" href="/js/main.js">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="Navegación"></aside>
+  <div class="main" id="main">
+    <header class="topbar" id="topbar"></header>
+    <div id="banners" aria-live="polite"></div>
+    <main id="view" tabindex="-1"></main>
+  </div>
+  <nav class="dock" id="dock" aria-label="Controles" hidden></nav>
+</div>
+
+<form class="auth" id="auth" hidden>
+  <h1>Acceso</h1>
+  <p>Este puente pide un token. Pégalo aquí una vez y quedará guardado en este dispositivo.</p>
+  <input id="token" type="password" autocomplete="off" aria-label="Token" required>
+  <button class="btn primary" type="submit">Guardar y entrar</button>
+</form>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript>Esta interfaz necesita JavaScript.</noscript>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

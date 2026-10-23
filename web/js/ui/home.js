@@ -1,0 +1,299 @@
+// Inicio: identidad de la casa, accesos a los cuartos, ambientes, luces encendidas,
+// controles de toda la casa y un resumen.
+
+import { el, icon } from "./dom.js";
+import { store, viewOf, canAct, isPending } from "../store.js";
+import { roomsOf, roomGroups, scenesOf, houseControlsOf, summarize, roomStatusText, roomIcon, greeting, canRead, canWrite, sourceName, isSound, isPlanOnly } from "../model.js";
+import { toggleLight, tvPower, houseLights, houseAudio, controllableLights } from "../commands.js";
+import { SceneButton, StatusIndicator } from "./misc.js";
+import { openSheet } from "./sheet.js";
+import { RoomList } from "./shell.js";
+import { CurtainControl, ShadeGroupControl } from "./curtains.js";
+import { LightControl } from "./lights.js";
+import { SoundPanel } from "./sound.js";
+
+const view = (d) => viewOf(store.devices.get(d.id) || d);
+
+/** Estado corto para el acceso rápido de un cuarto. */
+function tileStatus(sum) {
+  const parts = [];
+  if (sum.lightsKnown) parts.push(sum.lightsOn ? `${sum.lightsOn} ${sum.lightsOn === 1 ? "luz" : "luces"}` : "Apagado");
+  if (sum.moving) parts.push("Cortina en movimiento");
+  if (sum.audioOn) parts.push(sum.audioSource || "Sonido");
+  // Nada informa su estado: al menos decir qué hay, en vez de "Sin dispositivos".
+  if (!parts.length && sum.lights) parts.push(sum.lights === 1 ? "1 luz" : `${sum.lights} luces`);
+  if (!parts.length && sum.shades) parts.push(sum.shades === 1 ? "1 cortina" : `${sum.shades} cortinas`);
+  return parts.join(" · ") || "Sin dispositivos";
+}
+
+/** Acceso rápido a un cuarto: pequeño, y se ilumina según sus luces. */
+export function RoomTile(room, scope, { onOpen = null, note = null } = {}) {
+  const sub = el("span", { class: "sub" });
+  const body = [
+    el("span", { class: "glyph", "aria-hidden": "true" }, icon(roomIcon(room))),
+    el("span", { class: "text" }, el("span", { class: "name" }, room.name), sub)];
+  const tile = onOpen
+    ? el("button", { class: "room-tile", type: "button", "aria-haspopup": "dialog", onclick: onOpen }, ...body)
+    : el("a", { class: "room-tile", href: `#/room/${room.id}` }, ...body);
+  const lights = room.devices.filter((d) => d.type === "light");
+  const update = () => {
+    const sum = summarize(room.devices, view);
+    // Con dispositivos solo ubicados en el plano (sin joins) no hay estado que mostrar: "Sin conectar".
+    const text = !room.devices.length ? "Sin dispositivos" : room.devices.every(isPlanOnly) ? "Sin conectar" : tileStatus(sum);
+    const shown = note ? note(sum) : text;
+    sub.textContent = shown;
+    tile.setAttribute("aria-label", onOpen ? `${room.name}: ${shown}. Ver zonas` : `${room.name}: ${room.devices.length ? roomStatusText(sum) : text}. Abrir cuarto`);
+    // Más luces encendidas (y con más nivel) = el acceso se ve más iluminado.
+    const glow = lights.reduce((acc, d) => {
+      const st = view(d).state;
+      return acc + (st.on ? (typeof st.level === "number" ? Math.max(0.25, st.level / 100) : 1) : 0);
+    }, 0) / Math.max(1, lights.length);
+    tile.style.setProperty("--glow", glow.toFixed(2));
+    tile.dataset.lit = String(sum.lightsOn > 0);
+  };
+  room.devices.forEach((d) => scope.watch(d.id, update));
+  scope.watch("link", update);
+  update();
+  return tile;
+}
+
+function Stat(k, scope, compute) {
+  const v = el("span", { class: "v num" });
+  const node = el("div", { class: "stat" }, el("span", { class: "k" }, k), v);
+  const update = () => {
+    const { value, unit = "", lit = false } = compute();
+    v.replaceChildren(String(value), unit ? el("small", {}, unit) : "");
+    node.classList.toggle("lit", lit);
+  };
+  scope.watch("*", update);
+  scope.watch("link", update);
+  update();
+  return node;
+}
+
+/** Un grupo de "Encendido ahora" (luces o música) con su título, en una o dos filas que se desplazan de lado. */
+function ActiveGroup({ kind, title, maxRows }) {
+  const count = el("span", { class: "count" });
+  const rows = Array.from({ length: maxRows }, () => el("div", { class: "active-row" }));
+  const node = el("div", { class: `active-group ${kind}` },
+    el("h3", { class: "active-title" }, el("i", { class: `cat-dot ${kind}` }), title, count),
+    el("div", { class: "active-list" }, ...rows));
+  return {
+    node,
+    set(chips) {
+      node.hidden = chips.length === 0;
+      count.textContent = String(chips.length);
+      const per = Math.ceil(chips.length / maxRows) || 1;
+      rows.forEach((row, i) => {
+        row.replaceChildren(...chips.slice(i * per, (i + 1) * per));
+        row.hidden = row.childElementCount === 0;
+      });
+    },
+  };
+}
+
+/** Luces encendidas y música sonando, por separado, para apagarlas desde el inicio sin entrar al cuarto. */
+function ActiveNow(rooms, scope) {
+  const lights = ActiveGroup({ kind: "light", title: "Luces", maxRows: 2 });
+  const sound = ActiveGroup({ kind: "audio", title: "Sonido", maxRows: 1 });
+  const section = el("section", { class: "section", "aria-labelledby": "active-h" },
+    el("div", { class: "section-head" }, el("h2", { id: "active-h" }, "Encendido ahora")), lights.node, sound.node);
+
+  const KIND = {
+    light: { cls: "", turnOff: toggleLight, word: "encendida" },
+    audio: { cls: " audio-chip", turnOff: (d) => tvPower(d), word: "sonando", icon: "volume" },
+    tv: { cls: " audio-chip", turnOff: (d) => tvPower(d), word: "sonando", icon: "volume" },
+  };
+  function chip(r, d) {
+    const k = KIND[d.type];
+    const writable = canWrite(d, "onOff");
+    const extra = d.type === "light" ? "" : sourceName(d, view(d).state);
+    const label = `${r.name} · ${d.name}${extra ? ` · ${extra}` : ""}`;
+    return el(writable ? "button" : "span", {
+      class: `btn lit-chip${k.cls}`, type: writable ? "button" : null,
+      "aria-label": `${label}, ${k.word}.${writable ? " Toca para apagar" : ""}`,
+      onclick: writable ? () => k.turnOff(store.devices.get(d.id)) : null,
+      disabled: writable && !canAct(),
+      dataset: { pending: String(isPending(d.id)) },
+    }, k.icon ? icon(k.icon, "sm") : el("i", { class: "bulb-dot", "aria-hidden": "true" }), label, writable ? icon("power", "sm") : null);
+  }
+
+  const update = () => {
+    // Estado confirmado: el elemento sigue (pendiente) hasta que la casa confirma que se apagó.
+    const on = (match) => rooms.flatMap((r) => r.devices
+      .filter((d) => match(d) && canRead(d, "onOff") && view(d).confirmed.on)
+      .map((d) => chip(r, d)));
+    const l = on((d) => d.type === "light");
+    const m = on(isSound);
+    lights.set(l);
+    sound.set(m);
+    section.hidden = l.length + m.length === 0;
+  };
+  scope.watch("*", update);
+  scope.watch("link", update);
+  update();
+  return section;
+}
+
+/** Tarjeta para toda la casa: icono, nombre, estado y acciones. */
+function HouseCard({ iconName, tone, name, scope, watchIds, render }) {
+  const stateText = el("span", { class: "state" });
+  const glyph = el("span", { class: "bulb", "aria-hidden": "true" }, icon(iconName));
+  const actions = el("div", { class: "row" });
+  const note = el("p", { class: "note" });
+  const card = el("article", { class: `card house-card ${tone}`, "aria-label": name },
+    el("div", { class: "card-head" }, glyph, el("div", { class: "text" }, el("span", { class: "name" }, name), stateText)),
+    actions, note);
+  const update = () => {
+    const out = render();
+    stateText.textContent = out.state;
+    card.dataset.on = String(out.active);
+    actions.replaceChildren(...out.actions);
+    note.textContent = out.note || "";
+    note.hidden = !out.note;
+  };
+  watchIds.forEach((id) => scope.watch(id, update));
+  scope.watch("link", update);
+  update();
+  return card;
+}
+
+function HouseLightsControl(all, scope) {
+  const lights = all.filter((d) => d.type === "light");
+  const ctl = controllableLights(lights);
+  if (!ctl.length) return null;
+  return HouseCard({
+    iconName: "bulb", tone: "lights", name: "Todas las luces", scope, watchIds: lights.map((d) => d.id),
+    render() {
+      const known = lights.filter((d) => canRead(d, "onOff"));
+      const on = known.filter((d) => view(d).state.on).length;
+      const states = ctl.map((d) => Boolean(view(d).state.on));
+      return {
+        active: on > 0,
+        state: on ? `${on} de ${known.length} encendidas` : "Todas apagadas",
+        actions: [
+          el("button", { class: "btn", type: "button", disabled: !canAct() || states.every(Boolean), onclick: () => houseLights(true) }, icon("bulb", "sm"), "Encender todas"),
+          el("button", { class: "btn", type: "button", disabled: !canAct() || !states.some(Boolean), onclick: () => houseLights(false) }, icon("power", "sm"), "Apagar todas"),
+        ],
+        note: lights.length > ctl.length ? `${lights.length - ctl.length} no se pueden mandar desde aquí y quedan como están.` : "",
+      };
+    },
+  });
+}
+
+function HouseAudioControl(all, scope) {
+  const zones = all.filter(isSound);
+  const power = zones.filter((d) => canWrite(d, "onOff") && canRead(d, "onOff"));
+  const mute = zones.filter((d) => canWrite(d, "mute") && canRead(d, "mute"));
+  if (!power.length && !mute.length) return null;
+  return HouseCard({
+    iconName: "speaker", tone: "audio", name: "Todo el sonido", scope, watchIds: zones.map((d) => d.id),
+    render() {
+      const playing = zones.filter((d) => canRead(d, "onOff") && view(d).state.on);
+      const audible = mute.filter((d) => !view(d).state.muted && (!canRead(d, "onOff") || view(d).state.on));
+      const anyMuted = mute.some((d) => view(d).state.muted);
+      const actions = [];
+      if (power.length) {
+        actions.push(el("button", { class: "btn", type: "button", disabled: !canAct() || !power.some((d) => view(d).state.on), onclick: () => houseAudio("off") }, icon("power", "sm"), "Apagar todo"));
+      }
+      if (mute.length) {
+        actions.push(audible.length || !anyMuted
+          ? el("button", { class: "btn", type: "button", disabled: !canAct() || !audible.length, onclick: () => houseAudio("mute") }, icon("mute", "sm"), "Silenciar todo")
+          : el("button", { class: "btn", type: "button", disabled: !canAct(), onclick: () => houseAudio("unmute") }, icon("volume", "sm"), "Activar sonido"));
+      }
+      return {
+        active: playing.length > 0,
+        state: playing.length ? `${playing.length} de ${zones.length} ${zones.length === 1 ? "cuarto sonando" : "cuartos sonando"}` : "Todo apagado",
+        actions,
+      };
+    },
+  });
+}
+
+/** Las zonas agrupadas en "Otros", en una hoja para entrar a cualquiera con el pulgar. */
+function OthersSheet(rooms) {
+  openSheet({ title: "Otros", subtitle: `${rooms.length} zonas`, build: (content, scope) => content.append(RoomList(rooms, scope)) });
+}
+
+/** Tarjeta "Otros": junta todos los dispositivos de las zonas agrupadas para mostrar su estado. */
+function OthersTile(rooms, scope) {
+  const group = { name: "Otros", icon: "rooms", devices: rooms.flatMap((r) => r.devices) };
+  const note = (sum) => (sum.lightsOn ? `${sum.lightsOn} ${sum.lightsOn === 1 ? "luz encendida" : "luces encendidas"}` : `${rooms.length} zonas`);
+  return RoomTile(group, scope, { onOpen: () => OthersSheet(rooms), note });
+}
+
+export function HomeOverview(scope) {
+  const house = store.house;
+  const rooms = roomsOf(house);
+  const { main, others } = roomGroups(house);
+  const scenes = scenesOf(house);
+  const general = houseControlsOf(house);
+  const all = rooms.flatMap((r) => r.devices);
+
+  const hero = el("header", { class: "hero" },
+    el("p", { class: "greet" }, greeting()),
+    el("h1", {}, house.name),
+    el("div", { class: "line" }, StatusIndicator(scope), house.demo ? el("span", { class: "badge-demo" }, "DEMO · datos simulados") : null));
+
+  const sum0 = summarize(all, view);
+  const stats = el("div", { class: "stat-row" });
+  if (sum0.lights) {
+    stats.append(Stat("Luces encendidas", scope, () => {
+      const s = summarize(all, view);
+      return { value: s.lightsKnown ? s.lightsOn : "—", unit: s.lightsKnown ? ` de ${s.lightsKnown}` : "", lit: s.lightsOn > 0 };
+    }));
+  }
+  if (sum0.shades) stats.append(Stat("Cortinas", scope, () => {
+    const s = summarize(all, view);
+    return { value: s.moving || s.shades, unit: s.moving ? " moviéndose" : "" };
+  }));
+  if (sum0.audio) stats.append(Stat("Audio activo", scope, () => {
+    const s = summarize(all, view);
+    return { value: s.audioOn, unit: ` de ${s.audio}` };
+  }));
+  for (const d of all.filter((x) => x.type === "sensor").slice(0, 2)) {
+    stats.append(Stat(`${d.name} · ${d.room}`, scope, () => {
+      const value = view(d).state.value;
+      return typeof value === "number"
+        ? { value: value.toLocaleString("es-CO", { minimumFractionDigits: 1, maximumFractionDigits: 1 }), unit: d.unit ? ` ${d.unit}` : "" }
+        : { value: String(value ?? "—") };
+    }));
+  }
+
+  const out = el("div", { class: "view home" }, hero);
+
+  // Lo más usado primero: entrar a un cuarto.
+  out.append(el("section", { class: "section", "aria-labelledby": "rooms-h" },
+    el("div", { class: "section-head" }, el("h2", { id: "rooms-h" }, "Zonas"), el("span", { class: "count" }, `${rooms.length}`)),
+    rooms.length
+      ? el("nav", { class: "room-tiles", "aria-label": "Zonas" }, ...main.map((r) => RoomTile(r, scope)), others.length ? OthersTile(others, scope) : null)
+      : el("div", { class: "empty" }, el("b", {}, "Todavía no hay cuartos"), "Agrega dispositivos con su 'room' en la configuración del puente.")));
+
+  if (scenes.length) {
+    out.append(el("section", { class: "section", "aria-labelledby": "scenes-h" },
+      el("div", { class: "section-head" }, el("h2", { id: "scenes-h" }, "Ambientes"), el("span", { class: "count" }, `${scenes.length}`)),
+      el("div", { class: "scenes" }, ...scenes.map((s) => SceneButton(s, scope)))));
+  }
+
+  out.append(ActiveNow(rooms, scope));
+
+  const grid = el("div", { class: "grid" }, HouseLightsControl(all, scope), HouseAudioControl(all, scope));
+  for (const d of general) {
+    // Un grupo de cortinas no se dibuja como ventana: cada una está en su propia posición.
+    if (d.type === "shade") grid.append(d.members?.length ? ShadeGroupControl(d, scope) : CurtainControl(d, scope));
+    else if (d.type === "light") grid.append(LightControl(d, scope));
+    else if (isSound(d)) grid.append(SoundPanel(d, scope));
+  }
+  if (grid.childElementCount) {
+    out.append(el("section", { class: "section", "aria-labelledby": "general-h", "aria-describedby": "general-d" },
+      el("div", { class: "section-head" }, el("h2", { id: "general-h" }, "Toda la casa")),
+      el("p", { id: "general-d", class: "section-sub" }, "Controles que actúan sobre varios cuartos a la vez."),
+      grid));
+  }
+
+  if (stats.childElementCount) {
+    out.append(el("section", { class: "section", "aria-labelledby": "stats-h" },
+      el("div", { class: "section-head" }, el("h2", { id: "stats-h" }, "Resumen")), stats));
+  }
+  return out;
+}

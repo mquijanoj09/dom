@@ -1,0 +1,17 @@
+# Entorno y caches
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Configuración real de la casa (domicilio, IP, nombres): no se sube
+house.real*.json
+
+# Volcados de depuración (IP del procesador, tráfico CIP)
+estado.json
+estado.log
+*.log
+
+# Secretos
+.env
+.env.*

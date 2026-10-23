@@ -1,0 +1,2 @@
+aiohttp>=3.9
+pycrestron-cip>=0.1.2

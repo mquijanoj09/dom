@@ -1,0 +1,408 @@
+{
+  "name": "Casa",
+  "notes": "Casa de ejemplo para la demo. Los joins son inventados. El plano de la Sala también es inventado: solo muestra cómo se ve un cuarto con plano.",
+  "processor": {
+    "host": "192.168.1.100",
+    "ip_id": "0x04",
+    "port": 41794
+  },
+  "rooms": [
+    {
+      "name": "Sala",
+      "icon": "sofa",
+      "plan": {
+        "width": 6.4,
+        "height": 4.8,
+        "outline": [
+          [0, 0],
+          [6.4, 0],
+          [6.4, 3.2],
+          [4.6, 3.2],
+          [4.6, 4.8],
+          [0, 4.8]
+        ]
+      }
+    },
+    {
+      "name": "Cocina",
+      "icon": "kitchen"
+    },
+    {
+      "name": "Alcoba",
+      "icon": "bed"
+    }
+  ],
+  "devices": [
+    {
+      "id": "bienvenida",
+      "name": "Bienvenida",
+      "type": "scene",
+      "press": 201,
+      "feedback": 211
+    },
+    {
+      "id": "cine",
+      "name": "Cine",
+      "type": "scene",
+      "press": 202,
+      "feedback": 212
+    },
+    {
+      "id": "noche",
+      "name": "Buenas noches",
+      "type": "scene",
+      "press": 203,
+      "feedback": 213
+    },
+    {
+      "id": "sala-pelicula",
+      "name": "Película",
+      "room": "Sala",
+      "type": "scene",
+      "press": 221,
+      "feedback": 231
+    },
+    {
+      "id": "sala-visita",
+      "name": "Visita",
+      "room": "Sala",
+      "type": "scene",
+      "press": 222,
+      "feedback": 232
+    },
+    {
+      "id": "cocina-cocinar",
+      "name": "Cocinar",
+      "room": "Cocina",
+      "type": "scene",
+      "press": 223,
+      "feedback": 233
+    },
+    {
+      "id": "alcoba-leer",
+      "name": "Leer",
+      "room": "Alcoba",
+      "type": "scene",
+      "press": 224,
+      "feedback": 234
+    },
+    {
+      "id": "alcoba-dormir",
+      "name": "Dormir",
+      "room": "Alcoba",
+      "type": "scene",
+      "press": 225,
+      "feedback": 235
+    },
+    {
+      "id": "sala-luz",
+      "name": "Luz principal",
+      "room": "Sala",
+      "type": "light",
+      "press": 101,
+      "feedback": 1,
+      "tone": "warm",
+      "plan": {
+        "x": 2.6,
+        "y": 2.2
+      }
+    },
+    {
+      "id": "sala-lampara",
+      "name": "Lámpara",
+      "room": "Sala",
+      "type": "light",
+      "press": 102,
+      "feedback": 2,
+      "tone": "warm",
+      "plan": {
+        "x": 0.7,
+        "y": 4.1
+      }
+    },
+    {
+      "id": "sala-pie",
+      "name": "Lámpara de pie",
+      "room": "Sala",
+      "type": "light",
+      "press": 103,
+      "feedback": 3,
+      "level": 43,
+      "level_set": 43,
+      "tone": "warm",
+      "plan": {
+        "x": 5.7,
+        "y": 0.6
+      }
+    },
+    {
+      "id": "sala-cortina",
+      "name": "Cortina",
+      "room": "Sala",
+      "type": "shade",
+      "style": "drape",
+      "up": 301,
+      "down": 302,
+      "stop": 303,
+      "position": 351,
+      "position_set": 351,
+      "travel_s": 8,
+      "plan": {
+        "x": 3.2,
+        "y": 0.1
+      }
+    },
+    {
+      "id": "sala-sonido",
+      "name": "Sonido",
+      "room": "Sala",
+      "type": "tv",
+      "power": 501,
+      "power_feedback": 501,
+      "volume": 502,
+      "volume_set": 502,
+      "volume_up": 503,
+      "volume_down": 504,
+      "mute": 505,
+      "mute_feedback": 505,
+      "channel_up": 506,
+      "channel_down": 507,
+      "channel": 501,
+      "source_name": 502,
+      "title": 503,
+      "artist": 504,
+      "album": 505,
+      "digits": [510, 511, 512, 513, 514, 515, 516, 517, 518, 519],
+      "keys": {
+        "up": 520,
+        "down": 521,
+        "left": 522,
+        "right": 523,
+        "ok": 524,
+        "back": 525,
+        "home": 526,
+        "menu": 527,
+        "play": 528,
+        "pause": 529,
+        "rewind": 530,
+        "forward": 531
+      },
+      "sources": [
+        {
+          "name": "Apple TV",
+          "id": "appletv",
+          "press": 541,
+          "feedback": 541
+        },
+        {
+          "name": "PS5",
+          "id": "ps5",
+          "press": 542,
+          "feedback": 542
+        },
+        {
+          "name": "TV",
+          "id": "tv",
+          "press": 543,
+          "feedback": 543,
+          "remote": true
+        }
+      ],
+      "speakers": [
+        {
+          "x": 1.7,
+          "y": 1.5
+        },
+        {
+          "x": 4.0,
+          "y": 1.5
+        }
+      ]
+    },
+    {
+      "id": "sala-temp",
+      "name": "Temperatura",
+      "room": "Sala",
+      "type": "sensor",
+      "analog": 361,
+      "scale": 0.1,
+      "unit": "°C"
+    },
+    {
+      "id": "cocina-luz",
+      "name": "Luz",
+      "room": "Cocina",
+      "type": "light",
+      "press": 111,
+      "feedback": 11,
+      "tone": "neutral"
+    },
+    {
+      "id": "cocina-barra",
+      "name": "Barra",
+      "room": "Cocina",
+      "type": "light",
+      "press": 112,
+      "feedback": 12,
+      "tone": "white"
+    },
+    {
+      "id": "cocina-sonido",
+      "name": "Sonido",
+      "room": "Cocina",
+      "type": "tv",
+      "power": 601,
+      "power_feedback": 601,
+      "volume": 602,
+      "volume_set": 602,
+      "volume_up": 603,
+      "volume_down": 604,
+      "mute": 605,
+      "mute_feedback": 605,
+      "channel_up": 606,
+      "channel_down": 607,
+      "channel": 601,
+      "source_name": 602,
+      "title": 603,
+      "artist": 604,
+      "album": 605,
+      "digits": [610, 611, 612, 613, 614, 615, 616, 617, 618, 619],
+      "keys": {
+        "up": 620,
+        "down": 621,
+        "left": 622,
+        "right": 623,
+        "ok": 624,
+        "back": 625,
+        "home": 626,
+        "menu": 627,
+        "play": 628,
+        "pause": 629,
+        "rewind": 630,
+        "forward": 631
+      },
+      "sources": [
+        {
+          "name": "Apple TV",
+          "id": "appletv",
+          "press": 641,
+          "feedback": 641
+        },
+        {
+          "name": "PS5",
+          "id": "ps5",
+          "press": 642,
+          "feedback": 642
+        },
+        {
+          "name": "TV",
+          "id": "tv",
+          "press": 643,
+          "feedback": 643,
+          "remote": true
+        }
+      ]
+    },
+    {
+      "id": "alcoba-luz",
+      "name": "Luz",
+      "room": "Alcoba",
+      "type": "light",
+      "press": 121,
+      "feedback": 21,
+      "tone": "warm"
+    },
+    {
+      "id": "alcoba-lectura",
+      "name": "Lectura",
+      "room": "Alcoba",
+      "type": "light",
+      "press": 122,
+      "feedback": 22,
+      "level": 44,
+      "level_set": 44,
+      "cct": 45,
+      "cct_set": 45,
+      "cct_min": 2700,
+      "cct_max": 6500
+    },
+    {
+      "id": "alcoba-sonido",
+      "name": "Sonido",
+      "room": "Alcoba",
+      "type": "tv",
+      "power": 701,
+      "power_feedback": 701,
+      "volume": 702,
+      "volume_set": 702,
+      "volume_up": 703,
+      "volume_down": 704,
+      "mute": 705,
+      "mute_feedback": 705,
+      "channel_up": 706,
+      "channel_down": 707,
+      "channel": 701,
+      "source_name": 702,
+      "title": 703,
+      "artist": 704,
+      "album": 705,
+      "digits": [710, 711, 712, 713, 714, 715, 716, 717, 718, 719],
+      "keys": {
+        "up": 720,
+        "down": 721,
+        "left": 722,
+        "right": 723,
+        "ok": 724,
+        "back": 725,
+        "home": 726,
+        "menu": 727,
+        "play": 728,
+        "pause": 729,
+        "rewind": 730,
+        "forward": 731
+      },
+      "sources": [
+        {
+          "name": "Apple TV",
+          "id": "appletv",
+          "press": 741,
+          "feedback": 741
+        },
+        {
+          "name": "PS5",
+          "id": "ps5",
+          "press": 742,
+          "feedback": 742
+        },
+        {
+          "name": "TV",
+          "id": "tv",
+          "press": 743,
+          "feedback": 743,
+          "remote": true
+        }
+      ]
+    },
+    {
+      "id": "alcoba-cortina",
+      "name": "Cortina",
+      "room": "Alcoba",
+      "type": "shade",
+      "up": 311,
+      "down": 312,
+      "travel_s": 6
+    },
+    {
+      "id": "todas-cortinas",
+      "name": "Todas las cortinas",
+      "room": "General",
+      "scope": "house",
+      "type": "shade",
+      "members": ["sala-cortina", "alcoba-cortina"],
+      "up": 321,
+      "down": 322,
+      "stop": 323,
+      "travel_s": 8
+    }
+  ]
+}
