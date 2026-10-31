@@ -13,6 +13,7 @@ import { SensorReading, SceneButton } from "./misc.js";
 import { RoomVisualizer2D } from "./visualizer.js";
 import { SoundPanel } from "./sound.js";
 import { ZonesSheet } from "./shell.js";
+import { navigate } from "../nav.js";
 
 const view = (d) => viewOf(store.devices.get(d.id) || d);
 
@@ -167,8 +168,10 @@ function CategoryFilter(room, categories, onChange) {
   let current = chosenFilter.get(room.id);
   if (!options.some((o) => o.key === current)) current = "all";
   // Solo iconos: caben todos sin desplazarse. El elegido muestra su nombre.
+  // Tocar "Todo" cuando ya está elegido vuelve al inicio, como tocar otra vez la pestaña activa en una app.
+  const press = (key) => (key === "all" && current === "all" ? navigate("#/") : select(key));
   const buttons = options.map((o) => el("button", {
-    type: "button", class: `filter ${o.key}`, onclick: () => select(o.key), "aria-label": o.short, title: o.short,
+    type: "button", class: `filter ${o.key}`, onclick: () => press(o.key), "aria-label": o.short, title: o.short,
   }, icon(o.icon), el("span", { class: "lbl" }, o.short)));
   function select(key) {
     current = key;

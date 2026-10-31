@@ -119,9 +119,10 @@ svg { display: block; }
   padding: 0 max(var(--gutter), env(safe-area-inset-right)) calc(var(--s7) + env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
 }
 .app.has-dock .main { padding-bottom: calc(var(--dock-h) + 40px + env(safe-area-inset-bottom)); }
-.view { max-width: 1240px; margin: 0 auto; animation: view-in var(--d-slow) var(--ease) both; }
+/* Cambio de vista: solo un fundido corto. Sin desplazamiento vertical, que se leía como un brinco. */
+.view { max-width: 1240px; margin: 0 auto; animation: view-in var(--d) var(--ease) both; }
 #view:focus { outline: none; }
-@keyframes view-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes view-in { from { opacity: 0; } }
 
 /* barra superior (móvil y tableta) */
 .topbar {
@@ -191,7 +192,8 @@ svg { display: block; }
    Al bajar se achica un poco y al subir vuelve a su tamaño; ver .compact en main.js. */
 .dock {
   position: fixed; z-index: 30; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom));
-  width: fit-content; min-width: 148px; max-width: min(calc(100% - 2 * max(var(--gutter), env(safe-area-inset-left))), 400px);
+  /* Ancho fijo (~80% de la pantalla): igual en todos los cuartos, así no cambia de tamaño al pasar de zona. */
+  width: min(80vw, 560px); max-width: calc(100% - 2 * max(var(--gutter), env(safe-area-inset-left)));
   padding: 5px; border-radius: var(--r-pill);
   background: rgba(22, 21, 20, .82); color: #F5F1EA;
   -webkit-backdrop-filter: saturate(1.8) blur(24px); backdrop-filter: saturate(1.8) blur(24px);
@@ -200,6 +202,8 @@ svg { display: block; }
   transition: transform var(--d-slow) var(--ease-spring), padding var(--d-slow) var(--ease);
 }
 .dock.compact { transform: translateX(-50%) scale(.86); }
+.dock.entering { animation: dock-in var(--d-slow) var(--ease) backwards; }
+@keyframes dock-in { from { opacity: 0; transform: translateX(-50%) translateY(16px); } }
 .dock .dock-row { display: flex; align-items: center; }
 .dock .filters { flex: 1 1 auto; display: flex; gap: 0; margin: 0; padding: 0; overflow: visible; }
 .dock .sep { flex: none; width: 1px; height: 28px; margin: 0 4px; background: rgba(255, 255, 255, .16); }
@@ -233,8 +237,10 @@ svg { display: block; }
 .cat-dot.tv { background: var(--tv); }
 .cat-dot.other { background: var(--ink-3); }
 
+/* El aviso vive fuera de la vista y solo se anima cuando cambia su contenido, no al navegar. */
 .banner {
-  display: flex; gap: var(--s3); align-items: flex-start; margin: var(--s4) 0 0; padding: var(--s4);
+  max-width: 1240px; animation: fade-in var(--d) var(--ease) both;
+  display: flex; gap: var(--s3); align-items: flex-start; margin: var(--s4) auto 0; padding: var(--s4);
   border-radius: var(--r-md); background: var(--surface); box-shadow: var(--sh-1); font-size: var(--t-sm); color: var(--ink-2);
 }
 .banner b { display: block; color: var(--ink); font-weight: 650; margin-bottom: 2px; }
@@ -962,3 +968,32 @@ svg { display: block; }
   .ov-actions { width: 100%; }
   .ov-actions .btn { flex: 1; }
 }
+
+/* ------------------------------------------------------------------ pantalla de carga
+   El foco se enciende, irradia y aparece el nombre; al conectar, la pantalla se desvanece sobre la app.
+   Mismo color de fondo que el arranque de iOS (background_color del manifest), así no hay salto. */
+.splash {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 6px;
+  background: #141D27; color: #F5F1EA;
+}
+.no-splash .splash { display: none; }
+.splash .logo { width: 148px; height: 148px; overflow: visible; }
+.splash .logo * { transform-box: fill-box; transform-origin: center; }
+.splash .bulb { fill: #FFC757; transform-origin: 50% 40%; animation: splash-pop 620ms var(--ease-spring) both, splash-light 520ms var(--ease) 260ms backwards; }
+.splash .rings circle { fill: #FFC757; opacity: 0; animation: splash-ring 1.8s var(--ease) infinite; }
+.splash .rings circle:nth-child(1) { animation-delay: 700ms; }
+.splash .rings circle:nth-child(2) { animation-delay: 560ms; }
+.splash .rings circle:nth-child(3) { animation-delay: 420ms; }
+.splash .name { margin: 0; font: 700 38px/1 var(--font-display); letter-spacing: -.03em; animation: splash-name 560ms var(--ease) 380ms both; }
+.splash.out { animation: splash-out 380ms var(--ease) both; pointer-events: none; }
+@keyframes splash-pop { from { opacity: 0; transform: scale(.55); } }
+@keyframes splash-light { from { fill: #4A4334; } }
+@keyframes splash-ring { 0% { opacity: 0; transform: scale(.85); } 30% { opacity: .16; } 100% { opacity: 0; transform: scale(1.18); } }
+@keyframes splash-name { from { opacity: 0; transform: translateY(10px); } }
+@keyframes splash-out { to { opacity: 0; transform: scale(1.04); } }
+
+/* Cambio de pantalla con View Transitions: fundido cruzado corto. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 220ms; animation-timing-function: var(--ease); }
+
+/* Con el dedo no se pinta el anillo de foco (ver data-input en main.js). */
+[data-input="pointer"] :focus-visible { outline: none; }

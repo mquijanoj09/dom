@@ -33,10 +33,11 @@ export function openSheet({ title, subtitle = "", build }) {
   enableSwipe(dlg, [grab, head]);
 }
 
-export function closeSheet() {
+/** immediate: cierra sin animación (al cambiar de pantalla, el fundido de la vista ya lo cubre). */
+export function closeSheet({ immediate = false } = {}) {
   const dlg = dialog();
   if (!dlg.open) return;
-  if (reducedMotion()) return finish(dlg);
+  if (immediate || reducedMotion()) return finish(dlg);
   dlg.classList.add("closing");
   dlg.addEventListener("animationend", () => finish(dlg), { once: true });
 }

@@ -158,9 +158,16 @@ async def check_demo(browser, base: str) -> None:
     await expect(page.locator("#sheet").get_by_text("Temperatura de color")).to_be_visible()
     await page.keyboard.press("Escape")
 
+    # Desde otro filtro, "Todo" vuelve al resumen; tocarlo otra vez, ya elegido, lleva al inicio.
+    await page.locator(".filter.all").click()
+    await expect(page.locator(".filter.all")).to_have_attribute("aria-pressed", "true")
+    await expect(page).to_have_url(re.compile(r"#/room/alcoba$"))
+    await page.locator(".filter.all").click()
+    await expect(page).to_have_url(re.compile(r"#/$"))
+    await expect(page.locator(".room-tile").first).to_be_visible()
+
     # Ambientes propios del cuarto y "Encender todo" en "Todo".
     await page.goto(base + "/#/room/alcoba")
-    await page.locator(".filter.all").click()
     await expect(page.locator(".viz")).to_be_visible()
     assert await page.locator(".ov-scenes .scene .name").all_inner_texts() == ["Leer", "Dormir"]
     await page.locator(".ov-scenes .scene", has_text="Leer").click()
@@ -170,7 +177,6 @@ async def check_demo(browser, base: str) -> None:
 
     # "Todo" > Apagar todo: luces, música y TV del cuarto.
     await page.goto(base + "/#/room/sala")
-    await page.locator(".filter.all").click()
     overview = page.locator(".overview")
     await overview.get_by_role("button", name="Encender las luces de Sala").click()
     await expect(overview.locator(".ov-state")).to_contain_text("luces", timeout=4000)

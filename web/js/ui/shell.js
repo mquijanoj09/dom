@@ -3,11 +3,11 @@
 // El dock inferior no se arma aquí: lo llena cada vista con sus propios controles (p. ej. los filtros del cuarto).
 
 import { el, svg, icon } from "./dom.js";
-import { store, viewOf, linkReady } from "../store.js";
+import { store, watch, viewOf, linkReady } from "../store.js";
 import { roomsOf, roomGroups, roomIcon, canRead } from "../model.js";
 import { token } from "../api.js";
 import { StatusIndicator } from "./misc.js";
-import { openSheet, closeSheet } from "./sheet.js";
+import { openSheet } from "./sheet.js";
 
 const view = (d) => viewOf(store.devices.get(d.id) || d);
 const litCount = (room) => room.devices.filter((d) => d.type === "light" && canRead(d, "onOff") && view(d).state.on).length;
@@ -80,7 +80,7 @@ export function RoomList(rooms, scope, currentId = null) {
     };
     r.devices.forEach((d) => scope.watch(d.id, update));
     update();
-    return el("a", { href: `#/room/${r.id}`, "aria-current": r.id === currentId ? "page" : null, onclick: () => closeSheet() },
+    return el("a", { href: `#/room/${r.id}`, "aria-current": r.id === currentId ? "page" : null },
       el("span", { class: "glyph", "aria-hidden": "true" }, icon(roomIcon(r))),
       el("span", { class: "t" }, r.name), state, icon("chevron", "sm"));
   }));
@@ -99,30 +99,51 @@ export function ZonesSheet(currentId) {
   });
 }
 
-/** Avisos claros cuando algo impide controlar la casa. */
-export function Banners(scope, route) {
+/**
+ * Avisos claros cuando algo impide controlar la casa. Se crea una sola vez y sobrevive a la navegación:
+ * así no vuelve a aparecer en cada cambio de zona. Los avisos de conexión esperan un momento antes de
+ * mostrarse, para que una reconexión corta (al volver de segundo plano, por ejemplo) no haga parpadear la pantalla.
+ */
+export function Banners() {
   const box = el("div");
-  const update = () => {
+  let route = { mode: "2d", room: null };
+  let shown = "";
+  let timer = null;
+  const pick = () => {
     const h = store.house;
-    let b = null;
     if (!store.bridgeUp) {
-      b = ["bad", "offline", "Sin conexión con el puente", "Revisa que el puente esté encendido y que este dispositivo esté en la red de la casa o conectado por VPN. Lo que ves es el último estado conocido."];
+      return ["bad", "offline", "Sin conexión con el puente", "Revisa que el puente esté encendido y que este dispositivo esté en la red de la casa o conectado por VPN. Lo que ves es el último estado conocido.", true];
     } else if (h && h.link.state === "error") {
-      b = ["bad", "alert", "El puente no logra hablar con el procesador", h.link.detail || "Vuelve a intentarlo en unos segundos."];
+      return ["bad", "alert", "El puente no logra hablar con el procesador", h.link.detail || "Vuelve a intentarlo en unos segundos."];
     } else if (h && !linkReady()) {
-      b = ["warn", "info", "Conectando con la casa", "Los estados pueden estar desactualizados hasta que termine la conexión."];
+      return ["warn", "info", "Conectando con la casa", "Los estados pueden estar desactualizados hasta que termine la conexión.", true];
     } else if (h?.read_only) {
-      b = ["info", "lock", "Modo solo lectura", "Puedes ver el estado de la casa, pero las órdenes no se envían."];
+      return ["info", "lock", "Modo solo lectura", "Puedes ver el estado de la casa, pero las órdenes no se envían."];
     } else if (h?.demo && route.mode === "2d" && !route.room) {
       // En los demás cuartos la insignia DEMO de la barra superior y la lateral lo sigue indicando.
-      b = ["info", "info", "Modo demo", "Esta es una casa simulada. Ningún estado viene de dispositivos reales."];
+      return ["info", "info", "Modo demo", "Esta es una casa simulada. Ningún estado viene de dispositivos reales."];
     }
-    box.replaceChildren(b ? el("div", { class: "banner view", dataset: { tone: b[0] }, role: b[0] === "bad" ? "alert" : null },
+    return null;
+  };
+  const show = (b) => {
+    const key = b ? b[2] : "";
+    if (key === shown) return; // el mismo aviso no se vuelve a dibujar ni a animar
+    shown = key;
+    box.replaceChildren(b ? el("div", { class: "banner", dataset: { tone: b[0] }, role: b[0] === "bad" ? "alert" : null },
       icon(b[1]), el("div", {}, el("b", {}, b[2]), b[3])) : "");
   };
-  scope.watch("link", update);
+  const update = () => {
+    const b = pick();
+    clearTimeout(timer);
+    if (b?.[4] && shown !== b[2]) timer = setTimeout(() => show(pick()), 1500);
+    else show(b);
+  };
+  watch("link", update);
   update();
-  return box;
+  return {
+    el: box,
+    setRoute(r) { route = r; update(); },
+  };
 }
 
 /** Vista del modo 3D. Solo una presentación: no hay nada de 3D implementado todavía. */

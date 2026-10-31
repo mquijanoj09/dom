@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Casa</title>
+<title>Dom</title>
+<meta name="apple-mobile-web-app-title" content="Dom">
 <meta name="theme-color" content="#F3F0EA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E0D0C" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,8 +15,28 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/app.css">
 <link rel="modulepreload" href="/js/main.js">
+<script>
+  // La pantalla de carga sale una vez por sesión: si iOS recarga la app, no vuelve a aparecer.
+  try { if (sessionStorage.getItem("dom-splash")) document.documentElement.classList.add("no-splash"); } catch (e) {}
+</script>
 </head>
 <body>
+<div class="splash" id="splash" aria-hidden="true">
+  <svg class="logo" viewBox="0 0 512 512">
+    <g class="rings">
+      <circle cx="256" cy="215" r="152"/>
+      <circle cx="256" cy="215" r="138"/>
+      <circle cx="256" cy="215" r="124"/>
+    </g>
+    <g class="bulb">
+      <circle cx="256" cy="215" r="102"/>
+      <rect x="205" y="282" width="102" height="50" rx="12"/>
+      <rect x="210" y="346" width="92" height="13" rx="6.5"/>
+      <rect x="222" y="368" width="68" height="13" rx="6.5"/>
+    </g>
+  </svg>
+  <p class="name">Dom</p>
+</div>
 <div class="app" id="app">
   <aside class="sidebar" id="sidebar" aria-label="Navegación"></aside>
   <div class="main" id="main">

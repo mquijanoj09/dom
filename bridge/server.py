@@ -912,6 +912,14 @@ async def index(_: web.Request) -> web.FileResponse:
     return web.FileResponse(WEB_DIR / "index.html", headers={"Cache-Control": "no-cache"})
 
 
+async def no_stale_files(request: web.Request, response: web.StreamResponse) -> None:
+    """Los archivos de la interfaz se revalidan siempre. Sin esto Safari guarda copias por su cuenta y
+    mezcla versiones (un main.js viejo con un shell.js nuevo) después de cada actualización."""
+    if request.path.startswith("/api/") or request.path == "/ws":
+        return
+    response.headers.setdefault("Cache-Control", "no-cache")
+
+
 # --------------------------------------------------------------------------------------
 # Conexión con la CP3
 # --------------------------------------------------------------------------------------
@@ -970,6 +978,7 @@ def make_app(house: House, token: str | None) -> web.Application:
     app.router.add_post("/api/house/audio/{action}", api_house_audio)
     app.router.add_get("/ws", ws_handler)
     app.router.add_static("/", WEB_DIR, show_index=False)
+    app.on_response_prepare.append(no_stale_files)
     app.on_startup.append(on_startup)
     app.on_cleanup.append(on_cleanup)
     return app
