@@ -1,0 +1,180 @@
+Name:
+Voice Control Registration v2.0.0.cmc
+
+Summary:
+This module is used to associate the control system with the user’s voice service as well
+as to provide connection status feedback. Only one module is needed/allowed per
+program. Also, running multiple programs on a control system with the voice control
+modules is currently not supported.
+
+General Notes:
+To register your control system with the web service, navigate to the administration
+portal for Amazon Alexa or Google Home:
+
+North America (Amazon):
+https://voicereg-a-na.crestron.io
+
+North America (Google):
+https://voicereg-g-na.crestron.io
+
+Europe (Amazon):
+https://voicereg-a-eu.crestron.io
+
+Australia (Amazon):
+https://voicereg-a-apac.crestron.io
+
+
+On the administration portal:
+       - enter the control system id (RegistrationID output from the module) to begin
+       the registration process.
+       - obtain the registration code from the administration portal.
+       - enter the registration code from the admin portal on the RegistrationCode input
+       of the module.
+       - after about 30 seconds the status on the administration portal should change to
+       registered and connected.
+
+Note: Sending a registration code from the module will clear out the current registration
+and attempt to re-register. The registration code should not be resent at each
+program startup as this will clear the registration credentials.
+
+Currently, the TSR-310 is only supported in the North America region.
+
+Import Note For Existing Systems:
+
+When upgrading from voice module version 1.x to version 2.x, you will need to go into
+the account holder’s voice provider account and remove existing devices and then
+perform the device discovery. The device ids were updated to support
+internationalization. If existing devices are not removed, it may result in duplicate
+devices with the same name.
+
+
+Requirements:
+   - Minimum 3-series control system firmware version 1.501.0105.
+Inputs/Outputs/Parameters:
+
+
+Inputs:
+                             Initializes the registration module. This signal has a
+                             default value of 1. The programmer has the option of
+ Initialize
+                             programmatically setting this value to reduce the load
+                             on control system startup.
+                             The registration code is provided by the server to the
+                             user registering the control system. When this serial is
+                             sent, the module will clear the current registration
+                             status and credentials and will initiate a registration
+                             request to the web service. If the registration succeeds,
+ RegistrationCode
+                             the RegistrationCompleted digital will be set high.
+
+                             The registration code should not be resent at each
+                             program startup as this will clear the registration
+                             credentials.
+                             Pulse to enable logging of the commands received.
+                             This can be used to help troubleshoot discrepancies
+                             between what the user said and what was received by
+                             the control system.
+
+                             The log files can be found at:
+                             \\NVRAM\User\AlexaAppData\LogA.dat
+                             \\NVRAM\User\AlexaAppData\LogB.dat
+ EnableLogging
+                             Log files are limited to 1000KB. The logging service
+                             will alternate writing to the 2 files whenever the log file
+                             reaches its limit.
+
+                             NOTE: The logger will automatically stop after 2
+                             days of logging. Re-enabling the logger will restart
+                             the 2 day logging interval.
+
+
+ DisableLogging              Pulse to disable logging of the commands received.
+
+                             A registration message sent by any TSR-310 remote
+                             that is being paired with the voice control cloud
+ VerificationRequest         service. This should be connected to the “Dialog
+                             Client Pairing Verification_fb” signal on the TSR-310
+                             Dialog Client device extender.
+Outputs:
+                        Indicates that the module has finished loading and
+Initialized
+                        is ready for use.
+                        Indicates that the module is not able to establish a
+                        connection with the web service. The control
+                        system error log will provide more information on
+                        what failed. Possible reasons include:
+NotConnected                - No internet connection
+                            - DNS not configured correctly
+                            - Module was never initialized (pulse the
+                                Initialize signal)
+                            - Web server is down.
+                        Indicates that the module does have a websocket
+Connected
+                        connection with the web service.
+                        Indicates that the module has registration
+                        credentials with the web service. This signal is set
+                        high after registration successfully completes or
+RegistrationCompleted
+                        after the registration credentials are read from the
+                        file system. Deleting the control system from the
+                        administration portal will not reset this signal.
+                         Indicates that the module was able to establish a
+                        connection and create a session with the web
+                        service. Once this signal is high, the voice control
+Ready                   room modules will be able to start receiving
+                        commands from Alexa/Google (provided that the
+                        user is marked as ‘linked’ via the administration
+                        portal).
+                        Outputs the control system ID which is used on the
+RegistrationID
+                        registration portal.
+                        Pulsed when the user sends a “Home” request:
+
+                        Alexa Custom:
+Home                    “Alexa, tell Crestron I/we are home”
+                        “Alexa, tell Crestron I/we are back [home]”
+                        “Alexa, tell Crestron I/we are here”
+
+                        Pulsed when the user sends an “Away” request:
+
+                        Alexa Custom:
+Away
+                        “Alexa, tell Crestron I/we are leaving [the house]”
+                        “Alexa, tell Crestron I/we are going [away]”
+                                   Pulsed when the user sends a “Good Morning”
+                                   request:
+ GoodMorning
+                                   Alexa Custom:
+                                   “Alexa, tell Crestron good morning”
+                                   Pulsed when the user sends a “Good Night” request:
+
+ GoodNight                         Alexa Custom:
+                                   “Alexa, tell Crestron good night”
+
+                                   URL that the TSR-310 remote will use to connect
+                                   to the voice control cloud service. This should be
+ DialogServiceURL
+                                   connected to the “Dialog Cloud URL” signal on the
+                                   TSR-310 Dialog Client device extender.
+
+
+Parameters:
+                                  Defines which server will be used for registration.
+                                  Use the region the control system is located in.
+
+ Region                           Options:
+                                     - North America
+                                     - Europe
+                                     - Asia-Pacific
+
+
+Revision History:
+Version 1.0.2 – Initial Release
+Version 1.0.3 – Added GlobalEvents group (Away/Home/Good Morning/Good Night)
+and Europe region
+Version 1.1.0 – Various performance improvements
+Version 1.1.1 – Added Asia-Pacific region, renamed US to North America, added TSR-
+310 Support (VerificationRequest and DialogServiceURL)
+Version 2.0.0 – Updated library references to match modules. Updated logger to timeout
+after 2 days.
+

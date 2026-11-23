@@ -18,7 +18,7 @@ import { Sidebar, Topbar, Banners, ComingSoon3D } from "./ui/shell.js";
 const $ = (id) => document.getElementById(id);
 let scope = new Scope();
 let last2d = "#/";
-let rendered = "";
+let rendered = null;
 let banners = null;
 
 function parseRoute() {
@@ -84,7 +84,7 @@ function render({ animate = true } = {}) {
     window.scrollTo(0, 0);
     lastY = 0;
     $("topbar").classList.remove("scrolled");
-    if (rendered) $("view").focus({ preventScroll: true }); // lectores de pantalla: anuncia la nueva vista
+    if (rendered !== null) $("view").focus({ preventScroll: true }); // lectores de pantalla: anuncia la nueva vista
   }
   rendered = key;
 }
@@ -126,13 +126,13 @@ const live = connectLive({
     opened = true;
     hideAuth();
     setBridgeUp(true);
-    if (rendered) hideSplash();
+    if (rendered !== null) hideSplash();
   },
   message(msg) {
     if (msg.type === "snapshot") {
       setSnapshot(msg);
       saveSnapshot();
-      render({ animate: !rendered && splashGone });
+      render({ animate: rendered === null && splashGone });
       hideSplash();
     } else if (msg.type === "state") {
       setDeviceState(msg.id, msg.state);
@@ -159,7 +159,7 @@ $("auth").addEventListener("submit", (event) => {
 onRouteChange(() => {
   if (location.hash === rendered) return; // atrás dispara popstate y hashchange: se dibuja una vez
   closeSheet({ immediate: true });
-  if (document.startViewTransition && !reducedMotion() && rendered) {
+  if (document.startViewTransition && !reducedMotion() && rendered !== null) {
     // Si se toca otra zona antes de que termine, la anterior se salta (la vista se dibuja igual).
     document.startViewTransition(() => render({ animate: false })).ready.catch(() => {});
   } else {
@@ -216,7 +216,7 @@ if (saved?.devices) {
 
 // Sin foto guardada (primera vez): un aviso discreto, solo si tarda.
 setTimeout(() => {
-  if (!rendered) $("view").replaceChildren(el("div", { class: "view", style: { paddingTop: "40px", color: "var(--ink-3)" } }, "Conectando con la casa…"));
+  if (rendered === null) $("view").replaceChildren(el("div", { class: "view", style: { paddingTop: "40px", color: "var(--ink-3)" } }, "Conectando con la casa…"));
 }, 700);
 
 if ("serviceWorker" in navigator) {

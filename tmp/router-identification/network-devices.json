@@ -1,0 +1,126 @@
+[
+  {
+    "ip": "192.168.100.1",
+    "vendor": "D-Link International"
+  },
+  {
+    "ip": "192.168.100.114",
+    "vendor": "Amazon Technologies"
+  },
+  {
+    "ip": "192.168.100.120",
+    "vendor": "Pioneer"
+  },
+  {
+    "ip": "192.168.100.122",
+    "vendor": "Crestron Electronics"
+  },
+  {
+    "ip": "192.168.100.123",
+    "vendor": "Ubiquiti"
+  },
+  {
+    "ip": "192.168.100.138",
+    "vendor": "Texas Instruments"
+  },
+  {
+    "ip": "192.168.100.140",
+    "vendor": "TP-Link Technologies"
+  },
+  {
+    "ip": "192.168.100.141",
+    "vendor": "Apple"
+  },
+  {
+    "ip": "192.168.100.143",
+    "vendor": "Amazon Technologies"
+  },
+  {
+    "ip": "192.168.100.146",
+    "vendor": "Espressif"
+  },
+  {
+    "ip": "192.168.100.149",
+    "vendor": "private MAC"
+  },
+  {
+    "ip": "192.168.100.150",
+    "vendor": "Texas Instruments"
+  },
+  {
+    "ip": "192.168.100.154",
+    "vendor": "TP-Link Technologies"
+  },
+  {
+    "ip": "192.168.100.156",
+    "vendor": "private MAC"
+  },
+  {
+    "ip": "192.168.100.157",
+    "vendor": "unknown"
+  },
+  {
+    "ip": "192.168.100.164",
+    "vendor": "TP-Link Technologies"
+  },
+  {
+    "ip": "192.168.100.168",
+    "vendor": "unknown"
+  },
+  {
+    "ip": "192.168.100.169",
+    "vendor": "TP-Link Technologies"
+  },
+  {
+    "ip": "192.168.100.170",
+    "vendor": "Samsung Electronics"
+  },
+  {
+    "ip": "192.168.100.175",
+    "vendor": "TP-Link Technologies"
+  },
+  {
+    "ip": "192.168.100.176",
+    "vendor": "Espressif"
+  },
+  {
+    "ip": "192.168.100.178",
+    "vendor": "Seiko Epson"
+  },
+  {
+    "ip": "192.168.100.183",
+    "vendor": "Broadcom"
+  },
+  {
+    "ip": "192.168.100.184",
+    "vendor": "TP-Link Technologies"
+  },
+  {
+    "ip": "192.168.100.186",
+    "vendor": "Amazon Technologies"
+  },
+  {
+    "ip": "192.168.100.191",
+    "vendor": "private MAC"
+  },
+  {
+    "ip": "192.168.100.196",
+    "vendor": "TP-Link Technologies"
+  },
+  {
+    "ip": "192.168.100.198",
+    "vendor": "private MAC"
+  },
+  {
+    "ip": "192.168.100.200",
+    "vendor": "Vivotek"
+  },
+  {
+    "ip": "192.168.100.201",
+    "vendor": "Vivotek"
+  },
+  {
+    "ip": "192.168.100.230",
+    "vendor": "Crestron Electronics"
+  }
+]

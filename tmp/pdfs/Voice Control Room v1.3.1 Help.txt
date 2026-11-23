@@ -1,0 +1,903 @@
+Name:
+Voice Control Room v1.3.1.cmc
+
+Summary:
+Provides all the feedback and commands to/from the voice control services (Amazon
+Alexa, Google Home). A room module supports 1 calendar, 1 conference device, 10
+lighting devices, 10 lighting scenes, 10 shades, 10 shade scenes, 1 thermostat, and 5
+generic devices. This module should be added for every room/zone that is to be
+controllable by voice.
+
+General Notes:
+All loads within a room have to have a unique name. When providing the list of devices
+to the cloud, the module will prepend the room name to the load name. For example, if
+Light1Name is “overhead lights” and CurrentRoomName is “kitchen”, the invocation
+name for the load would be “kitchen overhead lights” (ie. “Turn on the kitchen overhead
+lights”).
+
+In addition to the 10 lighting loads, the module also provides I/O for a “room” lighting
+load. When enabled (using the EnableRoomLight parameter) this load will be available
+as “[room name] lights”. Some use cases for using the room light are:
+
+       -   Only 1 light in the room
+              o No need to specify any lighting load names, enable the room light and
+                  connect only the signals for the room light
+       -   Having custom programming when someone turns on the lights for a room
+              o If a kitchen has 3 loads (down lights, under cabinet lights, sink light) a
+                  user may ask to turn on the “kitchen lights” which would pulse the
+                  RoomLightOn output. The programmer can add logic to turn on all
+                  the lights in the room or just the down lights which may make more
+                  sense in this case.
+
+Similarly, there is also a room shade and a room thermostat which can be enabled.
+
+Important Note about load names:
+Load names on the module parameters must be unique to the module.
+The following load names are reserved and cannot be used:
+       - “lights”
+       - “shades”
+       - “thermostat”
+These names are reserved for the room loads. It is fine for a load name to contain a
+reserved word (eg. “overhead lights”), however it cannot consist of only the reserved
+word.
+Empty load names (“”) are treated as unused and will not show in the Alexa app.
+
+This module requires that an instance of the Voice Control Registration module be added
+to the program.
+Amazon Alexa Smart Home vs Custom Commands
+
+Smart home commands do not need “ask Crestron” in the command. Custom commands
+will require “ask Crestron” in the command. All smart home commands are supported as
+custom commands (the user could always use “ask Crestron” and have the command
+work).
+
+Smart Home
+- On/Off
+      “Alexa, turn on/off the kitchen lights.”
+- Set
+      “Alexa, set the kitchen lights to 40 percent”
+      “Alexa, set the kitchen thermostat to 75 degrees”
+- Raise/Lower
+      “Alexa, raise/lower the kitchen lights by 20 percent”
+      “Alexa, raise/lower the kitchen thermostat by 3 degrees”
+
+Custom
+- All smart home commands
+      “Alexa, ask/tell Crestron to [smart home command].
+- Recall Scene
+      “Alexa, ask/tell Crestron to recall [scene name]”
+      “Alexa, tell Crestron I would like to [scene name]”
+      “Alexa, tell Crestron it’s time to [scene name]”
+- Too Cold/Warm
+      “Alexa, tell Crestron it’s too cold/warm”
+- Too Dark/Bright
+      “Alexa, tell Crestron it’s too dark/bright”
+- Change thermostat mode
+      “Alexa, tell Crestron to set the kitchen thermostat to heat/cool/auto.”
+      “Alexa, tell Crestron to set the thermostat in the kitchen to heat/cool/auto.
+- Change thermostat fan speed
+      “Alexa, tell Crestron to set the kitchen fan to low/medium/high/on/off”
+      “Alexa, tell Crestron to set the fan in the kitchen to low/medium/high/on/off”
+
+Important Note about thermostats:
+
+The following cues are required to be set in order for any thermostat command to
+function properly:
+
+-   In[Heat/Cool/Auto/Off]Mode
+-   Current[Heat/Cool/Auto]Setpoint
+-   TemperatureInDeg[F/C]
+-   AutoSetpointIsSingleSetpoint
+-   Min[Heat/Cool/Auto]Setpoint
+-   Max[Heat/Cool/Auto]Setpoint
+These cues are used to determine whether or not an incoming command is valid and to
+provide appropriate feedback to the user.
+
+
+Google Home Commands
+
+For a list of supported google home commands, please visit:
+
+https://support.google.com/googlehome/answer/7072090?hl=en
+
+
+
+Conferencing Commands
+
+Amazon:
+
+   -   Joining a meeting
+       “Alexa, start [my] meeting”
+   -   Leaving a meeting
+       “Alexa, end [my] meeting”
+   -   Provide an ad hoc meeting id (if prompted)
+       “[#]”
+   -   Provide an ad hoc meeting pin (if prompted)
+       “[#]”
+
+
+Important note about programming the room for Amazon @ work account:
+
+Make sure each room begins initialization before registration initialization begins, so that
+program can send list of all rooms to cloud after session is established. Otherwise, the
+rooms discovered will not be accurate.
+Inputs/Outputs/Parameters:
+
+Inputs:
+
+Blue = digital signal
+Red = analog signal
+Black = serial signal
+
+
+                                 Takes precedence over the RoomName parameter.
+
+                                 The globally unique name of the room. This field
+                                 is used to differentiate one room module from the
+                                 other. As commands are received from
+                                 Alexa/Google, the CurrentRoomName is used to
+ CurrentRoomName                 determine which room module the command was
+                                 intended for.
+
+
+                                 The CurrentRoomName will automatically be
+                                 prepended to all load names. Do not include the
+                                 room name in the load name.
+                                 Initializes the room module. This signal has a
+                                 default value of 1. The programmer has the option
+ Initialize
+                                 of programmatically setting this value to reduce the
+                                 load on control system startup.
+ ConferencingDeviceName          Provides the name of the conference device.
+
+ ConferencingDeviceDescription   Provides the description of the conference device.
+                                 Indicates whether the room will enable/allow a
+ ConferencingDeviceIsEnabled
+                                 conference device.
+                                 Indicates whether the conference device is online or
+ ConferencingDeviceIsOnline
+                                 not.
+ JoinMeetingRequest              Sends a request to place the room in meeting.
+
+ LeaveMeetingRequest             Sends a request to remove the room from meeting.
+                                 Indicates whether the room will enable/allow a
+ CalendarIsEnabled
+                                 calendar.
+ CalendarIsOnline                Indicates whether the calendar is online.
+CurrentMeetingID          Provides the current meeting identifier.
+
+CurrentMeetingOrganizer   Provides the current meeting organizer name.
+
+CurrentMeetingTitle       Provides the current meeting title.
+
+CurrentMeetingStartTime   Provides the current meeting start time.
+
+CurrentMeetingEndTime     Provides the current meeting end time.
+
+RoomLightIsOn             Indicates that the room light is on.
+                          Indicates what the light level is currently set to for
+                          the room. This signal is used to support raise/lower
+                          commands.
+
+                          Alexa Custom:
+                          “Alexa, ask Crestron to raise the kitchen lights by
+                          20 %”
+RoomCurrentLightLevel
+                          Alexa SmartHome:
+                          “Alexa, raise the kitchen lights by 20 %”
+
+                          Google:
+                          “Ok Google, brighten the kitchen lights”
+
+                          Indicates that the room light is offline and not
+                          responding.
+
+                          Alexa SmartHome:
+                          “Alexa, set the kitchen lights to 20 %”
+
+                          Response:
+                          “Sorry, the device kitchen lights is not
+RoomLightIsOffline        responding.”
+
+                          Google:
+                          ““Ok Google, set the kitchen lights to 20 %”
+
+                          Response:
+                          “Sorry, I am unable to reach the kitchen lights
+                          right now, please try again.”
+
+LightXIsOn (X: 1-10)      Indicates that Light Load X is on.
+                               Indicates what the light level is currently set to for
+                               load X. This signal is used to support raise/lower
+                               commands.
+
+                               Alexa Custom:
+                               “Alexa, ask Crestron to raise the kitchen sink light
+                               by 20 %”
+CurrentLightXLevel (X: 1-10)
+                               Alexa SmartHome:
+                               “Alexa, raise the kitchen sink light by 20 %”
+
+                               Google:
+                               “Ok Google, brighten the kitchen lights”
+
+                               Indicates that light load X is offline and not
+                               responding.
+
+                               Alexa SmartHome:
+                               “Alexa, set the kitchen sink lights to 20 %”
+
+                               Alexa Response:
+                               “Sorry, the device kitchen lights is not
+LightXIsOffline (X: 1-10)      responding.”
+
+                               Google:
+                               ““Ok Google, set the kitchen lights to 20 %”
+
+                               Google Response:
+                               “Sorry, I am unable to reach the kitchen lights
+                               right now, please try again.”
+
+                               The name that will be associated with light scene
+                               X.
+
+                               Alexa Custom:
+                                “Alexa, tell Crestron to recall [scene name] in the
+                               [room name]”
+LightSceneXName (X: 1-10)
+                               “Alexa, tell Crestron I would like to [scene name]
+                               in the [room name]”
+
+                               “Alexa, tell Crestron it’s time to [scene name] in
+                               the [room name]”
+
+RoomShadeIsOpen                Indicates that the room shade is open.
+RoomShadeIsClosed              Indicates that the room shade is closed.
+                               Indicates what the shade level is currently set to for
+                               the room. This signal is used to support raise/lower
+                               commands.
+
+                               Alexa Custom:
+RoomCurrentShadePosition       “Alexa, ask Crestron to raise the kitchen shades by
+                               20 %”
+
+                               Alexa SmartHome:
+                               “Alexa, raise the kitchen shades by 20 %”
+
+                               Indicates that the room shade is offline and not
+                               responding.
+
+                               Alexa SmartHome:
+                               “Alexa, set the kitchen shades to 20 %”
+RoomShadeIsOffline
+                               Alexa Response:
+                               “Sorry, the device kitchen shades is not
+                               responding.”
+
+ShadeXIsOpen (X: 1-10)         Indicates that Shade Load X is on.
+
+ShadeXIsClosed (X: 1-10)       Indicates that Shade Load X is closed.
+                               Indicates what the shade level is currently set to for
+                               load X. This signal is used to support raise/lower
+                               commands.
+
+                               Alexa Custom:
+CurrentShadeXPosition (X: 1-
+                               “Alexa, ask Crestron to raise the kitchen blackout
+10)
+                               shades by 20 %”
+
+                               Alexa SmartHome:
+                               “Alexa, raise the kitchen blackout shades by 20 %”
+
+                               Indicates that shade load X is offline and not
+                               responding.
+
+ShadeXIsOffline (X: 1-10)      Alexa SmartHome:
+                               “Alexa, set the kitchen sink shades to 20 %”
+
+                               Alexa Response:
+                            “Sorry, the device kitchen shades is not
+                            responding.”
+
+                            The name that will be associated with shade scene
+                            X.
+
+                            Alexa Custom:
+                            “Alexa, tell Crestron to recall [scene name] in the
+                            [room name]”
+ShadeSceneXName (X: 1-10)
+                            “Alexa, tell Crestron I would like to [scene name]
+                            in the [room name]”
+
+                            “Alexa, tell Crestron it’s time to [scene name] in
+                            the [room name]”
+
+                            Indicates that the thermostat is currently in heat
+                            mode. This information is used to determine which
+InHeatMode                  setpoint to adjust as well as to inform the user of
+                            the current thermostat mode when an operation is
+                            performed on the thermostat.
+                            Indicates that heat mode is available. This
+                            information may be used to inform the user of the
+HeatModeAvailable           available modes if the user requests a thermostat
+                            mode which is not available.
+                            Indicates that the thermostat is currently in cool
+                            mode. This information is used to determine which
+InCoolMode                  setpoint to adjust as well as to inform the user of
+                            the current thermostat mode when an operation is
+                            performed on the thermostat.
+                            Indicates that cool mode is available. This
+                            information may be used to inform the user of the
+CoolModeAvailable           available modes if the user requests a thermostat
+                            mode which is not available.
+                            Indicates that the thermostat is currently in auto
+                            mode. This information is used to determine which
+InAutoMode                  setpoint to adjust as well as to inform the user of
+                            the current thermostat mode when an operation is
+                            performed on the thermostat.
+                            Indicates that auto mode is available. This
+                            information may be used to inform the user of the
+AutoModeAvailable           available modes if the user requests a thermostat
+                            mode which is not available.
+                      Indicates that the thermostat is currently in off
+                      mode. This information is used to determine
+                      which setpoint to adjust as well as to inform the
+                      user of the current thermostat mode when an
+InOffMode             operation is performed on the thermostat.
+                      Setting/Raising/Lowering the temperature
+                      cannot be performed while the unit is in off
+                      mode.
+                      Indicates that thermostat is offline and not
+                      responding.
+
+                      Alexa SmartHome:
+                      “Alexa, set the kitchen thermostat to 70 degrees”
+ThermostatIsOffline
+                      Alexa Response:
+                      “Sorry, the device kitchen thermostat is not
+                      responding.”
+
+                      Indicates what the heat setpoint is currently set to
+                      for the room (1d = 0.1 degrees). This signal is used
+                      to answer commands to support raise/lower
+                      commands while in heat mode.
+                      Alexa Custom:
+                      “Alexa, ask Crestron to raise the heat in the kitchen
+CurrentHeatSetpoint
+                      by 3 degrees”.
+                      “Alexa, ask Crestron to raise the kitchen
+                      thermostat by 3 degrees”.
+                      Alexa SmartHome:
+                      “Alexa, raise the kitchen thermostat by 3 degrees”
+                      Indicates what the cool setpoint is currently set to
+                      for the room (1d = 0.1 degrees). This signal is used
+                      to answer commands to support raise/lower
+                      commands while in cool mode.
+                      Alexa Custom:
+                      “Alexa, ask Crestron to raise the air conditioning
+CurrentCoolSetpoint
+                      in the kitchen by 3 degrees”.
+                      “Alexa, ask Crestron to raise the kitchen
+                      thermostat by 3 degrees”.
+                      Alexa SmartHome:
+                      “Alexa, raise the kitchen thermostat by 3 degrees”
+                               Indicates what the auto setpoint is currently set to
+                               for the room (1d = 0.1 degrees). This signal is used
+                               to answer commands to support raise/lower
+                               commands while in cool mode.
+                               Alexa Custom:
+CurrentAutoSetpoint
+                               “Alexa, ask Crestron to raise the kitchen
+                               thermostat by 3 degrees”.
+                               Alexa SmartHome:
+                               “Alexa, raise the kitchen thermostat by 3 degrees”
+                               Indicates that the thermostat is currently in
+TemperatureInDegF              Fahrenheit.
+
+TemperatureInDegC              Indicates that the thermostat is currently in Celsius.
+
+                               Indicates that auto mode uses a single setpoint.
+                               High: Auto mode uses a single setpoint.
+AutoSetpointIsSingleSetpoint
+                               Low: Auto mode uses dual setpoints (Heat/Cool
+                               setpoints).
+MinHeatSetpoint
+
+MaxHeatSetpoint
+
+MinCoolSetpoint                Indicates the minimum and maximum allowable
+                               heat, cool and single-point auto setpoints that the
+MaxCoolSetpoint                system supports, where 1d = 0.1 degrees.
+
+MinAutoSetpoint
+
+MaxAutoSetpoint
+                               Indicates what the current temperature reading is
+                               for the room where 1d = 0.1 degrees.
+CurrentTemperature             Alexa SmartHome:
+                               “Alexa, what is the temperature in the kitchen
+                               thermostat.”
+
+FanSpeedIsAuto                 Indicates that the fan speed is currently set to auto.
+
+FanSpeedIsOn                   Indicates that the fan speed is currently set to on.
+
+FanSpeedIsLow                  Indicates that the fan speed is currently set to low.
+                                 Indicates that the fan speed is currently set to
+FanSpeedIsMedium                 medium.
+
+FanSpeedIsHigh                   Indicates that the fan speed is currently set to high.
+
+FanSpeedIsOff                    Indicates that the fan is currently off.
+
+GenericDeviceXIsOn (X: 1-10)     Indicates that Generic Device X is on.
+                                 Indicates what the level is currently set to for load
+CurrentGenericDeviceXLevel       X. This signal is used to support raise/lower
+(X: 1-10)                        commands. This could be used to control volume
+                                 on a television.
+GenericDeviceXIsOffline (X: 1-   Indicates that generic device X is offline and not
+10)                              responding.
+Outputs:
+
+Blue = digital signal
+Red = analog signal
+Black = serial signal
+
+
+                          Indicates that the room module is finished
+ InitializationComplete
+                          initializing.
+                          Pulsed when the room has joined a
+ JoinScheduledMeeting
+                          scheduled meeting.
+                          Indicates identifier of the scheduled
+ ScheduledMeetingID
+                          meeting, likely from a calendar.
+                          Pulsed when the room has joined an ad hoc
+ JoinAdHocMeeting
+                          meeting.
+ AdHocMeetingProvider     Indicates the provider of the ad hoc meeting.
+
+ AdHocMeetingProtocol     Indicates the protocol of the ad hoc meeting.
+                          Indicates the endpoint of the ad hoc
+ AdHocMeetingEndpoint
+                          meeting.
+                          Indicates the identifier of the ad hoc
+ AdHocMeetingID
+                          meeting.
+ AdHocMeetingPIN          Indicates the PIN of the ad hoc meeting.
+                          Pulsed when the room has left the meeting,
+ LeaveMeeting
+                          for both scheduled and ad hoc meeting.
+                          Indicates whether the room is currently in a
+ MeetingInProgress
+                          meeting.
+                          Pulsed when the user sends a “too cold”
+                          request:
+
+                          Alexa Custom:
+ TooCold
+                          “Alexa, tell Crestron it’s too cold”
+
+                          It is suggested to raise the thermostat
+                          temperature by 2 degrees.
+                          Pulsed when the user sends a “too warm”
+                          request:
+
+ TooWarm                  Alexa Custom:
+                          “Alexa, tell Crestron it’s too warm”
+                          “Alexa, tell Crestron it’s too hot”
+                    It is suggested to lower the thermostat
+                    temperature by 2 degrees.
+                    Pulsed when the user sends a “too dark”
+                    request:
+
+                    Alexa Custom:
+TooDark
+                    “Alexa, tell Crestron it’s too dark”
+
+                    It is suggested to raise the brightness by
+                    25%.
+                    Pulsed when the user sends a “too bright”
+                    request:
+
+                    Alexa Custom:
+TooBright
+                    “Alexa, tell Crestron it’s too bright”
+
+                    It is suggested to lower the brightness by
+                    25%.
+                    This command is pulsed when there is a
+                    request to turn on/off the room light.
+
+                    If the RoomName parameter was set to:
+                    “kitchen”
+                    and EnableRoomLight parameter was set
+                    to: “Enabled”, the command to trigger
+RoomLightOn/Off     RoomLightOn/Off would be:
+
+                    Alexa Custom:
+                    “Alexa, ask Crestron to turn on/off the
+                    kitchen light”
+
+                    Alexa SmartHome:
+                    “Alexa, turn on/off the kitchen light”
+                    Sets the level that the light in the room
+                    should be set to. The signal is triggered by
+                    raise/lower and set level commands and
+                    uses the RoomCurrentLightLevel input to
+                    calculate where to raise/lower the level to.
+RoomSetLightLevel   If the RoomName parameter was set to:
+                    “kitchen”
+                    and EnableRoomLight parameter was set
+                    to: “Enabled”, the command to trigger
+                    RoomSetLightLevel would be:
+                    Alexa Custom:
+                           “Alexa, ask Crestron to raise/lower the light
+                           in the kitchen by 20%”
+                           “Alexa, ask Crestron to raise/lower the
+                           kitchen light by 20%”
+                           “Alexa, ask Crestron to set the light in the
+                           kitchen to 90 %”
+
+                           Alexa SmartHome:
+                           “Alexa, raise/lower the kitchen light by
+                           20%”
+                           “Alexa, set the kitchen light to 90 %”
+                           This command is pulsed when there is a
+                           request to turn on a specific load in the
+                           room.
+
+                           If the RoomName parameter was set to:
+                           “kitchen”
+                           and Light2Name parameter was set to:
+                           “sink light”, the command to trigger
+                           Light2On/Off would be:
+LightXOn/Off (X: 1-10)
+                           Alexa Custom:
+                           “Alexa, ask Crestron to turn on/off the
+                           kitchen sink light”
+
+                           Alexa SmartHome:
+                           “Alexa, turn on/off the kitchen sink light”
+
+                           Google:
+                           “Ok Google, turn on/off the sink light in the
+                           kitchen”
+                           Sets the level that the light load should be
+                           set to. The signal is triggered by raise/lower
+                           and set level commands and uses the
+                           CurrentLightXLevel input to calculate
+                           where to raise/lower the level to.
+                           If the RoomName parameter was set to:
+SetLightXLevel (X: 1-10)   “kitchen”
+                           and Load2Name parameter was set to:
+                           “sink light”, the command to trigger
+                           SetLight2Level would be:
+
+
+                           Alexa Custom:
+                      “Alexa, ask Crestron to raise/lower the
+                      kitchen sink light by 20%”
+                      “Alexa, ask Crestron to raise/lower the sink
+                      light in the kitchen by 20%”
+                      “Alexa, ask Crestron to set the kitchen sink
+                      light to 90 %”
+
+                      Alexa SmartHome:
+                      “Alexa, raise/lower the kitchen sink light by
+                      20%”
+                      “Alexa, set the kitchen sink light to 90 %”
+
+                      Google:
+                      “Ok Google, dim/brighten the sink light in
+                      the kitchen”
+
+                      “Ok Google, set the sink light in the kitchen
+                      to 90%”
+                      This signal is pulsed when the user requests
+                      a specific scene to be recalled in a room.
+                      Alexa Custom:
+                       “Alexa, tell Crestron to recall [scene
+                      name] in the [room name]”
+RecallLightSceneX
+                      “Alexa, tell Crestron I would like to [scene
+                      name] in the [room name]”
+
+                      “Alexa, tell Crestron it’s time to [scene
+                      name] in the [room name]”
+
+                      This command is pulsed when there is a
+                      request to open/close the room shade.
+
+                      If the RoomName parameter was set to:
+                      “kitchen”
+                      and EnableRoomShade parameter was set
+                      to: “Enabled”, the command to trigger
+RoomShadeOpen/Close   RoomShadeOn/Off would be:
+
+                      Alexa Custom:
+                      “Alexa, ask Crestron to turn open/close the
+                      kitchen shade”
+
+                      Alexa SmartHome:
+                             “Alexa, turn on/off the kitchen shade”
+
+                             Sets the position that the shade in the room
+                             should be set to. The signal is triggered by
+                             raise/lower and set level commands and
+                             uses the RoomCurrentShadePosition input
+                             to calculate where to raise/lower the
+                             position to.
+                             If the RoomName parameter was set to:
+                             “kitchen”
+                             and EnableRoomShade parameter was set
+                             to: “Enabled”, the command to trigger
+                             RoomSetShadePosition would be:
+                             Alexa Custom:
+RoomSetShadePosition         “Alexa, ask Crestron to raise/lower the
+                             shade in the kitchen by 20%”
+                             “Alexa, ask Crestron to raise/lower the
+                             kitchen shade by 20%”
+                             “Alexa, ask Crestron to set the shade in the
+                             kitchen to 90 %”
+
+                             Alexa SmartHome:
+                             “Alexa, raise/lower the kitchen shade by
+                             20%”
+                             “Alexa, set the kitchen shade to 90 %”
+
+                             This command is pulsed when there is a
+                             request to turn on a specific load in the
+                             room.
+
+                             If the RoomName parameter was set to:
+                             “kitchen”
+                             and Shade1Name parameter was set to:
+                             “blackout shades”, the command to trigger
+                             Shade1Open/Close would be:
+ShadeXOpen/Close (X: 1-10)
+                             Alexa Custom:
+                             “Alexa, ask Crestron to open/close the
+                             kitchen blackout shades”
+
+                             “Alexa, ask Crestron to open/close the
+                             blackout shades in the kitchen”
+
+                             Alexa SmartHome:
+                                      “Alexa, turn on/off the kitchen blackout
+                                      shades”
+
+                                      Sets the level that the shade load should be
+                                      set to. The signal is triggered by raise/lower
+                                      and set level commands and uses the
+                                      CurrentShadeXPosition input to calculate
+                                      where to raise/lower the level to.
+                                      If the RoomName parameter was set to:
+                                      “kitchen”
+                                      and Shade1Name parameter was set to:
+                                      “blackout shades”, the command to trigger
+                                      SetShade1Position would be:
+
+
+                                      Alexa Custom:
+SetShadeXPosition (X:1-10)
+                                      “Alexa, ask Crestron to raise/lower the
+                                      kitchen blackout shades by 20%”
+                                      “Alexa, ask Crestron to raise/lower the
+                                      blackout shades in the kitchen by 20%”
+                                      “Alexa, ask Crestron to set the kitchen
+                                      blackout shades to 90 %”
+
+                                      Alexa SmartHome:
+                                      “Alexa, raise/lower the kitchen blackout
+                                      shades by 20%”
+                                      “Alexa, set the kitchen blackout shades to
+                                      90 %”
+                                      This signal is pulsed when the user requests
+                                      a specific scene to be recalled in a room.
+                                      Alexa Custom:
+                                       “Alexa, tell Crestron to recall [scene
+                                      name] in the [room name]”
+RecallShadeSceneX
+                                      “Alexa, tell Crestron I would like to [scene
+                                      name] in the [room name]”
+
+                                      “Alexa, tell Crestron it’s time to [scene
+                                      name] in the [room name]”
+
+                                    This command is pulsed when there is a
+                                    request to set the thermostat mode to
+SetThermostatModeHeat/Cool/Auto/Off
+                                    heat/cool/auto/off.
+                             If the RoomName parameter was set to:
+                            “living room”, the command to trigger
+                            SetThermostatModeHeat/Cool/Auto/Off
+                            would be:
+
+                            Alexa Custom:
+                             “Alexa, ask Crestron to set the thermostat
+                            to [heat/cool/auto/off] in the living room”
+                            “Alexa, ask Crestron to set the living room
+                            thermostat to [heat/cool/auto/off]”
+                            Sets what the heat/cool/auto setpoint for the
+                            thermostat in the room should be set to. The
+                            signal is triggered by raise/lower and set
+                            temperature commands. The signal
+                            triggered depends on the mode
+                            (heat/cool/auto) that the thermostat is
+                            currently in. For example, if the room
+                            name is “living room” the command.
+                            Alexa Custom:
+                            “Alexa, ask Crestron to raise/lower the
+                            temperature in the living room by 5
+                            degrees”
+SetHeat/Cool/AutoSetpoint
+                            “Alexa, ask Crestron to raise/lower the
+                            heat/air conditioning in the living room by 5
+                            degrees”
+                             “Alexa, ask Crestron to set the heat/air
+                            conditioning/temperature/thermostat in the
+                            living room to 70 degrees”
+                            Alexa SmartHome:
+                            “Alexa, raise/lower the living room
+                            thermostat by 3 degrees”
+                            “Alexa, set the living room thermostat to 70
+                            degrees”
+                            Command is pulsed when there is a request
+                            to set the fan speed to
+SetFanSpeedAuto             [auto/on/low/medium/high/off]
+SetFanSpeedOn
+SetFanSpeedLow
+SetFanSpeedMedium           If the RoomName parameter was set to:
+SetFanSpeedHigh             “living room” and
+SetFanSpeedOff              EnableRoomThermostat was set to
+                            “Enabled”, the commands would be:
+                                Alexa Custom:
+                                “Alexa, ask Crestron to set the fan in the
+                                living room to
+                                [auto/on/off/low/medium/high/off]”
+
+
+                                “Alexa, ask Crestron to set the living room
+                                fan to [auto/on/off/low/medium/high/off]”
+                                This command is pulsed when there is a
+                                request to turn on a specific generic device
+                                in the room.
+
+                                If the RoomName parameter was set to:
+                                “living room”
+                                and GenericDevice1Name parameter was
+                                set to: “Speakers”, the command to trigger
+                                GenericDevice1On would be:
+GenericDeviceXOn/Off (X: 1-5)
+                                Alexa Custom:
+                                “Alexa, ask Crestron to turn on/off the
+                                living room speakers”
+                                “Alexa, ask Crestron to turn on/off the
+                                speakers in the living room”
+
+                                Alexa SmartHome:
+                                “Alexa, turn on/off the living room
+                                speakers”
+
+                                Sets the level that the generic device should
+                                be set to. The signal is triggered by
+                                raise/lower and set level commands and
+                                uses the CurrentGenericDeviceXLevel input
+                                to calculate where to raise/lower the level to.
+
+                                If the RoomName parameter was set to:
+                                “living room”
+GenericDeviceXLevel (X: 1-5)
+                                and GenericDevice1Name parameter was
+                                set to: “Speakers”, the command to trigger
+                                SetGenericDevice1Level would be:
+
+
+                                Alexa Custom:
+                                “Alexa, ask Crestron to raise/lower the
+                                living room speakers by 20%”
+“Alexa, ask Crestron to raise/lower the
+speakers in the living room by 20%”
+“Alexa, ask Crestron to set the living room
+speakers to 50 %”
+
+Alexa SmartHome:
+“Alexa, raise/lower the living room
+speakers by 20%”
+“Alexa, set the living room speakers to 50
+%”
+Parameters:
+
+ Name                   Description
+                        CurrentRoomName should be used for identifying
+                        name of room, because it has a higher precedence than
+                        RoomName.
+                        In other words, if CurrentRoomName is provided, it
+                        will override RoomName.
+                        The globally unique name of the room. This field is
+ RoomName               used to differentiate one room module from the other.
+                        As commands are received from Alexa/Google, the
+                        RoomName is used to determine which room module
+                        the command was intended for.
+                        The RoomName will automatically be prepended to
+                        all load names. Do not include the room name in the
+                        load name.
+                        Adds the room lighting load “[RoomName] lights” to
+                        the list of devices and enables the use of the “room”
+                        signals on the lighting group section of the module.
+ EnableRoomLight        NOTE For Google: Do not enable this flag for
+                        Google Home since Google reserves the [room
+                        name] light to mean all of the lights in the room (it
+                        will trigger each individual lighting load on the
+                        module).
+                        Adds the room shade load “[RoomName] shades” to
+ EnableRoomShade        the list of devices and enables the use of the “room”
+                        signals on the shade group section of the module.
+                        Adds the room thermostat load “[RoomName]
+ EnableRoomThermostat   thermostat” to the list of devices. If this is enabled the
+                        user does not need to specify a ThermostatName.
+                        The name of the thermostat. If no thermostat is used or
+                        if EnableRoomThermostat is enabled, this field can
+                        be left blank. Setting a name for this field will add a
+                        device “[RoomName] [ThermostatName]” to the
+                        alexa device list.
+ ThermostatName
+
+                        If EnableRoomThermostat is Enabled and
+                        ThermostatName is populated, there will be 2 devices
+                        shown for the thermostat. The devices will both use the
+                        same joins on the module.
+                                 Specifies the description of the thermostat listed in
+ThermostatDescription
+                                 ThermostatName.
+                              The name of the light. Unused lighting loads can be
+LightXName (where X goes from left blank.
+1 to 10)
+                              Do not name a load simply “lights” or “light”.
+LightXDescription (where X       The description that will appear in the Alexa app when
+goes from 1 to 10)               configuring control for light X.
+                                 Indicates whether or not on and off commands will be
+LightXSupportsOn/Off (where X
+                                 supported by the device. This is used by the Alexa
+goes from 1 to 10)
+                                 service to determine which commands are supported.
+                                 Indicates whether or not level commands will be
+LightXSupportsLevels (where X    supported by the device (raise/lower/set level). This is
+goes from 1 to 10)               used by the Alexa service to determine which
+                                 commands are supported.
+                                 The name of the shade. Unused shade loads can be left
+ShadeXName (where X goes         blank.
+from 1 to 10)
+                                 Do not name a load simply “shade” or “shades”.
+ShadeXDescription (where X       The description that will appear in the Alexa app when
+goes from 1 to 10)               configuring control for shade X.
+                                 Indicates whether or not on and off commands will be
+ShadeXSupportsOpen/Close
+                                 supported by the device. This is used by the Alexa
+(where X goes from 1 to 10)
+                                 service to determine which commands are supported.
+                                 Indicates whether or not level commands will be
+ShadeXSupportsPosition (where    supported by the device (raise/lower/set level). This is
+X goes from 1 to 10)             used by the Alexa service to determine which
+                                 commands are supported.
+GenericDeviceXName (where X      The name of the GenericDevice. Unused
+goes from 1 to 10)               GenericDevice loads can be left blank.
+GenericDeviceXDescription        The description that will appear in the Alexa app when
+(where X goes from 1 to 10)      configuring control for GenericDeviceX.
+                                 Indicates whether or not on and off commands will be
+GenericDeviceXSupportsOn/Off
+                                 supported by the device. This is used by the Alexa
+(where X goes from 1 to 10)
+                                 service to determine which commands are supported.
+                                 Indicates whether or not level commands will be
+GenericDeviceXSupportsLevels     supported by the device (raise/lower/set level). This is
+(where X goes from 1 to 10)      used by the Alexa service to determine which
+                                 commands are supported.
+Revision History:
+Version 1.3.0 – Initial Release
+Version 1.3.1 – Conference and calendar input/output signals, CurrentRoomName input
+signal
+

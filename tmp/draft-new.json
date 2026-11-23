@@ -1,0 +1,902 @@
+{
+  "name": "Gardens 1002",
+  "read_only": true,
+  "notes": "Borrador extraído de SIMPL. No sustituye la configuración ya probada. Validar nombres físicos y controles antes de activar escritura.",
+  "processor": {
+    "host": "192.168.100.230",
+    "ip_id": "0x03",
+    "port": 41794
+  },
+  "rooms": [
+    {
+      "name": "Acceso"
+    },
+    {
+      "name": "Hall"
+    },
+    {
+      "name": "Alcoba principal"
+    },
+    {
+      "name": "Baño principal"
+    },
+    {
+      "name": "Vestier principal"
+    },
+    {
+      "name": "Alcoba Pablo"
+    },
+    {
+      "name": "Alcoba Miguel"
+    },
+    {
+      "name": "Corredor"
+    },
+    {
+      "name": "Estar"
+    },
+    {
+      "name": "Balcón"
+    },
+    {
+      "name": "Salón"
+    },
+    {
+      "name": "Lámpara"
+    },
+    {
+      "name": "Comedor"
+    },
+    {
+      "name": "Cocina"
+    },
+    {
+      "name": "Cocina auxiliar"
+    },
+    {
+      "name": "Oficina"
+    },
+    {
+      "name": "Alcoba huéspedes"
+    },
+    {
+      "name": "Alcoba huéspedes auxiliar"
+    },
+    {
+      "name": "Toda la casa"
+    }
+  ],
+  "devices": [
+    {
+      "room": "Acceso",
+      "verified": false,
+      "mapping_source": "[Acceso]Luces_On/Off",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "acceso-luz",
+      "type": "light",
+      "name": "Luz Acceso",
+      "press": 499,
+      "feedback": 499,
+      "alternate_press_joins": [
+        26
+      ]
+    },
+    {
+      "room": "Hall",
+      "verified": false,
+      "mapping_source": "[Hall]Luces_On/Off",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "hall-luz",
+      "type": "light",
+      "name": "Luz Hall",
+      "press": 469,
+      "feedback": 469
+    },
+    {
+      "room": "Alcoba principal",
+      "verified": false,
+      "mapping_source": "[Alcoba_Ppal]Luces_On/Off",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "alcoba-ppal-luz",
+      "type": "light",
+      "name": "Luz Alcoba principal",
+      "press": 470,
+      "feedback": 470
+    },
+    {
+      "room": "Alcoba principal",
+      "verified": false,
+      "mapping_source": "[Alcoba_Ppal]Escena1_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "alcoba-ppal-escena-1",
+      "type": "scene",
+      "name": "Escena 1",
+      "press": 471,
+      "feedback": 471
+    },
+    {
+      "room": "Alcoba principal",
+      "verified": false,
+      "mapping_source": "[Alcoba_Ppal]Escena2_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "alcoba-ppal-escena-2",
+      "type": "scene",
+      "name": "Escena 2",
+      "press": 472,
+      "feedback": 472
+    },
+    {
+      "room": "Alcoba principal",
+      "verified": false,
+      "mapping_source": "[Alcoba_Ppal]Escena3_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "alcoba-ppal-escena-3",
+      "type": "scene",
+      "name": "Escena 3",
+      "press": 473,
+      "feedback": 473
+    },
+    {
+      "room": "Baño principal",
+      "verified": false,
+      "mapping_source": "[WC_Ppal]Luces_On/Off",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "wc-ppal-luz",
+      "type": "light",
+      "name": "Luz Baño principal",
+      "press": 474,
+      "feedback": 474
+    },
+    {
+      "room": "Baño principal",
+      "verified": false,
+      "mapping_source": "[WC_Ppal]Escena1_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "wc-ppal-escena-1",
+      "type": "scene",
+      "name": "Escena 1",
+      "press": 475,
+      "feedback": 475
+    },
+    {
+      "room": "Baño principal",
+      "verified": false,
+      "mapping_source": "[WC_Ppal]Escena2_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "wc-ppal-escena-2",
+      "type": "scene",
+      "name": "Escena 2",
+      "press": 476,
+      "feedback": 476
+    },
+    {
+      "room": "Baño principal",
+      "verified": false,
+      "mapping_source": "[WC_Ppal]Escena3_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "wc-ppal-escena-3",
+      "type": "scene",
+      "name": "Escena 3",
+      "press": 477,
+      "feedback": 477
+    },
+    {
+      "room": "Vestier principal",
+      "verified": false,
+      "mapping_source": "[WC]Luces_On/Off",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "wc-luz",
+      "type": "light",
+      "name": "Luz Vestier principal",
+      "press": 478,
+      "feedback": 478
+    },
+    {
+      "room": "Alcoba Pablo",
+      "verified": false,
+      "mapping_source": "[Alcoba2]Luces_On/Off",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "alcoba2-luz",
+      "type": "light",
+      "name": "Luz Alcoba Pablo",
+      "press": 480,
+      "feedback": 480
+    },
+    {
+      "room": "Alcoba Miguel",
+      "verified": false,
+      "mapping_source": "[Alcoba3]Luces_On/Off",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "alcoba3-luz",
+      "type": "light",
+      "name": "Luz Alcoba Miguel",
+      "press": 482,
+      "feedback": 482
+    },
+    {
+      "room": "Corredor",
+      "verified": false,
+      "mapping_source": "[Corredor]Luces_On/Off",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "corredor-luz",
+      "type": "light",
+      "name": "Luz Corredor",
+      "press": 484,
+      "feedback": 484
+    },
+    {
+      "room": "Corredor",
+      "verified": false,
+      "mapping_source": "[Corredor]Escena1_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "corredor-escena-1",
+      "type": "scene",
+      "name": "Escena 1",
+      "press": 485,
+      "feedback": 485
+    },
+    {
+      "room": "Corredor",
+      "verified": false,
+      "mapping_source": "[Corredor]Escena2_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "corredor-escena-2",
+      "type": "scene",
+      "name": "Escena 2",
+      "press": 486,
+      "feedback": 486
+    },
+    {
+      "room": "Corredor",
+      "verified": false,
+      "mapping_source": "[Corredor]Escena3_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "corredor-escena-3",
+      "type": "scene",
+      "name": "Escena 3",
+      "press": 487,
+      "feedback": 487
+    },
+    {
+      "room": "Estar",
+      "verified": false,
+      "mapping_source": "[Estar]Luces_On/Off",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "estar-luz",
+      "type": "light",
+      "name": "Luz Estar",
+      "press": 488,
+      "feedback": 488
+    },
+    {
+      "room": "Estar",
+      "verified": false,
+      "mapping_source": "[Estar]Escena1_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "estar-escena-1",
+      "type": "scene",
+      "name": "Escena 1",
+      "press": 489,
+      "feedback": 489
+    },
+    {
+      "room": "Estar",
+      "verified": false,
+      "mapping_source": "[Estar]Escena2_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "estar-escena-2",
+      "type": "scene",
+      "name": "Escena 2",
+      "press": 490,
+      "feedback": 490
+    },
+    {
+      "room": "Estar",
+      "verified": false,
+      "mapping_source": "[Estar]Escena3_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "estar-escena-3",
+      "type": "scene",
+      "name": "Escena 3",
+      "press": 491,
+      "feedback": 491
+    },
+    {
+      "room": "Balcón",
+      "verified": false,
+      "mapping_source": "[Balcon]Luces_On/Off",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "balcon-luz",
+      "type": "light",
+      "name": "Luz Balcón",
+      "press": 493,
+      "feedback": 493
+    },
+    {
+      "room": "Salón",
+      "verified": false,
+      "mapping_source": "[Salon]Luces_On/Off",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "salon-luz",
+      "type": "light",
+      "name": "Luz Salón",
+      "press": 495,
+      "feedback": 495
+    },
+    {
+      "room": "Salón",
+      "verified": false,
+      "mapping_source": "[Salon]Escena1_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "salon-escena-1",
+      "type": "scene",
+      "name": "Escena 1",
+      "press": 496,
+      "feedback": 496
+    },
+    {
+      "room": "Salón",
+      "verified": false,
+      "mapping_source": "[Salon]Escena2_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "salon-escena-2",
+      "type": "scene",
+      "name": "Escena 2",
+      "press": 497,
+      "feedback": 497
+    },
+    {
+      "room": "Salón",
+      "verified": false,
+      "mapping_source": "[Salon]Escena3_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "salon-escena-3",
+      "type": "scene",
+      "name": "Escena 3",
+      "press": 498,
+      "feedback": 498
+    },
+    {
+      "room": "Lámpara",
+      "verified": false,
+      "mapping_source": "[Lampara]Luces_On/Off",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "lampara-luz",
+      "type": "light",
+      "name": "Luz Lámpara",
+      "press": 500,
+      "feedback": 500
+    },
+    {
+      "room": "Comedor",
+      "verified": false,
+      "mapping_source": "[Comedor]Luces_On/Off",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "comedor-luz",
+      "type": "light",
+      "name": "Luz Comedor",
+      "press": 501,
+      "feedback": 501
+    },
+    {
+      "room": "Comedor",
+      "verified": false,
+      "mapping_source": "[Comedor]Escena1_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "comedor-escena-1",
+      "type": "scene",
+      "name": "Escena 1",
+      "press": 502,
+      "feedback": 502
+    },
+    {
+      "room": "Comedor",
+      "verified": false,
+      "mapping_source": "[Comedor]Escena2_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "comedor-escena-2",
+      "type": "scene",
+      "name": "Escena 2",
+      "press": 503,
+      "feedback": 503
+    },
+    {
+      "room": "Comedor",
+      "verified": false,
+      "mapping_source": "[Comedor]Escena3_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "comedor-escena-3",
+      "type": "scene",
+      "name": "Escena 3",
+      "press": 504,
+      "feedback": 504
+    },
+    {
+      "room": "Cocina",
+      "verified": false,
+      "mapping_source": "[Cocina]Luces_On/Off",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "cocina-luz",
+      "type": "light",
+      "name": "Luz Cocina",
+      "press": 505,
+      "feedback": 505
+    },
+    {
+      "room": "Cocina",
+      "verified": false,
+      "mapping_source": "[Cocina]Escena1_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "cocina-escena-1",
+      "type": "scene",
+      "name": "Escena 1",
+      "press": 506,
+      "feedback": 506
+    },
+    {
+      "room": "Cocina",
+      "verified": false,
+      "mapping_source": "[Cocina]Escena2_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "cocina-escena-2",
+      "type": "scene",
+      "name": "Escena 2",
+      "press": 507,
+      "feedback": 507
+    },
+    {
+      "room": "Cocina",
+      "verified": false,
+      "mapping_source": "[Cocina]Escena3_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "cocina-escena-3",
+      "type": "scene",
+      "name": "Escena 3",
+      "press": 508,
+      "feedback": 508
+    },
+    {
+      "room": "Cocina auxiliar",
+      "verified": false,
+      "mapping_source": "[Auxiliar]Luces_On/Off",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "auxiliar-luz",
+      "type": "light",
+      "name": "Luz Cocina auxiliar",
+      "press": 509,
+      "feedback": 509
+    },
+    {
+      "room": "Oficina",
+      "verified": false,
+      "mapping_source": "[Oficina]Luces_On/Off",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "oficina-luz",
+      "type": "light",
+      "name": "Luz Oficina",
+      "press": 511,
+      "feedback": 511
+    },
+    {
+      "room": "Alcoba huéspedes",
+      "verified": false,
+      "mapping_source": "[Huesped]Luces_On/Off",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "huesped-luz",
+      "type": "light",
+      "name": "Luz Alcoba huéspedes",
+      "press": 512,
+      "feedback": 512
+    },
+    {
+      "room": "Alcoba huéspedes auxiliar",
+      "verified": false,
+      "mapping_source": "[Central]Luces_On/Off",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "central-luz",
+      "type": "light",
+      "name": "Luz Alcoba huéspedes auxiliar",
+      "press": 513,
+      "feedback": 513
+    },
+    {
+      "room": "Alcoba huéspedes",
+      "verified": false,
+      "mapping_source": "[Huesped]Escena1_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "huesped-escena-1",
+      "type": "scene",
+      "name": "Escena 1",
+      "press": 516,
+      "feedback": 516
+    },
+    {
+      "room": "Alcoba huéspedes",
+      "verified": false,
+      "mapping_source": "[Huesped]Escena2_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "huesped-escena-2",
+      "type": "scene",
+      "name": "Escena 2",
+      "press": 517,
+      "feedback": 517
+    },
+    {
+      "room": "Alcoba huéspedes",
+      "verified": false,
+      "mapping_source": "[Huesped]Escena3_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "huesped-escena-3",
+      "type": "scene",
+      "name": "Escena 3",
+      "press": 518,
+      "feedback": 518
+    },
+    {
+      "room": "Alcoba principal",
+      "verified": false,
+      "mapping_source": "[Alcoba_Ppal]Cortina_Up_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "alcoba-ppal-cortina",
+      "type": "shade",
+      "name": "Cortina",
+      "up": 520,
+      "stop": 521,
+      "down": 522
+    },
+    {
+      "room": "Alcoba principal",
+      "verified": false,
+      "mapping_source": "[Alcoba_Ppal]Blackout_Up_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "alcoba-ppal-blackout",
+      "type": "shade",
+      "name": "Blackout",
+      "up": 523,
+      "stop": 524,
+      "down": 525
+    },
+    {
+      "room": "Alcoba Pablo",
+      "verified": false,
+      "mapping_source": "[Alcoba2]Cortina_Up_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "alcoba2-cortina",
+      "type": "shade",
+      "name": "Cortina",
+      "up": 526,
+      "stop": 527,
+      "down": 528
+    },
+    {
+      "room": "Alcoba Miguel",
+      "verified": false,
+      "mapping_source": "[Alcoba3]Cortina_Up_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "alcoba3-cortina",
+      "type": "shade",
+      "name": "Cortina",
+      "up": 529,
+      "stop": 530,
+      "down": 531
+    },
+    {
+      "room": "Toda la casa",
+      "verified": false,
+      "mapping_source": "[General]Cortinas_Down_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "general-cortinas",
+      "type": "shade",
+      "name": "Cortinas",
+      "down": 532,
+      "scope": "house",
+      "stop": 533,
+      "up": 534
+    },
+    {
+      "verified": false,
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "alcoba-principal-sonido",
+      "type": "audio",
+      "name": "Sonido Alcoba principal",
+      "room": "Alcoba principal",
+      "volume_up": 152,
+      "volume_down": 151,
+      "mute": 150,
+      "power_off_press": 227
+    },
+    {
+      "verified": false,
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "alcoba-principal-tv",
+      "type": "tv",
+      "name": "TV Alcoba principal",
+      "room": "Alcoba principal",
+      "power": 203,
+      "power_off_press": 229,
+      "keys": {
+        "guide": 206,
+        "menu": 207,
+        "back": 208,
+        "exit": 202,
+        "play": 216,
+        "pause": 215,
+        "rewind": 212,
+        "forward": 218
+      },
+      "channel_up": 210,
+      "channel_down": 211
+    },
+    {
+      "verified": false,
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "alcoba-principal-directv",
+      "type": "tv",
+      "name": "DirecTV Alcoba principal",
+      "room": "Alcoba principal",
+      "power": 164,
+      "power_off_press": 230,
+      "keys": {
+        "guide": 156,
+        "menu": 162,
+        "back": 161,
+        "exit": 159,
+        "info": 163,
+        "play": 172,
+        "pause": 173,
+        "rewind": 167,
+        "forward": 174
+      },
+      "channel_up": 165,
+      "channel_down": 166
+    },
+    {
+      "verified": false,
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "alcoba-principal-bluray",
+      "type": "tv",
+      "name": "Blu-ray Alcoba principal",
+      "room": "Alcoba principal",
+      "power": 194,
+      "keys": {
+        "menu": 181,
+        "back": 186,
+        "play": 190,
+        "pause": 191,
+        "rewind": 187,
+        "forward": 193
+      }
+    },
+    {
+      "verified": false,
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "alcoba-principal-appletv",
+      "type": "tv",
+      "name": "Apple TV Alcoba principal",
+      "room": "Alcoba principal",
+      "keys": {
+        "play": 224,
+        "menu": 225
+      }
+    },
+    {
+      "verified": false,
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "alcoba-pablo-sonido",
+      "type": "audio",
+      "name": "Sonido Alcoba Pablo",
+      "room": "Alcoba Pablo",
+      "volume_up": 242,
+      "volume_down": 241,
+      "mute": 240,
+      "power_feedback": 299,
+      "mute_feedback": 240,
+      "power_off_press": 299
+    },
+    {
+      "verified": false,
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "alcoba-pablo-tv",
+      "type": "tv",
+      "name": "TV Alcoba Pablo",
+      "room": "Alcoba Pablo",
+      "power": 273,
+      "power_off_press": 300,
+      "keys": {
+        "guide": 276,
+        "menu": 277,
+        "back": 278,
+        "exit": 272,
+        "play": 286,
+        "pause": 285,
+        "rewind": 282,
+        "forward": 288
+      },
+      "channel_up": 280,
+      "channel_down": 281
+    },
+    {
+      "verified": false,
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "alcoba-pablo-directv",
+      "type": "tv",
+      "name": "DirecTV Alcoba Pablo",
+      "room": "Alcoba Pablo",
+      "power": 253,
+      "power_off_press": 301,
+      "keys": {
+        "guide": 245,
+        "menu": 251,
+        "back": 250,
+        "exit": 248,
+        "info": 252,
+        "play": 261,
+        "pause": 262,
+        "rewind": 256,
+        "forward": 263
+      },
+      "channel_up": 254,
+      "channel_down": 255
+    },
+    {
+      "verified": false,
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "alcoba-miguel-sonido",
+      "type": "audio",
+      "name": "Sonido Alcoba Miguel",
+      "room": "Alcoba Miguel",
+      "volume_up": 312,
+      "volume_down": 311,
+      "mute": 310,
+      "power_feedback": 370,
+      "mute_feedback": 310,
+      "power_off_press": 370
+    },
+    {
+      "verified": false,
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "alcoba-miguel-tv",
+      "type": "tv",
+      "name": "TV Alcoba Miguel",
+      "room": "Alcoba Miguel",
+      "power": 343,
+      "power_off_press": 371,
+      "keys": {
+        "guide": 346,
+        "menu": 347,
+        "back": 348,
+        "exit": 342,
+        "play": 356,
+        "pause": 355,
+        "rewind": 352,
+        "forward": 358
+      },
+      "channel_up": 350,
+      "channel_down": 351
+    },
+    {
+      "verified": false,
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "alcoba-miguel-directv",
+      "type": "tv",
+      "name": "DirecTV Alcoba Miguel",
+      "room": "Alcoba Miguel",
+      "power": 323,
+      "power_off_press": 372,
+      "keys": {
+        "guide": 315,
+        "menu": 321,
+        "back": 320,
+        "exit": 318,
+        "info": 322,
+        "play": 331,
+        "pause": 332,
+        "rewind": 326,
+        "forward": 333
+      },
+      "channel_up": 324,
+      "channel_down": 325
+    },
+    {
+      "verified": false,
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "balcon-sonido",
+      "type": "audio",
+      "name": "Sonido Balcón",
+      "room": "Balcón",
+      "volume_up": 382,
+      "volume_down": 381,
+      "mute": 380,
+      "power_feedback": 384,
+      "mute_feedback": 380,
+      "power_off_press": 384
+    },
+    {
+      "verified": false,
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "estar-sonido",
+      "type": "audio",
+      "name": "Sonido Estar",
+      "room": "Estar",
+      "volume_up": 392,
+      "volume_down": 391,
+      "mute": 390,
+      "power_off_press": 449
+    },
+    {
+      "verified": false,
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "estar-tv",
+      "type": "tv",
+      "name": "TV Estar",
+      "room": "Estar",
+      "power": 423,
+      "power_off_press": 451,
+      "keys": {
+        "guide": 426,
+        "menu": 427,
+        "back": 428,
+        "exit": 422,
+        "play": 436,
+        "pause": 435,
+        "rewind": 432,
+        "forward": 438
+      },
+      "channel_up": 430,
+      "channel_down": 431
+    },
+    {
+      "verified": false,
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "estar-directv",
+      "type": "tv",
+      "name": "DirecTV Estar",
+      "room": "Estar",
+      "power": 403,
+      "power_off_press": 452,
+      "keys": {
+        "guide": 395,
+        "menu": 401,
+        "back": 400,
+        "exit": 398,
+        "info": 402,
+        "play": 411,
+        "pause": 412,
+        "rewind": 406,
+        "forward": 413
+      },
+      "channel_up": 404,
+      "channel_down": 405
+    },
+    {
+      "verified": false,
+      "mapping_status": "extracted_from_simpl_not_physically_verified",
+      "id": "cocina-sonido",
+      "type": "audio",
+      "name": "Sonido Cocina",
+      "room": "Cocina",
+      "mute": 549,
+      "volume_up": 547,
+      "volume_down": 548,
+      "power_off_press": 543
+    },
+    {
+      "id": "general-luces-off",
+      "type": "scene",
+      "name": "Apagar todas las luces",
+      "press": 514,
+      "verified": false,
+      "mapping_source": "[General]Luces_Power_Off_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified"
+    },
+    {
+      "id": "general-equipos-off",
+      "type": "scene",
+      "name": "Apagar todos los equipos",
+      "press": 515,
+      "verified": false,
+      "mapping_source": "[General]Equipos_Apagado_Press",
+      "mapping_status": "extracted_from_simpl_not_physically_verified"
+    }
+  ]
+}

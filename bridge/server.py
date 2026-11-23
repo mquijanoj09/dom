@@ -1,11 +1,11 @@
-"""Puente entre la interfaz web y una Crestron CP3 por CIP.
+"""Puente entre la interfaz web y un procesador Crestron por CIP.
 
 La interfaz habla con este servicio por HTTP y WebSocket. Este servicio habla con la
-CP3 como si fuera un panel táctil (un IP ID de panel). No toca el programa del procesador.
+MC3 como si fuera un panel táctil (un IP ID de panel).
 
 Uso rápido:
     python -m bridge.server --demo                 # casa simulada, sin hardware
-    python -m bridge.server --config house.json    # procesador real
+    python -m bridge.server --config house.real.json --read-only    # procesador real
 """
 
 from __future__ import annotations
@@ -105,6 +105,25 @@ def slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", plain.lower()).strip("-") or "cuarto"
 
 
+def _as_ref(value: Any, where: str) -> int | dict[str, int]:
+    """Un join normal (entero) o un join de smart object: {"so": id_del_objeto, "join": n}."""
+    if isinstance(value, dict):
+        if set(value) != {"so", "join"}:
+            raise ConfigError(f"{where}: un smart object es {{\"so\": id, \"join\": n}}")
+        return {"so": _as_int(value["so"], f"{where}.so"), "join": _as_int(value["join"], f"{where}.join")}
+    return _as_int(value, where)
+
+
+def build_smart_digital(obj: int, join: int, value: bool) -> bytes:
+    """Digital de un smart object: sub-paquete 0x38 con [00 00 00][id] y dentro un digital normal.
+    Es el espejo de lo que la librería decodifica al recibir; no está verificado con un procesador real."""
+    from pycrestron_cip import protocol as proto
+    raw = join - 1
+    inner = bytes([3, proto.Cresnet.DIGITAL_REPEAT, raw & 0xFF, (raw >> 8) | (0 if value else 0x80)])
+    body = bytes([proto.Cresnet.SMART_OBJECT, 0, 0, 0, obj]) + inner
+    return proto.frame(proto.FrameType.DATA, bytes([0, 0, len(body)]) + body)
+
+
 def _check_plan(plan: Any, where: str) -> None:
     """Un plano 2D es opcional: ancho y alto en metros y, si se quiere, el contorno."""
     if not isinstance(plan, dict):
@@ -191,11 +210,11 @@ def load_config(path: Path) -> dict[str, Any]:
             keys = dev.get("keys", {})
             if not isinstance(keys, dict) or any(k not in TV_KEYS for k in keys):
                 raise ConfigError(f"'{dev_id}'.keys: usa solo {list(TV_KEYS)}")
-            dev["keys"] = {k: _as_int(v, f"'{dev_id}'.keys.{k}") for k, v in keys.items()} if keys else {}
+            dev["keys"] = {k: _as_ref(v, f"'{dev_id}'.keys.{k}") for k, v in keys.items()} if keys else {}
             if "digits" in dev:
                 if not isinstance(dev["digits"], list) or len(dev["digits"]) != 10:
                     raise ConfigError(f"'{dev_id}'.digits: deben ser 10 joins, del 0 al 9")
-                dev["digits"] = [_as_int(v, f"'{dev_id}'.digits[{i}]") for i, v in enumerate(dev["digits"])]
+                dev["digits"] = [_as_ref(v, f"'{dev_id}'.digits[{i}]") for i, v in enumerate(dev["digits"])]
         if dev.get("scope", "room") not in ("room", "house"):
             raise ConfigError(f"'{dev_id}': 'scope' debe ser 'room' o 'house'")
         for member in dev.get("members", []):
@@ -476,7 +495,7 @@ class House:
             "devices": [self.describe(d) for d in self.devices.values()],
         }
 
-    # --- eventos desde la CP3 -----------------------------------------------------
+    # --- eventos desde el procesador ---------------------------------------------
 
     def _on_join(self, update: JoinUpdate) -> None:
         for dev_id in self._index.get((update.type.value, update.join), []):
@@ -496,7 +515,7 @@ class House:
         self.link, self.link_detail = state, detail
         self._spawn(self.broadcast({"type": "link", "state": state, "detail": detail}))
 
-    # --- órdenes hacia la CP3 -----------------------------------------------------
+    # --- órdenes hacia el procesador ---------------------------------------------
 
     def _ready_for(self, dev_id: str) -> dict[str, Any]:
         dev = self.devices.get(dev_id)
@@ -538,14 +557,25 @@ class House:
             key = action[4:]
             if key not in dev.get("keys", {}):
                 raise web.HTTPBadRequest(text=f"El control de '{dev_id}' no tiene la tecla '{key}'")
-            await self.panel.pulse(dev["keys"][key])
+            await self._pulse_ref(dev["keys"][key])
         elif kind == "tv" and action.startswith("digit:") and action[6:].isdigit() and len(action) == 7:
             if not dev.get("digits"):
                 raise web.HTTPBadRequest(text=f"El control de '{dev_id}' no tiene teclado numérico")
-            await self.panel.pulse(dev["digits"][int(action[6:])])
+            await self._pulse_ref(dev["digits"][int(action[6:])])
         else:
             raise web.HTTPBadRequest(text=f"La acción '{action}' no existe para un dispositivo '{kind}'")
         log.info("acción %s -> %s", dev_id, action)
+
+    async def _pulse_ref(self, ref: int | dict[str, int]) -> None:
+        """Pulsa un join normal o uno de smart object."""
+        if isinstance(ref, int):
+            await self.panel.pulse(ref)
+            return
+        self.panel._write(build_smart_digital(ref["so"], ref["join"], True))  # noqa: SLF001
+        try:
+            await asyncio.sleep(0.1)
+        finally:
+            self.panel._write(build_smart_digital(ref["so"], ref["join"], False))  # noqa: SLF001
 
     async def _power(self, dev: dict[str, Any], action: str) -> None:
         """Encendido de audio o TV: un botón que alterna ('power') o dos botones ('power_on', 'power_off')."""
@@ -921,7 +951,7 @@ async def no_stale_files(request: web.Request, response: web.StreamResponse) -> 
 
 
 # --------------------------------------------------------------------------------------
-# Conexión con la CP3
+# Conexión con el procesador
 # --------------------------------------------------------------------------------------
 
 
@@ -990,7 +1020,7 @@ def make_app(house: House, token: str | None) -> web.Application:
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    ap = argparse.ArgumentParser(description="Puente web para una Crestron CP3")
+    ap = argparse.ArgumentParser(description="Puente web para procesadores Crestron por CIP")
     ap.add_argument("--config", type=Path, default=ROOT / "house.json")
     ap.add_argument("--demo", action="store_true", help="usa una casa simulada, sin procesador real")
     ap.add_argument("--read-only", action="store_true", help="solo muestra estados, no envía órdenes")

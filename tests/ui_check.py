@@ -66,6 +66,10 @@ async def open_page(browser, base: str, *, width: int = 1280, height: int = 900)
 
 async def check_demo(browser, base: str) -> None:
     page, errors = await open_page(browser, base)
+    await expect(page.locator("#view .home")).to_be_visible()
+    # La URL inicial no tiene hash. El aviso de carga de los 700 ms no debe reemplazar Inicio.
+    await page.wait_for_timeout(750)
+    await expect(page.locator("#view .home")).to_be_visible(timeout=500)
     await page.goto(base + "/#/room/sala")
     # "Todo" es un resumen con acciones; los controles detallados están en cada filtro.
     await expect(page.locator(".overview")).to_be_visible()

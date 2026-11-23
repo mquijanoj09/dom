@@ -1,0 +1,6489 @@
+{
+  "source": "Gardens 1002 Alexa Inicio Automatico.smw",
+  "panel": {
+    "name": "Crestron App",
+    "handle": "30",
+    "ip_id": "0x03"
+  },
+  "notes": [
+    "Panel outputs are commands from DOM to MC3; inputs are feedback to DOM.",
+    "Handles are SIMPL internal references, never CIP join numbers.",
+    "Non-digital pin indices require device-definition decoding before use as CIP joins.",
+    "The draft does not include every feature. All remaining raw connections are retained below."
+  ],
+  "counts": {
+    "commands": 375,
+    "feedback": 464,
+    "smart_objects": 38,
+    "draft_devices": {
+      "light": 18,
+      "scene": 26,
+      "shade": 5,
+      "audio": 6,
+      "tv": 10
+    }
+  },
+  "commands": [
+    {
+      "pin": "O1",
+      "signal_handle": 4,
+      "signal": "[General]_Fondos_1_Ipad",
+      "signal_type": "digital",
+      "digital_join": 1
+    },
+    {
+      "pin": "O2",
+      "signal_handle": 5,
+      "signal": "[General]_Fondos_2_Ipad",
+      "signal_type": "digital",
+      "digital_join": 2
+    },
+    {
+      "pin": "O3",
+      "signal_handle": 6,
+      "signal": "[General]_Fondos_3_Ipad",
+      "signal_type": "digital",
+      "digital_join": 3
+    },
+    {
+      "pin": "O4",
+      "signal_handle": 7,
+      "signal": "[General]_Fondos_4_Ipad",
+      "signal_type": "digital",
+      "digital_join": 4
+    },
+    {
+      "pin": "O22",
+      "signal_handle": 25,
+      "signal": "Iphone[General]Cortinas_Alcoba_Ppal_Press",
+      "signal_type": "digital",
+      "digital_join": 22
+    },
+    {
+      "pin": "O23",
+      "signal_handle": 26,
+      "signal": "Iphone[General]Cortinas_Alcoba_2y3_Press",
+      "signal_type": "digital",
+      "digital_join": 23
+    },
+    {
+      "pin": "O24",
+      "signal_handle": 33,
+      "signal": "Iphone[General]Volumen_Alcobas_Press",
+      "signal_type": "digital",
+      "digital_join": 24
+    },
+    {
+      "pin": "O25",
+      "signal_handle": 32,
+      "signal": "Iphone[General]Volumen_Area_Social_Press",
+      "signal_type": "digital",
+      "digital_join": 25
+    },
+    {
+      "pin": "O26",
+      "signal_handle": 1085,
+      "signal": "[Acceso]Luces_On/Off",
+      "signal_type": "digital",
+      "digital_join": 26
+    },
+    {
+      "pin": "O30",
+      "signal_handle": 2063,
+      "signal": "Stereo_Press",
+      "signal_type": "digital",
+      "digital_join": 30
+    },
+    {
+      "pin": "O31",
+      "signal_handle": 2061,
+      "signal": "Pro_Logic_II_Movie_Press",
+      "signal_type": "digital",
+      "digital_join": 31
+    },
+    {
+      "pin": "O32",
+      "signal_handle": 2067,
+      "signal": "Pro_Logic_II_Music_Press",
+      "signal_type": "digital",
+      "digital_join": 32
+    },
+    {
+      "pin": "O33",
+      "signal_handle": 2068,
+      "signal": "Pro_Logic_II_Game_Press",
+      "signal_type": "digital",
+      "digital_join": 33
+    },
+    {
+      "pin": "O34",
+      "signal_handle": 2070,
+      "signal": "Neo_6_Cinema_Press",
+      "signal_type": "digital",
+      "digital_join": 34
+    },
+    {
+      "pin": "O35",
+      "signal_handle": 2069,
+      "signal": "Neo_6_Music_Press",
+      "signal_type": "digital",
+      "digital_join": 35
+    },
+    {
+      "pin": "O36",
+      "signal_handle": 2065,
+      "signal": "Dts_Neo_6_Press",
+      "signal_type": "digital",
+      "digital_join": 36
+    },
+    {
+      "pin": "O140",
+      "signal_handle": 2077,
+      "signal": "Estar_Stereo_Press",
+      "signal_type": "digital",
+      "digital_join": 140
+    },
+    {
+      "pin": "O141",
+      "signal_handle": 2078,
+      "signal": "Estar_Pro_Logic_II_Movie_Press",
+      "signal_type": "digital",
+      "digital_join": 141
+    },
+    {
+      "pin": "O142",
+      "signal_handle": 2079,
+      "signal": "Estar_Pro_Logic_II_Music_Press",
+      "signal_type": "digital",
+      "digital_join": 142
+    },
+    {
+      "pin": "O143",
+      "signal_handle": 2080,
+      "signal": "Estar_Pro_Logic_II_Game_Press",
+      "signal_type": "digital",
+      "digital_join": 143
+    },
+    {
+      "pin": "O144",
+      "signal_handle": 2081,
+      "signal": "Estar_Neo_6_Cinema_Press",
+      "signal_type": "digital",
+      "digital_join": 144
+    },
+    {
+      "pin": "O145",
+      "signal_handle": 2082,
+      "signal": "Estar_Neo_6_Music_Press",
+      "signal_type": "digital",
+      "digital_join": 145
+    },
+    {
+      "pin": "O146",
+      "signal_handle": 2090,
+      "signal": "Estar_Dts_Neo_6_Press",
+      "signal_type": "digital",
+      "digital_join": 146
+    },
+    {
+      "pin": "O150",
+      "signal_handle": 381,
+      "signal": "[Alcoba_Ppal.]Mute_Press",
+      "signal_type": "digital",
+      "digital_join": 150
+    },
+    {
+      "pin": "O151",
+      "signal_handle": 346,
+      "signal": "[Alcoba_Ppal.]Vol-_Press",
+      "signal_type": "digital",
+      "digital_join": 151
+    },
+    {
+      "pin": "O152",
+      "signal_handle": 345,
+      "signal": "[Alcoba_Ppal.]Vol+_Press",
+      "signal_type": "digital",
+      "digital_join": 152
+    },
+    {
+      "pin": "O156",
+      "signal_handle": 514,
+      "signal": "[Alcoba_Ppal]Directv_Guide_Press",
+      "signal_type": "digital",
+      "digital_join": 156
+    },
+    {
+      "pin": "O157",
+      "signal_handle": 515,
+      "signal": "[Alcoba_Ppal]Directv_Active_Press",
+      "signal_type": "digital",
+      "digital_join": 157
+    },
+    {
+      "pin": "O158",
+      "signal_handle": 516,
+      "signal": "[Alcoba_Ppal]Directv_List_Press",
+      "signal_type": "digital",
+      "digital_join": 158
+    },
+    {
+      "pin": "O159",
+      "signal_handle": 517,
+      "signal": "[Alcoba_Ppal]Directv_Exit_Press",
+      "signal_type": "digital",
+      "digital_join": 159
+    },
+    {
+      "pin": "O160",
+      "signal_handle": 518,
+      "signal": "[Alcoba_Ppal]Directv_Prev_Press",
+      "signal_type": "digital",
+      "digital_join": 160
+    },
+    {
+      "pin": "O161",
+      "signal_handle": 519,
+      "signal": "[Alcoba_Ppal]Directv_Back_Press",
+      "signal_type": "digital",
+      "digital_join": 161
+    },
+    {
+      "pin": "O162",
+      "signal_handle": 520,
+      "signal": "[Alcoba_Ppal]Directv_Menu_Press",
+      "signal_type": "digital",
+      "digital_join": 162
+    },
+    {
+      "pin": "O163",
+      "signal_handle": 521,
+      "signal": "[Alcoba_Ppal]Directv_Info_Press",
+      "signal_type": "digital",
+      "digital_join": 163
+    },
+    {
+      "pin": "O164",
+      "signal_handle": 522,
+      "signal": "[Alcoba_Ppal]Directv_Power_Press",
+      "signal_type": "digital",
+      "digital_join": 164
+    },
+    {
+      "pin": "O165",
+      "signal_handle": 523,
+      "signal": "[Alcoba_Ppal]Directv_CH+_Press",
+      "signal_type": "digital",
+      "digital_join": 165
+    },
+    {
+      "pin": "O166",
+      "signal_handle": 524,
+      "signal": "[Alcoba_Ppal]Directv_CH-_Press",
+      "signal_type": "digital",
+      "digital_join": 166
+    },
+    {
+      "pin": "O167",
+      "signal_handle": 525,
+      "signal": "[Alcoba_Ppal]Directv_Rew_Press",
+      "signal_type": "digital",
+      "digital_join": 167
+    },
+    {
+      "pin": "O168",
+      "signal_handle": 526,
+      "signal": "[Alcoba_Ppal]Directv_Replay_Press",
+      "signal_type": "digital",
+      "digital_join": 168
+    },
+    {
+      "pin": "O169",
+      "signal_handle": 527,
+      "signal": "[Alcoba_Ppal]Directv_Download_Press",
+      "signal_type": "digital",
+      "digital_join": 169
+    },
+    {
+      "pin": "O170",
+      "signal_handle": 528,
+      "signal": "[Alcoba_Ppal]Directv_Stop_Press",
+      "signal_type": "digital",
+      "digital_join": 170
+    },
+    {
+      "pin": "O171",
+      "signal_handle": 529,
+      "signal": "[Alcoba_Ppal]Directv_Rec_Press",
+      "signal_type": "digital",
+      "digital_join": 171
+    },
+    {
+      "pin": "O172",
+      "signal_handle": 530,
+      "signal": "[Alcoba_Ppal]Directv_Play_Press",
+      "signal_type": "digital",
+      "digital_join": 172
+    },
+    {
+      "pin": "O173",
+      "signal_handle": 531,
+      "signal": "[Alcoba_Ppal]Directv_Pause_Press",
+      "signal_type": "digital",
+      "digital_join": 173
+    },
+    {
+      "pin": "O174",
+      "signal_handle": 532,
+      "signal": "[Alcoba_Ppal]Directv_Fwd_Press",
+      "signal_type": "digital",
+      "digital_join": 174
+    },
+    {
+      "pin": "O175",
+      "signal_handle": 533,
+      "signal": "[Alcoba_Ppal]Directv_Red_Press",
+      "signal_type": "digital",
+      "digital_join": 175
+    },
+    {
+      "pin": "O176",
+      "signal_handle": 534,
+      "signal": "[Alcoba_Ppal]Directv_Green_Press",
+      "signal_type": "digital",
+      "digital_join": 176
+    },
+    {
+      "pin": "O177",
+      "signal_handle": 535,
+      "signal": "[Alcoba_Ppal]Directv_Yellow_Press",
+      "signal_type": "digital",
+      "digital_join": 177
+    },
+    {
+      "pin": "O178",
+      "signal_handle": 536,
+      "signal": "[Alcoba_Ppal]Directv_Blue_Press",
+      "signal_type": "digital",
+      "digital_join": 178
+    },
+    {
+      "pin": "O179",
+      "signal_handle": 513,
+      "signal": "[Alcoba_Ppal]Directv_Enter_Press",
+      "signal_type": "digital",
+      "digital_join": 179
+    },
+    {
+      "pin": "O180",
+      "signal_handle": 439,
+      "signal": "[Alcoba_Ppal]Bluray_Audio_Press",
+      "signal_type": "digital",
+      "digital_join": 180
+    },
+    {
+      "pin": "O181",
+      "signal_handle": 440,
+      "signal": "[Alcoba_Ppal]Bluray_Menu_Press",
+      "signal_type": "digital",
+      "digital_join": 181
+    },
+    {
+      "pin": "O182",
+      "signal_handle": 441,
+      "signal": "[Alcoba_Ppal]Bluray_Subtitle_Press",
+      "signal_type": "digital",
+      "digital_join": 182
+    },
+    {
+      "pin": "O183",
+      "signal_handle": 442,
+      "signal": "[Alcoba_Ppal]Bluray_Topmenu_Press",
+      "signal_type": "digital",
+      "digital_join": 183
+    },
+    {
+      "pin": "O184",
+      "signal_handle": 443,
+      "signal": "[Alcoba_Ppal]Bluray_Home_Press",
+      "signal_type": "digital",
+      "digital_join": 184
+    },
+    {
+      "pin": "O185",
+      "signal_handle": 444,
+      "signal": "[Alcoba_Ppal]Bluray_Options_Press",
+      "signal_type": "digital",
+      "digital_join": 185
+    },
+    {
+      "pin": "O186",
+      "signal_handle": 445,
+      "signal": "[Alcoba_Ppal]Bluray_Return_Press",
+      "signal_type": "digital",
+      "digital_join": 186
+    },
+    {
+      "pin": "O187",
+      "signal_handle": 446,
+      "signal": "[Alcoba_Ppal]Bluray_Rew_Press",
+      "signal_type": "digital",
+      "digital_join": 187
+    },
+    {
+      "pin": "O188",
+      "signal_handle": 447,
+      "signal": "[Alcoba_Ppal]Bluray_Previous_Press",
+      "signal_type": "digital",
+      "digital_join": 188
+    },
+    {
+      "pin": "O189",
+      "signal_handle": 448,
+      "signal": "[Alcoba_Ppal]Bluray_Stop_Press",
+      "signal_type": "digital",
+      "digital_join": 189
+    },
+    {
+      "pin": "O190",
+      "signal_handle": 449,
+      "signal": "[Alcoba_Ppal]Bluray_Play_Press",
+      "signal_type": "digital",
+      "digital_join": 190
+    },
+    {
+      "pin": "O191",
+      "signal_handle": 450,
+      "signal": "[Alcoba_Ppal]Bluray_Pause_Press",
+      "signal_type": "digital",
+      "digital_join": 191
+    },
+    {
+      "pin": "O192",
+      "signal_handle": 451,
+      "signal": "[Alcoba_Ppal]Bluray_Next_Press",
+      "signal_type": "digital",
+      "digital_join": 192
+    },
+    {
+      "pin": "O193",
+      "signal_handle": 452,
+      "signal": "[Alcoba_Ppal]Bluray_Fwd_Press",
+      "signal_type": "digital",
+      "digital_join": 193
+    },
+    {
+      "pin": "O194",
+      "signal_handle": 453,
+      "signal": "[Alcoba_Ppal]Bluray_Power_Press",
+      "signal_type": "digital",
+      "digital_join": 194
+    },
+    {
+      "pin": "O195",
+      "signal_handle": 454,
+      "signal": "[Alcoba_Ppal]Bluray_Red_Press",
+      "signal_type": "digital",
+      "digital_join": 195
+    },
+    {
+      "pin": "O196",
+      "signal_handle": 455,
+      "signal": "[Alcoba_Ppal]Bluray_Green_Press",
+      "signal_type": "digital",
+      "digital_join": 196
+    },
+    {
+      "pin": "O197",
+      "signal_handle": 456,
+      "signal": "[Alcoba_Ppal]Bluray_Yellow_Press",
+      "signal_type": "digital",
+      "digital_join": 197
+    },
+    {
+      "pin": "O198",
+      "signal_handle": 457,
+      "signal": "[Alcoba_Ppal]Bluray_Blue_Press",
+      "signal_type": "digital",
+      "digital_join": 198
+    },
+    {
+      "pin": "O200",
+      "signal_handle": 690,
+      "signal": "[Alcoba_Ppal]Tv_Options_Press",
+      "signal_type": "digital",
+      "digital_join": 200
+    },
+    {
+      "pin": "O201",
+      "signal_handle": 691,
+      "signal": "[Alcoba_Ppal]Tv_List_Press",
+      "signal_type": "digital",
+      "digital_join": 201
+    },
+    {
+      "pin": "O202",
+      "signal_handle": 692,
+      "signal": "[Alcoba_Ppal]Tv_Exit_Press",
+      "signal_type": "digital",
+      "digital_join": 202
+    },
+    {
+      "pin": "O203",
+      "signal_handle": 693,
+      "signal": "[Alcoba_Ppal]Tv_Power_Press",
+      "signal_type": "digital",
+      "digital_join": 203
+    },
+    {
+      "pin": "O204",
+      "signal_handle": 694,
+      "signal": "[Alcoba_Ppal]Tv_Input_Press",
+      "signal_type": "digital",
+      "digital_join": 204
+    },
+    {
+      "pin": "O205",
+      "signal_handle": 695,
+      "signal": "[Alcoba_Ppal]Tv_DOT_Press",
+      "signal_type": "digital",
+      "digital_join": 205
+    },
+    {
+      "pin": "O206",
+      "signal_handle": 696,
+      "signal": "[Alcoba_Ppal]Tv_Guide_Press",
+      "signal_type": "digital",
+      "digital_join": 206
+    },
+    {
+      "pin": "O207",
+      "signal_handle": 697,
+      "signal": "[Alcoba_Ppal]Tv_Menu_Press",
+      "signal_type": "digital",
+      "digital_join": 207
+    },
+    {
+      "pin": "O208",
+      "signal_handle": 698,
+      "signal": "[Alcoba_Ppal]Tv_Return_Press",
+      "signal_type": "digital",
+      "digital_join": 208
+    },
+    {
+      "pin": "O209",
+      "signal_handle": 699,
+      "signal": "[Alcoba_Ppal]Tv_ANT_Press",
+      "signal_type": "digital",
+      "digital_join": 209
+    },
+    {
+      "pin": "O210",
+      "signal_handle": 700,
+      "signal": "[Alcoba_Ppal]Tv_CH+_Press",
+      "signal_type": "digital",
+      "digital_join": 210
+    },
+    {
+      "pin": "O211",
+      "signal_handle": 701,
+      "signal": "[Alcoba_Ppal]Tv_CH-_Press",
+      "signal_type": "digital",
+      "digital_join": 211
+    },
+    {
+      "pin": "O212",
+      "signal_handle": 702,
+      "signal": "[Alcoba_Ppal]Tv_Rewind_Press",
+      "signal_type": "digital",
+      "digital_join": 212
+    },
+    {
+      "pin": "O213",
+      "signal_handle": 703,
+      "signal": "[Alcoba_Ppal]Tv_Prev_Press",
+      "signal_type": "digital",
+      "digital_join": 213
+    },
+    {
+      "pin": "O214",
+      "signal_handle": 704,
+      "signal": "[Alcoba_Ppal]Tv_Stop_Press",
+      "signal_type": "digital",
+      "digital_join": 214
+    },
+    {
+      "pin": "O215",
+      "signal_handle": 705,
+      "signal": "[Alcoba_Ppal]Tv_Pause_Press",
+      "signal_type": "digital",
+      "digital_join": 215
+    },
+    {
+      "pin": "O216",
+      "signal_handle": 706,
+      "signal": "[Alcoba_Ppal]Tv_Play_Press",
+      "signal_type": "digital",
+      "digital_join": 216
+    },
+    {
+      "pin": "O217",
+      "signal_handle": 707,
+      "signal": "[Alcoba_Ppal]Tv_Next_Press",
+      "signal_type": "digital",
+      "digital_join": 217
+    },
+    {
+      "pin": "O218",
+      "signal_handle": 708,
+      "signal": "[Alcoba_Ppal]Tv_Forward_Press",
+      "signal_type": "digital",
+      "digital_join": 218
+    },
+    {
+      "pin": "O219",
+      "signal_handle": 709,
+      "signal": "[Alcoba_Ppal]Tv_Red_Press",
+      "signal_type": "digital",
+      "digital_join": 219
+    },
+    {
+      "pin": "O220",
+      "signal_handle": 710,
+      "signal": "[Alcoba_Ppal]Tv_Green_Press",
+      "signal_type": "digital",
+      "digital_join": 220
+    },
+    {
+      "pin": "O221",
+      "signal_handle": 711,
+      "signal": "[Alcoba_Ppal]Tv_Yellow_Press",
+      "signal_type": "digital",
+      "digital_join": 221
+    },
+    {
+      "pin": "O222",
+      "signal_handle": 712,
+      "signal": "[Alcoba_Ppal]Tv_Blue_Press",
+      "signal_type": "digital",
+      "digital_join": 222
+    },
+    {
+      "pin": "O223",
+      "signal_handle": 2060,
+      "signal": "[Alcoba_Ppal]Tv_Netflix_Press",
+      "signal_type": "digital",
+      "digital_join": 223
+    },
+    {
+      "pin": "O224",
+      "signal_handle": 1252,
+      "signal": "[Alcoba]AppleTV_Play-Pause_Press",
+      "signal_type": "digital",
+      "digital_join": 224
+    },
+    {
+      "pin": "O225",
+      "signal_handle": 1253,
+      "signal": "[Alcoba]AppleTV_Menu_Press",
+      "signal_type": "digital",
+      "digital_join": 225
+    },
+    {
+      "pin": "O227",
+      "signal_handle": 1265,
+      "signal": "[Alcoba]Equipos_Off_Press",
+      "signal_type": "digital",
+      "digital_join": 227
+    },
+    {
+      "pin": "O228",
+      "signal_handle": 338,
+      "signal": "[Alcoba_Ppal.]Receiver_Power_Off_Press",
+      "signal_type": "digital",
+      "digital_join": 228
+    },
+    {
+      "pin": "O229",
+      "signal_handle": 538,
+      "signal": "[Alcoba_Ppal]Tv_Power_Off_Press",
+      "signal_type": "digital",
+      "digital_join": 229
+    },
+    {
+      "pin": "O230",
+      "signal_handle": 537,
+      "signal": "[Alcoba_Ppal]DirecTv_Power_Off_Press",
+      "signal_type": "digital",
+      "digital_join": 230
+    },
+    {
+      "pin": "O231",
+      "signal_handle": 459,
+      "signal": "[Alcoba_Ppal]Bluray_Power_Off_Press",
+      "signal_type": "digital",
+      "digital_join": 231
+    },
+    {
+      "pin": "O233",
+      "signal_handle": 368,
+      "signal": "[Alcoba_Ppal.][Receiver]Preset_-_Buf",
+      "signal_type": "digital",
+      "digital_join": 233
+    },
+    {
+      "pin": "O234",
+      "signal_handle": 367,
+      "signal": "[Alcoba_Ppal.][Receiver]Preset_+_Buf",
+      "signal_type": "digital",
+      "digital_join": 234
+    },
+    {
+      "pin": "O235",
+      "signal_handle": 370,
+      "signal": "[Alcoba_Ppal.][Receiver]Dial_-_Buf",
+      "signal_type": "digital",
+      "digital_join": 235
+    },
+    {
+      "pin": "O236",
+      "signal_handle": 369,
+      "signal": "[Alcoba_Ppal.][Receiver]Dial_+_Buf",
+      "signal_type": "digital",
+      "digital_join": 236
+    },
+    {
+      "pin": "O237",
+      "signal_handle": 355,
+      "signal": "[Alcoba_Ppal.][Receiver]FM_Buf",
+      "signal_type": "digital",
+      "digital_join": 237
+    },
+    {
+      "pin": "O238",
+      "signal_handle": 354,
+      "signal": "[Alcoba_Ppal.][Receiver]AM_Buf",
+      "signal_type": "digital",
+      "digital_join": 238
+    },
+    {
+      "pin": "O240",
+      "signal_handle": 1098,
+      "signal": "[Alcoba_2]Room_Volume_Mute_Press",
+      "signal_type": "digital",
+      "digital_join": 240
+    },
+    {
+      "pin": "O241",
+      "signal_handle": 1097,
+      "signal": "[Alcoba_2]Room_Volume_Dn_Press",
+      "signal_type": "digital",
+      "digital_join": 241
+    },
+    {
+      "pin": "O242",
+      "signal_handle": 1096,
+      "signal": "[Alcoba_2]Room_Volume_Up_Press",
+      "signal_type": "digital",
+      "digital_join": 242
+    },
+    {
+      "pin": "O245",
+      "signal_handle": 777,
+      "signal": "[Alcoba2]Directv_Guide_Press",
+      "signal_type": "digital",
+      "digital_join": 245
+    },
+    {
+      "pin": "O246",
+      "signal_handle": 778,
+      "signal": "[Alcoba2]Directv_Active_Press",
+      "signal_type": "digital",
+      "digital_join": 246
+    },
+    {
+      "pin": "O247",
+      "signal_handle": 779,
+      "signal": "[Alcoba2]Directv_List_Press",
+      "signal_type": "digital",
+      "digital_join": 247
+    },
+    {
+      "pin": "O248",
+      "signal_handle": 780,
+      "signal": "[Alcoba2]Directv_Exit_Press",
+      "signal_type": "digital",
+      "digital_join": 248
+    },
+    {
+      "pin": "O249",
+      "signal_handle": 781,
+      "signal": "[Alcoba2]Directv_Prev_Press",
+      "signal_type": "digital",
+      "digital_join": 249
+    },
+    {
+      "pin": "O250",
+      "signal_handle": 782,
+      "signal": "[Alcoba2]Directv_Back_Press",
+      "signal_type": "digital",
+      "digital_join": 250
+    },
+    {
+      "pin": "O251",
+      "signal_handle": 783,
+      "signal": "[Alcoba2]Directv_Menu_Press",
+      "signal_type": "digital",
+      "digital_join": 251
+    },
+    {
+      "pin": "O252",
+      "signal_handle": 784,
+      "signal": "[Alcoba2]Directv_Info_Press",
+      "signal_type": "digital",
+      "digital_join": 252
+    },
+    {
+      "pin": "O253",
+      "signal_handle": 785,
+      "signal": "[Alcoba2]Directv_Power_Press",
+      "signal_type": "digital",
+      "digital_join": 253
+    },
+    {
+      "pin": "O254",
+      "signal_handle": 786,
+      "signal": "[Alcoba2]Directv_CH+_Press",
+      "signal_type": "digital",
+      "digital_join": 254
+    },
+    {
+      "pin": "O255",
+      "signal_handle": 787,
+      "signal": "[Alcoba2]Directv_CH-_Press",
+      "signal_type": "digital",
+      "digital_join": 255
+    },
+    {
+      "pin": "O256",
+      "signal_handle": 788,
+      "signal": "[Alcoba2]Directv_Rew_Press",
+      "signal_type": "digital",
+      "digital_join": 256
+    },
+    {
+      "pin": "O257",
+      "signal_handle": 789,
+      "signal": "[Alcoba2]Directv_Replay_Press",
+      "signal_type": "digital",
+      "digital_join": 257
+    },
+    {
+      "pin": "O258",
+      "signal_handle": 790,
+      "signal": "[Alcoba2]Directv_Download_Press",
+      "signal_type": "digital",
+      "digital_join": 258
+    },
+    {
+      "pin": "O259",
+      "signal_handle": 791,
+      "signal": "[Alcoba2]Directv_Stop_Press",
+      "signal_type": "digital",
+      "digital_join": 259
+    },
+    {
+      "pin": "O260",
+      "signal_handle": 792,
+      "signal": "[Alcoba2]Directv_Rec_Press",
+      "signal_type": "digital",
+      "digital_join": 260
+    },
+    {
+      "pin": "O261",
+      "signal_handle": 793,
+      "signal": "[Alcoba2]Directv_Play_Press",
+      "signal_type": "digital",
+      "digital_join": 261
+    },
+    {
+      "pin": "O262",
+      "signal_handle": 794,
+      "signal": "[Alcoba2]Directv_Pause_Press",
+      "signal_type": "digital",
+      "digital_join": 262
+    },
+    {
+      "pin": "O263",
+      "signal_handle": 795,
+      "signal": "[Alcoba2]Directv_Fwd_Press",
+      "signal_type": "digital",
+      "digital_join": 263
+    },
+    {
+      "pin": "O264",
+      "signal_handle": 796,
+      "signal": "[Alcoba2]Directv_Red_Press",
+      "signal_type": "digital",
+      "digital_join": 264
+    },
+    {
+      "pin": "O265",
+      "signal_handle": 797,
+      "signal": "[Alcoba2]Directv_Green_Press",
+      "signal_type": "digital",
+      "digital_join": 265
+    },
+    {
+      "pin": "O266",
+      "signal_handle": 798,
+      "signal": "[Alcoba2]Directv_Yellow_Press",
+      "signal_type": "digital",
+      "digital_join": 266
+    },
+    {
+      "pin": "O267",
+      "signal_handle": 799,
+      "signal": "[Alcoba2]Directv_Blue_Press",
+      "signal_type": "digital",
+      "digital_join": 267
+    },
+    {
+      "pin": "O268",
+      "signal_handle": 776,
+      "signal": "[Alcoba2]Directv_Enter_Press",
+      "signal_type": "digital",
+      "digital_join": 268
+    },
+    {
+      "pin": "O270",
+      "signal_handle": 828,
+      "signal": "[Alcoba2]Tv_Options_Press",
+      "signal_type": "digital",
+      "digital_join": 270
+    },
+    {
+      "pin": "O271",
+      "signal_handle": 829,
+      "signal": "[Alcoba2]Tv_List_Press",
+      "signal_type": "digital",
+      "digital_join": 271
+    },
+    {
+      "pin": "O272",
+      "signal_handle": 830,
+      "signal": "[Alcoba2]Tv_Exit_Press",
+      "signal_type": "digital",
+      "digital_join": 272
+    },
+    {
+      "pin": "O273",
+      "signal_handle": 831,
+      "signal": "[Alcoba2]Tv_Power_Press",
+      "signal_type": "digital",
+      "digital_join": 273
+    },
+    {
+      "pin": "O274",
+      "signal_handle": 832,
+      "signal": "[Alcoba2]Tv_Input_Press",
+      "signal_type": "digital",
+      "digital_join": 274
+    },
+    {
+      "pin": "O275",
+      "signal_handle": 833,
+      "signal": "[Alcoba2]Tv_DOT_Press",
+      "signal_type": "digital",
+      "digital_join": 275
+    },
+    {
+      "pin": "O276",
+      "signal_handle": 834,
+      "signal": "[Alcoba2]Tv_Guide_Press",
+      "signal_type": "digital",
+      "digital_join": 276
+    },
+    {
+      "pin": "O277",
+      "signal_handle": 835,
+      "signal": "[Alcoba2]Tv_Menu_Press",
+      "signal_type": "digital",
+      "digital_join": 277
+    },
+    {
+      "pin": "O278",
+      "signal_handle": 836,
+      "signal": "[Alcoba2]Tv_Return_Press",
+      "signal_type": "digital",
+      "digital_join": 278
+    },
+    {
+      "pin": "O279",
+      "signal_handle": 837,
+      "signal": "[Alcoba2]Tv_ANT_Press",
+      "signal_type": "digital",
+      "digital_join": 279
+    },
+    {
+      "pin": "O280",
+      "signal_handle": 838,
+      "signal": "[Alcoba2]Tv_CH+_Press",
+      "signal_type": "digital",
+      "digital_join": 280
+    },
+    {
+      "pin": "O281",
+      "signal_handle": 839,
+      "signal": "[Alcoba2]Tv_CH-_Press",
+      "signal_type": "digital",
+      "digital_join": 281
+    },
+    {
+      "pin": "O282",
+      "signal_handle": 840,
+      "signal": "[Alcoba2]Tv_Rewind_Press",
+      "signal_type": "digital",
+      "digital_join": 282
+    },
+    {
+      "pin": "O283",
+      "signal_handle": 841,
+      "signal": "[Alcoba2]Tv_Prev_Press",
+      "signal_type": "digital",
+      "digital_join": 283
+    },
+    {
+      "pin": "O284",
+      "signal_handle": 842,
+      "signal": "[Alcoba2]Tv_Stop_Press",
+      "signal_type": "digital",
+      "digital_join": 284
+    },
+    {
+      "pin": "O285",
+      "signal_handle": 843,
+      "signal": "[Alcoba2]Tv_Pause_Press",
+      "signal_type": "digital",
+      "digital_join": 285
+    },
+    {
+      "pin": "O286",
+      "signal_handle": 844,
+      "signal": "[Alcoba2]Tv_Play_Press",
+      "signal_type": "digital",
+      "digital_join": 286
+    },
+    {
+      "pin": "O287",
+      "signal_handle": 845,
+      "signal": "[Alcoba2]Tv_Next_Press",
+      "signal_type": "digital",
+      "digital_join": 287
+    },
+    {
+      "pin": "O288",
+      "signal_handle": 846,
+      "signal": "[Alcoba2]Tv_Forward_Press",
+      "signal_type": "digital",
+      "digital_join": 288
+    },
+    {
+      "pin": "O289",
+      "signal_handle": 847,
+      "signal": "[Alcoba2]Tv_Red_Press",
+      "signal_type": "digital",
+      "digital_join": 289
+    },
+    {
+      "pin": "O290",
+      "signal_handle": 848,
+      "signal": "[Alcoba2]Tv_Green_Press",
+      "signal_type": "digital",
+      "digital_join": 290
+    },
+    {
+      "pin": "O291",
+      "signal_handle": 849,
+      "signal": "[Alcoba2]Tv_Yellow_Press",
+      "signal_type": "digital",
+      "digital_join": 291
+    },
+    {
+      "pin": "O292",
+      "signal_handle": 850,
+      "signal": "[Alcoba2]Tv_Blue_Press",
+      "signal_type": "digital",
+      "digital_join": 292
+    },
+    {
+      "pin": "O294",
+      "signal_handle": 876,
+      "signal": "[Alcoba_2_Home_RCA_Press",
+      "signal_type": "digital",
+      "digital_join": 294
+    },
+    {
+      "pin": "O295",
+      "signal_handle": 827,
+      "signal": "[Alcoba_2_Home_HDMI_Press",
+      "signal_type": "digital",
+      "digital_join": 295
+    },
+    {
+      "pin": "O298",
+      "signal_handle": 1261,
+      "signal": "[Alcoba2]Equipos_Off_Press",
+      "signal_type": "digital",
+      "digital_join": 298
+    },
+    {
+      "pin": "O299",
+      "signal_handle": 1103,
+      "signal": "[Alcoba_2]Room_Power_Off_Press",
+      "signal_type": "digital",
+      "digital_join": 299
+    },
+    {
+      "pin": "O300",
+      "signal_handle": 803,
+      "signal": "[Alcoba2]Tv_Power_Off_Press",
+      "signal_type": "digital",
+      "digital_join": 300
+    },
+    {
+      "pin": "O301",
+      "signal_handle": 801,
+      "signal": "[Alcoba2]DirecTv_Power_Off_Press",
+      "signal_type": "digital",
+      "digital_join": 301
+    },
+    {
+      "pin": "O310",
+      "signal_handle": 1246,
+      "signal": "[Alcoba_3]Room_Volume_Mute_Press",
+      "signal_type": "digital",
+      "digital_join": 310
+    },
+    {
+      "pin": "O311",
+      "signal_handle": 1245,
+      "signal": "[Alcoba_3]Room_Volume_Dn_Press",
+      "signal_type": "digital",
+      "digital_join": 311
+    },
+    {
+      "pin": "O312",
+      "signal_handle": 1244,
+      "signal": "[Alcoba_3]Room_Volume_Up_Press",
+      "signal_type": "digital",
+      "digital_join": 312
+    },
+    {
+      "pin": "O315",
+      "signal_handle": 961,
+      "signal": "[Alcoba3]Directv_Guide_Press",
+      "signal_type": "digital",
+      "digital_join": 315
+    },
+    {
+      "pin": "O316",
+      "signal_handle": 962,
+      "signal": "[Alcoba3]Directv_Active_Press",
+      "signal_type": "digital",
+      "digital_join": 316
+    },
+    {
+      "pin": "O317",
+      "signal_handle": 963,
+      "signal": "[Alcoba3]Directv_List_Press",
+      "signal_type": "digital",
+      "digital_join": 317
+    },
+    {
+      "pin": "O318",
+      "signal_handle": 964,
+      "signal": "[Alcoba3]Directv_Exit_Press",
+      "signal_type": "digital",
+      "digital_join": 318
+    },
+    {
+      "pin": "O319",
+      "signal_handle": 965,
+      "signal": "[Alcoba3]Directv_Prev_Press",
+      "signal_type": "digital",
+      "digital_join": 319
+    },
+    {
+      "pin": "O320",
+      "signal_handle": 966,
+      "signal": "[Alcoba3]Directv_Back_Press",
+      "signal_type": "digital",
+      "digital_join": 320
+    },
+    {
+      "pin": "O321",
+      "signal_handle": 967,
+      "signal": "[Alcoba3]Directv_Menu_Press",
+      "signal_type": "digital",
+      "digital_join": 321
+    },
+    {
+      "pin": "O322",
+      "signal_handle": 968,
+      "signal": "[Alcoba3]Directv_Info_Press",
+      "signal_type": "digital",
+      "digital_join": 322
+    },
+    {
+      "pin": "O323",
+      "signal_handle": 969,
+      "signal": "[Alcoba3]Directv_Power_Press",
+      "signal_type": "digital",
+      "digital_join": 323
+    },
+    {
+      "pin": "O324",
+      "signal_handle": 970,
+      "signal": "[Alcoba3]Directv_CH+_Press",
+      "signal_type": "digital",
+      "digital_join": 324
+    },
+    {
+      "pin": "O325",
+      "signal_handle": 971,
+      "signal": "[Alcoba3]Directv_CH-_Press",
+      "signal_type": "digital",
+      "digital_join": 325
+    },
+    {
+      "pin": "O326",
+      "signal_handle": 972,
+      "signal": "[Alcoba3]Directv_Rew_Press",
+      "signal_type": "digital",
+      "digital_join": 326
+    },
+    {
+      "pin": "O327",
+      "signal_handle": 973,
+      "signal": "[Alcoba3]Directv_Replay_Press",
+      "signal_type": "digital",
+      "digital_join": 327
+    },
+    {
+      "pin": "O328",
+      "signal_handle": 974,
+      "signal": "[Alcoba3]Directv_Download_Press",
+      "signal_type": "digital",
+      "digital_join": 328
+    },
+    {
+      "pin": "O329",
+      "signal_handle": 975,
+      "signal": "[Alcoba3]Directv_Stop_Press",
+      "signal_type": "digital",
+      "digital_join": 329
+    },
+    {
+      "pin": "O330",
+      "signal_handle": 976,
+      "signal": "[Alcoba3]Directv_Rec_Press",
+      "signal_type": "digital",
+      "digital_join": 330
+    },
+    {
+      "pin": "O331",
+      "signal_handle": 977,
+      "signal": "[Alcoba3]Directv_Play_Press",
+      "signal_type": "digital",
+      "digital_join": 331
+    },
+    {
+      "pin": "O332",
+      "signal_handle": 978,
+      "signal": "[Alcoba3]Directv_Pause_Press",
+      "signal_type": "digital",
+      "digital_join": 332
+    },
+    {
+      "pin": "O333",
+      "signal_handle": 979,
+      "signal": "[Alcoba3]Directv_Fwd_Press",
+      "signal_type": "digital",
+      "digital_join": 333
+    },
+    {
+      "pin": "O334",
+      "signal_handle": 980,
+      "signal": "[Alcoba3]Directv_Red_Press",
+      "signal_type": "digital",
+      "digital_join": 334
+    },
+    {
+      "pin": "O335",
+      "signal_handle": 981,
+      "signal": "[Alcoba3]Directv_Green_Press",
+      "signal_type": "digital",
+      "digital_join": 335
+    },
+    {
+      "pin": "O336",
+      "signal_handle": 982,
+      "signal": "[Alcoba3]Directv_Yellow_Press",
+      "signal_type": "digital",
+      "digital_join": 336
+    },
+    {
+      "pin": "O337",
+      "signal_handle": 983,
+      "signal": "[Alcoba3]Directv_Blue_Press",
+      "signal_type": "digital",
+      "digital_join": 337
+    },
+    {
+      "pin": "O338",
+      "signal_handle": 960,
+      "signal": "[Alcoba3]Directv_Enter_Press",
+      "signal_type": "digital",
+      "digital_join": 338
+    },
+    {
+      "pin": "O340",
+      "signal_handle": 1012,
+      "signal": "[Alcoba3]Tv_Options_Press",
+      "signal_type": "digital",
+      "digital_join": 340
+    },
+    {
+      "pin": "O341",
+      "signal_handle": 1013,
+      "signal": "[Alcoba3]Tv_List_Press",
+      "signal_type": "digital",
+      "digital_join": 341
+    },
+    {
+      "pin": "O342",
+      "signal_handle": 1014,
+      "signal": "[Alcoba3]Tv_Exit_Press",
+      "signal_type": "digital",
+      "digital_join": 342
+    },
+    {
+      "pin": "O343",
+      "signal_handle": 1015,
+      "signal": "[Alcoba3]Tv_Power_Press",
+      "signal_type": "digital",
+      "digital_join": 343
+    },
+    {
+      "pin": "O344",
+      "signal_handle": 1016,
+      "signal": "[Alcoba3]Tv_Input_Press",
+      "signal_type": "digital",
+      "digital_join": 344
+    },
+    {
+      "pin": "O345",
+      "signal_handle": 1017,
+      "signal": "[Alcoba3]Tv_DOT_Press",
+      "signal_type": "digital",
+      "digital_join": 345
+    },
+    {
+      "pin": "O346",
+      "signal_handle": 1018,
+      "signal": "[Alcoba3]Tv_Guide_Press",
+      "signal_type": "digital",
+      "digital_join": 346
+    },
+    {
+      "pin": "O347",
+      "signal_handle": 1019,
+      "signal": "[Alcoba3]Tv_Menu_Press",
+      "signal_type": "digital",
+      "digital_join": 347
+    },
+    {
+      "pin": "O348",
+      "signal_handle": 1020,
+      "signal": "[Alcoba3]Tv_Return_Press",
+      "signal_type": "digital",
+      "digital_join": 348
+    },
+    {
+      "pin": "O349",
+      "signal_handle": 1021,
+      "signal": "[Alcoba3]Tv_ANT_Press",
+      "signal_type": "digital",
+      "digital_join": 349
+    },
+    {
+      "pin": "O350",
+      "signal_handle": 1022,
+      "signal": "[Alcoba3]Tv_CH+_Press",
+      "signal_type": "digital",
+      "digital_join": 350
+    },
+    {
+      "pin": "O351",
+      "signal_handle": 1023,
+      "signal": "[Alcoba3]Tv_CH-_Press",
+      "signal_type": "digital",
+      "digital_join": 351
+    },
+    {
+      "pin": "O352",
+      "signal_handle": 1024,
+      "signal": "[Alcoba3]Tv_Rewind_Press",
+      "signal_type": "digital",
+      "digital_join": 352
+    },
+    {
+      "pin": "O353",
+      "signal_handle": 1025,
+      "signal": "[Alcoba3]Tv_Prev_Press",
+      "signal_type": "digital",
+      "digital_join": 353
+    },
+    {
+      "pin": "O354",
+      "signal_handle": 1026,
+      "signal": "[Alcoba3]Tv_Stop_Press",
+      "signal_type": "digital",
+      "digital_join": 354
+    },
+    {
+      "pin": "O355",
+      "signal_handle": 1027,
+      "signal": "[Alcoba3]Tv_Pause_Press",
+      "signal_type": "digital",
+      "digital_join": 355
+    },
+    {
+      "pin": "O356",
+      "signal_handle": 1028,
+      "signal": "[Alcoba3]Tv_Play_Press",
+      "signal_type": "digital",
+      "digital_join": 356
+    },
+    {
+      "pin": "O357",
+      "signal_handle": 1029,
+      "signal": "[Alcoba3]Tv_Next_Press",
+      "signal_type": "digital",
+      "digital_join": 357
+    },
+    {
+      "pin": "O358",
+      "signal_handle": 1030,
+      "signal": "[Alcoba3]Tv_Forward_Press",
+      "signal_type": "digital",
+      "digital_join": 358
+    },
+    {
+      "pin": "O359",
+      "signal_handle": 1031,
+      "signal": "[Alcoba3]Tv_Red_Press",
+      "signal_type": "digital",
+      "digital_join": 359
+    },
+    {
+      "pin": "O360",
+      "signal_handle": 1032,
+      "signal": "[Alcoba3]Tv_Green_Press",
+      "signal_type": "digital",
+      "digital_join": 360
+    },
+    {
+      "pin": "O361",
+      "signal_handle": 1033,
+      "signal": "[Alcoba3]Tv_Yellow_Press",
+      "signal_type": "digital",
+      "digital_join": 361
+    },
+    {
+      "pin": "O362",
+      "signal_handle": 1034,
+      "signal": "[Alcoba3]Tv_Blue_Press",
+      "signal_type": "digital",
+      "digital_join": 362
+    },
+    {
+      "pin": "O365",
+      "signal_handle": 159,
+      "signal": "[Alcoba_3_Home_RCA_Press",
+      "signal_type": "digital",
+      "digital_join": 365
+    },
+    {
+      "pin": "O366",
+      "signal_handle": 1248,
+      "signal": "[Alcoba_3_Home_HDMI_Press",
+      "signal_type": "digital",
+      "digital_join": 366
+    },
+    {
+      "pin": "O369",
+      "signal_handle": 1264,
+      "signal": "[Alcoba3]Equipos_Off_Press",
+      "signal_type": "digital",
+      "digital_join": 369
+    },
+    {
+      "pin": "O370",
+      "signal_handle": 1105,
+      "signal": "[Alcoba_3]Room_Power_Off_Press",
+      "signal_type": "digital",
+      "digital_join": 370
+    },
+    {
+      "pin": "O371",
+      "signal_handle": 987,
+      "signal": "[Alcoba3]Tv_Power_Off_Press",
+      "signal_type": "digital",
+      "digital_join": 371
+    },
+    {
+      "pin": "O372",
+      "signal_handle": 985,
+      "signal": "[Alcoba3]DirecTv_Power_Off_Press",
+      "signal_type": "digital",
+      "digital_join": 372
+    },
+    {
+      "pin": "O380",
+      "signal_handle": 1268,
+      "signal": "[Balcon]Room_Volume_Mute_Press",
+      "signal_type": "digital",
+      "digital_join": 380
+    },
+    {
+      "pin": "O381",
+      "signal_handle": 194,
+      "signal": "[Balcon]Room_Volume_Dn_Press",
+      "signal_type": "digital",
+      "digital_join": 381
+    },
+    {
+      "pin": "O382",
+      "signal_handle": 1267,
+      "signal": "[Balcon]Room_Volume_Up_Press",
+      "signal_type": "digital",
+      "digital_join": 382
+    },
+    {
+      "pin": "O384",
+      "signal_handle": 1278,
+      "signal": "[Balcon]Equipos_Off_Press",
+      "signal_type": "digital",
+      "digital_join": 384
+    },
+    {
+      "pin": "O390",
+      "signal_handle": 336,
+      "signal": "[Estar]Mute_Press",
+      "signal_type": "digital",
+      "digital_join": 390
+    },
+    {
+      "pin": "O391",
+      "signal_handle": 289,
+      "signal": "[Estar]Vol-_Press",
+      "signal_type": "digital",
+      "digital_join": 391
+    },
+    {
+      "pin": "O392",
+      "signal_handle": 288,
+      "signal": "[Estar]Vol+_Press",
+      "signal_type": "digital",
+      "digital_join": 392
+    },
+    {
+      "pin": "O395",
+      "signal_handle": 1057,
+      "signal": "[Estar]Directv_Guide_Press",
+      "signal_type": "digital",
+      "digital_join": 395
+    },
+    {
+      "pin": "O396",
+      "signal_handle": 1058,
+      "signal": "[Estar]Directv_Active_Press",
+      "signal_type": "digital",
+      "digital_join": 396
+    },
+    {
+      "pin": "O397",
+      "signal_handle": 1059,
+      "signal": "[Estar]Directv_List_Press",
+      "signal_type": "digital",
+      "digital_join": 397
+    },
+    {
+      "pin": "O398",
+      "signal_handle": 1060,
+      "signal": "[Estar]Directv_Exit_Press",
+      "signal_type": "digital",
+      "digital_join": 398
+    },
+    {
+      "pin": "O399",
+      "signal_handle": 1061,
+      "signal": "[Estar]Directv_Prev_Press",
+      "signal_type": "digital",
+      "digital_join": 399
+    },
+    {
+      "pin": "O400",
+      "signal_handle": 1062,
+      "signal": "[Estar]Directv_Back_Press",
+      "signal_type": "digital",
+      "digital_join": 400
+    },
+    {
+      "pin": "O401",
+      "signal_handle": 1063,
+      "signal": "[Estar]Directv_Menu_Press",
+      "signal_type": "digital",
+      "digital_join": 401
+    },
+    {
+      "pin": "O402",
+      "signal_handle": 1064,
+      "signal": "[Estar]Directv_Info_Press",
+      "signal_type": "digital",
+      "digital_join": 402
+    },
+    {
+      "pin": "O403",
+      "signal_handle": 1065,
+      "signal": "[Estar]Directv_Power_Press",
+      "signal_type": "digital",
+      "digital_join": 403
+    },
+    {
+      "pin": "O404",
+      "signal_handle": 1066,
+      "signal": "[Estar]Directv_CH+_Press",
+      "signal_type": "digital",
+      "digital_join": 404
+    },
+    {
+      "pin": "O405",
+      "signal_handle": 1067,
+      "signal": "[Estar]Directv_CH-_Press",
+      "signal_type": "digital",
+      "digital_join": 405
+    },
+    {
+      "pin": "O406",
+      "signal_handle": 1068,
+      "signal": "[Estar]Directv_Rew_Press",
+      "signal_type": "digital",
+      "digital_join": 406
+    },
+    {
+      "pin": "O407",
+      "signal_handle": 1069,
+      "signal": "[Estar]Directv_Replay_Press",
+      "signal_type": "digital",
+      "digital_join": 407
+    },
+    {
+      "pin": "O408",
+      "signal_handle": 1070,
+      "signal": "[Estar]Directv_Download_Press",
+      "signal_type": "digital",
+      "digital_join": 408
+    },
+    {
+      "pin": "O409",
+      "signal_handle": 1071,
+      "signal": "[Estar]Directv_Stop_Press",
+      "signal_type": "digital",
+      "digital_join": 409
+    },
+    {
+      "pin": "O410",
+      "signal_handle": 1072,
+      "signal": "[Estar]Directv_Rec_Press",
+      "signal_type": "digital",
+      "digital_join": 410
+    },
+    {
+      "pin": "O411",
+      "signal_handle": 1073,
+      "signal": "[Estar]Directv_Play_Press",
+      "signal_type": "digital",
+      "digital_join": 411
+    },
+    {
+      "pin": "O412",
+      "signal_handle": 1074,
+      "signal": "[Estar]Directv_Pause_Press",
+      "signal_type": "digital",
+      "digital_join": 412
+    },
+    {
+      "pin": "O413",
+      "signal_handle": 1075,
+      "signal": "[Estar]Directv_Fwd_Press",
+      "signal_type": "digital",
+      "digital_join": 413
+    },
+    {
+      "pin": "O414",
+      "signal_handle": 1076,
+      "signal": "[Estar]Directv_Red_Press",
+      "signal_type": "digital",
+      "digital_join": 414
+    },
+    {
+      "pin": "O415",
+      "signal_handle": 1077,
+      "signal": "[Estar]Directv_Green_Press",
+      "signal_type": "digital",
+      "digital_join": 415
+    },
+    {
+      "pin": "O416",
+      "signal_handle": 1078,
+      "signal": "[Estar]Directv_Yellow_Press",
+      "signal_type": "digital",
+      "digital_join": 416
+    },
+    {
+      "pin": "O417",
+      "signal_handle": 1079,
+      "signal": "[Estar]Directv_Blue_Press",
+      "signal_type": "digital",
+      "digital_join": 417
+    },
+    {
+      "pin": "O418",
+      "signal_handle": 1056,
+      "signal": "[Estar]Directv_Enter_Press",
+      "signal_type": "digital",
+      "digital_join": 418
+    },
+    {
+      "pin": "O420",
+      "signal_handle": 1151,
+      "signal": "[Estar]Tv_Options_Press",
+      "signal_type": "digital",
+      "digital_join": 420
+    },
+    {
+      "pin": "O421",
+      "signal_handle": 1152,
+      "signal": "[Estar]Tv_List_Press",
+      "signal_type": "digital",
+      "digital_join": 421
+    },
+    {
+      "pin": "O422",
+      "signal_handle": 1153,
+      "signal": "[Estar]Tv_Exit_Press",
+      "signal_type": "digital",
+      "digital_join": 422
+    },
+    {
+      "pin": "O423",
+      "signal_handle": 1154,
+      "signal": "[Estar]Tv_Power_Press",
+      "signal_type": "digital",
+      "digital_join": 423
+    },
+    {
+      "pin": "O424",
+      "signal_handle": 1155,
+      "signal": "[Estar]Tv_Input_Press",
+      "signal_type": "digital",
+      "digital_join": 424
+    },
+    {
+      "pin": "O425",
+      "signal_handle": 1156,
+      "signal": "[Estar]Tv_DOT_Press",
+      "signal_type": "digital",
+      "digital_join": 425
+    },
+    {
+      "pin": "O426",
+      "signal_handle": 1157,
+      "signal": "[Estar]Tv_Guide_Press",
+      "signal_type": "digital",
+      "digital_join": 426
+    },
+    {
+      "pin": "O427",
+      "signal_handle": 1158,
+      "signal": "[Estar]Tv_Menu_Press",
+      "signal_type": "digital",
+      "digital_join": 427
+    },
+    {
+      "pin": "O428",
+      "signal_handle": 1159,
+      "signal": "[Estar]Tv_Return_Press",
+      "signal_type": "digital",
+      "digital_join": 428
+    },
+    {
+      "pin": "O429",
+      "signal_handle": 1160,
+      "signal": "[Estar]Tv_ANT_Press",
+      "signal_type": "digital",
+      "digital_join": 429
+    },
+    {
+      "pin": "O430",
+      "signal_handle": 1161,
+      "signal": "[Estar]Tv_CH+_Press",
+      "signal_type": "digital",
+      "digital_join": 430
+    },
+    {
+      "pin": "O431",
+      "signal_handle": 1162,
+      "signal": "[Estar]Tv_CH-_Press",
+      "signal_type": "digital",
+      "digital_join": 431
+    },
+    {
+      "pin": "O432",
+      "signal_handle": 1163,
+      "signal": "[Estar]Tv_Rewind_Press",
+      "signal_type": "digital",
+      "digital_join": 432
+    },
+    {
+      "pin": "O433",
+      "signal_handle": 1164,
+      "signal": "[Estar]Tv_Prev_Press",
+      "signal_type": "digital",
+      "digital_join": 433
+    },
+    {
+      "pin": "O434",
+      "signal_handle": 1165,
+      "signal": "[Estar]Tv_Stop_Press",
+      "signal_type": "digital",
+      "digital_join": 434
+    },
+    {
+      "pin": "O435",
+      "signal_handle": 1166,
+      "signal": "[Estar]Tv_Pause_Press",
+      "signal_type": "digital",
+      "digital_join": 435
+    },
+    {
+      "pin": "O436",
+      "signal_handle": 1167,
+      "signal": "[Estar]Tv_Play_Press",
+      "signal_type": "digital",
+      "digital_join": 436
+    },
+    {
+      "pin": "O437",
+      "signal_handle": 1168,
+      "signal": "[Estar]Tv_Next_Press",
+      "signal_type": "digital",
+      "digital_join": 437
+    },
+    {
+      "pin": "O438",
+      "signal_handle": 1169,
+      "signal": "[Estar]Tv_Forward_Press",
+      "signal_type": "digital",
+      "digital_join": 438
+    },
+    {
+      "pin": "O439",
+      "signal_handle": 1170,
+      "signal": "[Estar]Tv_Red_Press",
+      "signal_type": "digital",
+      "digital_join": 439
+    },
+    {
+      "pin": "O440",
+      "signal_handle": 1171,
+      "signal": "[Estar]Tv_Green_Press",
+      "signal_type": "digital",
+      "digital_join": 440
+    },
+    {
+      "pin": "O441",
+      "signal_handle": 1172,
+      "signal": "[Estar]Tv_Yellow_Press",
+      "signal_type": "digital",
+      "digital_join": 441
+    },
+    {
+      "pin": "O442",
+      "signal_handle": 1173,
+      "signal": "[Estar]Tv_Blue_Press",
+      "signal_type": "digital",
+      "digital_join": 442
+    },
+    {
+      "pin": "O443",
+      "signal_handle": 2059,
+      "signal": "[Estar]Tv_Netflix_Press",
+      "signal_type": "digital",
+      "digital_join": 443
+    },
+    {
+      "pin": "O445",
+      "signal_handle": 293,
+      "signal": "[Estar_Home_RCA_Press",
+      "signal_type": "digital",
+      "digital_join": 445
+    },
+    {
+      "pin": "O446",
+      "signal_handle": 1280,
+      "signal": "[Estar_Home_HDMI_Press",
+      "signal_type": "digital",
+      "digital_join": 446
+    },
+    {
+      "pin": "O449",
+      "signal_handle": 1286,
+      "signal": "[Estar]Equipos_Off_Press",
+      "signal_type": "digital",
+      "digital_join": 449
+    },
+    {
+      "pin": "O450",
+      "signal_handle": 277,
+      "signal": "[Estar]Receiver_Power_Off_Press",
+      "signal_type": "digital",
+      "digital_join": 450
+    },
+    {
+      "pin": "O451",
+      "signal_handle": 1126,
+      "signal": "[Estar]Tv_Power_Off_Press",
+      "signal_type": "digital",
+      "digital_join": 451
+    },
+    {
+      "pin": "O452",
+      "signal_handle": 1081,
+      "signal": "[Estar]DirecTv_Power_Off_Press",
+      "signal_type": "digital",
+      "digital_join": 452
+    },
+    {
+      "pin": "O454",
+      "signal_handle": 315,
+      "signal": "[Estar][Receiver]Preset_-_Buf",
+      "signal_type": "digital",
+      "digital_join": 454
+    },
+    {
+      "pin": "O455",
+      "signal_handle": 314,
+      "signal": "[Estar][Receiver]Preset_+_Buf",
+      "signal_type": "digital",
+      "digital_join": 455
+    },
+    {
+      "pin": "O456",
+      "signal_handle": 317,
+      "signal": "[Estar][Receiver]Dial_-_Buf",
+      "signal_type": "digital",
+      "digital_join": 456
+    },
+    {
+      "pin": "O457",
+      "signal_handle": 316,
+      "signal": "[Estar][Receiver]Dial_+_Buf",
+      "signal_type": "digital",
+      "digital_join": 457
+    },
+    {
+      "pin": "O458",
+      "signal_handle": 302,
+      "signal": "[Estar][Receiver]FM_Buf",
+      "signal_type": "digital",
+      "digital_join": 458
+    },
+    {
+      "pin": "O459",
+      "signal_handle": 301,
+      "signal": "[Estar][Receiver]AM_Buf",
+      "signal_type": "digital",
+      "digital_join": 459
+    },
+    {
+      "pin": "O469",
+      "signal_handle": 341,
+      "signal": "[Hall]Luces_On/Off",
+      "signal_type": "digital",
+      "digital_join": 469
+    },
+    {
+      "pin": "O470",
+      "signal_handle": 1298,
+      "signal": "[Alcoba_Ppal]Luces_On/Off",
+      "signal_type": "digital",
+      "digital_join": 470
+    },
+    {
+      "pin": "O471",
+      "signal_handle": 1285,
+      "signal": "[Alcoba_Ppal]Escena1_Press",
+      "signal_type": "digital",
+      "digital_join": 471
+    },
+    {
+      "pin": "O472",
+      "signal_handle": 61,
+      "signal": "[Alcoba_Ppal]Escena2_Press",
+      "signal_type": "digital",
+      "digital_join": 472
+    },
+    {
+      "pin": "O473",
+      "signal_handle": 60,
+      "signal": "[Alcoba_Ppal]Escena3_Press",
+      "signal_type": "digital",
+      "digital_join": 473
+    },
+    {
+      "pin": "O474",
+      "signal_handle": 80,
+      "signal": "[WC_Ppal]Luces_On/Off",
+      "signal_type": "digital",
+      "digital_join": 474
+    },
+    {
+      "pin": "O475",
+      "signal_handle": 69,
+      "signal": "[WC_Ppal]Escena1_Press",
+      "signal_type": "digital",
+      "digital_join": 475
+    },
+    {
+      "pin": "O476",
+      "signal_handle": 62,
+      "signal": "[WC_Ppal]Escena2_Press",
+      "signal_type": "digital",
+      "digital_join": 476
+    },
+    {
+      "pin": "O477",
+      "signal_handle": 63,
+      "signal": "[WC_Ppal]Escena3_Press",
+      "signal_type": "digital",
+      "digital_join": 477
+    },
+    {
+      "pin": "O478",
+      "signal_handle": 81,
+      "signal": "[WC]Luces_On/Off",
+      "signal_type": "digital",
+      "digital_join": 478
+    },
+    {
+      "pin": "O479",
+      "signal_handle": 1421,
+      "signal": "[Alcoba]Luces_Power_Off_Press",
+      "signal_type": "digital",
+      "digital_join": 479
+    },
+    {
+      "pin": "O480",
+      "signal_handle": 84,
+      "signal": "[Alcoba2]Luces_On/Off",
+      "signal_type": "digital",
+      "digital_join": 480
+    },
+    {
+      "pin": "O481",
+      "signal_handle": 87,
+      "signal": "[Alcoba2]Full_Off_Press",
+      "signal_type": "digital",
+      "digital_join": 481
+    },
+    {
+      "pin": "O482",
+      "signal_handle": 1312,
+      "signal": "[Alcoba3]Luces_On/Off",
+      "signal_type": "digital",
+      "digital_join": 482
+    },
+    {
+      "pin": "O483",
+      "signal_handle": 1315,
+      "signal": "[Alcoba3]Full_Off_Press",
+      "signal_type": "digital",
+      "digital_join": 483
+    },
+    {
+      "pin": "O484",
+      "signal_handle": 1321,
+      "signal": "[Corredor]Luces_On/Off",
+      "signal_type": "digital",
+      "digital_join": 484
+    },
+    {
+      "pin": "O485",
+      "signal_handle": 1316,
+      "signal": "[Corredor]Escena1_Press",
+      "signal_type": "digital",
+      "digital_join": 485
+    },
+    {
+      "pin": "O486",
+      "signal_handle": 1326,
+      "signal": "[Corredor]Escena2_Press",
+      "signal_type": "digital",
+      "digital_join": 486
+    },
+    {
+      "pin": "O487",
+      "signal_handle": 1325,
+      "signal": "[Corredor]Escena3_Press",
+      "signal_type": "digital",
+      "digital_join": 487
+    },
+    {
+      "pin": "O488",
+      "signal_handle": 1338,
+      "signal": "[Estar]Luces_On/Off",
+      "signal_type": "digital",
+      "digital_join": 488
+    },
+    {
+      "pin": "O489",
+      "signal_handle": 64,
+      "signal": "[Estar]Escena1_Press",
+      "signal_type": "digital",
+      "digital_join": 489
+    },
+    {
+      "pin": "O490",
+      "signal_handle": 71,
+      "signal": "[Estar]Escena2_Press",
+      "signal_type": "digital",
+      "digital_join": 490
+    },
+    {
+      "pin": "O491",
+      "signal_handle": 75,
+      "signal": "[Estar]Escena3_Press",
+      "signal_type": "digital",
+      "digital_join": 491
+    },
+    {
+      "pin": "O492",
+      "signal_handle": 1341,
+      "signal": "[Estar]Full_Off_Press",
+      "signal_type": "digital",
+      "digital_join": 492
+    },
+    {
+      "pin": "O493",
+      "signal_handle": 1346,
+      "signal": "[Balcon]Luces_On/Off",
+      "signal_type": "digital",
+      "digital_join": 493
+    },
+    {
+      "pin": "O494",
+      "signal_handle": 1349,
+      "signal": "[Balcon]Full_Off_Press",
+      "signal_type": "digital",
+      "digital_join": 494
+    },
+    {
+      "pin": "O495",
+      "signal_handle": 1364,
+      "signal": "[Salon]Luces_On/Off",
+      "signal_type": "digital",
+      "digital_join": 495
+    },
+    {
+      "pin": "O496",
+      "signal_handle": 1365,
+      "signal": "[Salon]Escena1_Press",
+      "signal_type": "digital",
+      "digital_join": 496
+    },
+    {
+      "pin": "O497",
+      "signal_handle": 1366,
+      "signal": "[Salon]Escena2_Press",
+      "signal_type": "digital",
+      "digital_join": 497
+    },
+    {
+      "pin": "O498",
+      "signal_handle": 1367,
+      "signal": "[Salon]Escena3_Press",
+      "signal_type": "digital",
+      "digital_join": 498
+    },
+    {
+      "pin": "O499",
+      "signal_handle": 1085,
+      "signal": "[Acceso]Luces_On/Off",
+      "signal_type": "digital",
+      "digital_join": 499
+    },
+    {
+      "pin": "O500",
+      "signal_handle": 1417,
+      "signal": "[Lampara]Luces_On/Off",
+      "signal_type": "digital",
+      "digital_join": 500
+    },
+    {
+      "pin": "O501",
+      "signal_handle": 1380,
+      "signal": "[Comedor]Luces_On/Off",
+      "signal_type": "digital",
+      "digital_join": 501
+    },
+    {
+      "pin": "O502",
+      "signal_handle": 1369,
+      "signal": "[Comedor]Escena1_Press",
+      "signal_type": "digital",
+      "digital_join": 502
+    },
+    {
+      "pin": "O503",
+      "signal_handle": 1372,
+      "signal": "[Comedor]Escena2_Press",
+      "signal_type": "digital",
+      "digital_join": 503
+    },
+    {
+      "pin": "O504",
+      "signal_handle": 1375,
+      "signal": "[Comedor]Escena3_Press",
+      "signal_type": "digital",
+      "digital_join": 504
+    },
+    {
+      "pin": "O505",
+      "signal_handle": 1397,
+      "signal": "[Cocina]Luces_On/Off",
+      "signal_type": "digital",
+      "digital_join": 505
+    },
+    {
+      "pin": "O506",
+      "signal_handle": 1388,
+      "signal": "[Cocina]Escena1_Press",
+      "signal_type": "digital",
+      "digital_join": 506
+    },
+    {
+      "pin": "O507",
+      "signal_handle": 1391,
+      "signal": "[Cocina]Escena2_Press",
+      "signal_type": "digital",
+      "digital_join": 507
+    },
+    {
+      "pin": "O508",
+      "signal_handle": 1394,
+      "signal": "[Cocina]Escena3_Press",
+      "signal_type": "digital",
+      "digital_join": 508
+    },
+    {
+      "pin": "O509",
+      "signal_handle": 1403,
+      "signal": "[Auxiliar]Luces_On/Off",
+      "signal_type": "digital",
+      "digital_join": 509
+    },
+    {
+      "pin": "O510",
+      "signal_handle": 1426,
+      "signal": "[Cocina]Luces_Power_Off_Press",
+      "signal_type": "digital",
+      "digital_join": 510
+    },
+    {
+      "pin": "O511",
+      "signal_handle": 1410,
+      "signal": "[Oficina]Luces_On/Off",
+      "signal_type": "digital",
+      "digital_join": 511
+    },
+    {
+      "pin": "O512",
+      "signal_handle": 1641,
+      "signal": "[Huesped]Luces_On/Off",
+      "signal_type": "digital",
+      "digital_join": 512
+    },
+    {
+      "pin": "O513",
+      "signal_handle": 2024,
+      "signal": "[Central]Luces_On/Off",
+      "signal_type": "digital",
+      "digital_join": 513
+    },
+    {
+      "pin": "O514",
+      "signal_handle": 1418,
+      "signal": "[General]Luces_Power_Off_Press",
+      "signal_type": "digital",
+      "digital_join": 514
+    },
+    {
+      "pin": "O515",
+      "signal_handle": 1428,
+      "signal": "[General]Equipos_Apagado_Press",
+      "signal_type": "digital",
+      "digital_join": 515
+    },
+    {
+      "pin": "O516",
+      "signal_handle": 1627,
+      "signal": "[Huesped]Escena1_Press",
+      "signal_type": "digital",
+      "digital_join": 516
+    },
+    {
+      "pin": "O517",
+      "signal_handle": 1630,
+      "signal": "[Huesped]Escena2_Press",
+      "signal_type": "digital",
+      "digital_join": 517
+    },
+    {
+      "pin": "O518",
+      "signal_handle": 1633,
+      "signal": "[Huesped]Escena3_Press",
+      "signal_type": "digital",
+      "digital_join": 518
+    },
+    {
+      "pin": "O520",
+      "signal_handle": 1441,
+      "signal": "[Alcoba_Ppal]Cortina_Up_Press",
+      "signal_type": "digital",
+      "digital_join": 520
+    },
+    {
+      "pin": "O521",
+      "signal_handle": 1443,
+      "signal": "[Alcoba_Ppal]Cortina_Stop_Press",
+      "signal_type": "digital",
+      "digital_join": 521
+    },
+    {
+      "pin": "O522",
+      "signal_handle": 1442,
+      "signal": "[Alcoba_Ppal]Cortina_Down_Press",
+      "signal_type": "digital",
+      "digital_join": 522
+    },
+    {
+      "pin": "O523",
+      "signal_handle": 1459,
+      "signal": "[Alcoba_Ppal]Blackout_Up_Press",
+      "signal_type": "digital",
+      "digital_join": 523
+    },
+    {
+      "pin": "O524",
+      "signal_handle": 1469,
+      "signal": "[Alcoba_Ppal]Blackout_Stop_Press",
+      "signal_type": "digital",
+      "digital_join": 524
+    },
+    {
+      "pin": "O525",
+      "signal_handle": 1460,
+      "signal": "[Alcoba_Ppal]Blackout_Down_Press",
+      "signal_type": "digital",
+      "digital_join": 525
+    },
+    {
+      "pin": "O526",
+      "signal_handle": 1451,
+      "signal": "[Alcoba2]Cortina_Up_Press",
+      "signal_type": "digital",
+      "digital_join": 526
+    },
+    {
+      "pin": "O527",
+      "signal_handle": 1453,
+      "signal": "[Alcoba2]Cortina_Stop_Press",
+      "signal_type": "digital",
+      "digital_join": 527
+    },
+    {
+      "pin": "O528",
+      "signal_handle": 1452,
+      "signal": "[Alcoba2]Cortina_Down_Press",
+      "signal_type": "digital",
+      "digital_join": 528
+    },
+    {
+      "pin": "O529",
+      "signal_handle": 1461,
+      "signal": "[Alcoba3]Cortina_Up_Press",
+      "signal_type": "digital",
+      "digital_join": 529
+    },
+    {
+      "pin": "O530",
+      "signal_handle": 1463,
+      "signal": "[Alcoba3]Cortina_Stop_Press",
+      "signal_type": "digital",
+      "digital_join": 530
+    },
+    {
+      "pin": "O531",
+      "signal_handle": 1462,
+      "signal": "[Alcoba3]Cortina_Down_Press",
+      "signal_type": "digital",
+      "digital_join": 531
+    },
+    {
+      "pin": "O532",
+      "signal_handle": 1485,
+      "signal": "[General]Cortinas_Down_Press",
+      "signal_type": "digital",
+      "digital_join": 532
+    },
+    {
+      "pin": "O533",
+      "signal_handle": 1486,
+      "signal": "[General]Cortinas_Stop_Press",
+      "signal_type": "digital",
+      "digital_join": 533
+    },
+    {
+      "pin": "O534",
+      "signal_handle": 1484,
+      "signal": "[General]Cortinas_Up_Press",
+      "signal_type": "digital",
+      "digital_join": 534
+    },
+    {
+      "pin": "O540",
+      "signal_handle": 1496,
+      "signal": "[Cocina_Home_Directv_Press",
+      "signal_type": "digital",
+      "digital_join": 540
+    },
+    {
+      "pin": "O541",
+      "signal_handle": 1499,
+      "signal": "[Cocina_Home_Luces_Press",
+      "signal_type": "digital",
+      "digital_join": 541
+    },
+    {
+      "pin": "O542",
+      "signal_handle": 1501,
+      "signal": "[Cocina_Home_Apagado_Press",
+      "signal_type": "digital",
+      "digital_join": 542
+    },
+    {
+      "pin": "O543",
+      "signal_handle": 1491,
+      "signal": "[Cocina]Equipos_Off_Press",
+      "signal_type": "digital",
+      "digital_join": 543
+    },
+    {
+      "pin": "O544",
+      "signal_handle": 1503,
+      "signal": "[Cocina]DirecTv_Navegar_Press",
+      "signal_type": "digital",
+      "digital_join": 544
+    },
+    {
+      "pin": "O545",
+      "signal_handle": 1504,
+      "signal": "[Cocina]DirecTv_Reproducir_Press",
+      "signal_type": "digital",
+      "digital_join": 545
+    },
+    {
+      "pin": "O546",
+      "signal_handle": 1505,
+      "signal": "[Cocina]DirecTv_Teclado_Press",
+      "signal_type": "digital",
+      "digital_join": 546
+    },
+    {
+      "pin": "O547",
+      "signal_handle": 1497,
+      "signal": "[Cocina]Tv_vol_+_Press",
+      "signal_type": "digital",
+      "digital_join": 547
+    },
+    {
+      "pin": "O548",
+      "signal_handle": 1498,
+      "signal": "[Cocina]Tv_vol_-_Press",
+      "signal_type": "digital",
+      "digital_join": 548
+    },
+    {
+      "pin": "O549",
+      "signal_handle": 1500,
+      "signal": "[Cocina]Tv_vol_Mute_Press",
+      "signal_type": "digital",
+      "digital_join": 549
+    },
+    {
+      "pin": "O555",
+      "signal_handle": 1987,
+      "signal": "[Alcoba_Ppal.]Sleep_30_Minutos_Press",
+      "signal_type": "digital",
+      "digital_join": 555
+    },
+    {
+      "pin": "O556",
+      "signal_handle": 1988,
+      "signal": "[Alcoba_Ppal.]Sleep_60_Minutos_Press",
+      "signal_type": "digital",
+      "digital_join": 556
+    },
+    {
+      "pin": "O557",
+      "signal_handle": 1999,
+      "signal": "[Alcoba2]Sleep_30_Minutos_Press",
+      "signal_type": "digital",
+      "digital_join": 557
+    },
+    {
+      "pin": "O558",
+      "signal_handle": 2000,
+      "signal": "[Alcoba2]Sleep_60_Minutos_Press",
+      "signal_type": "digital",
+      "digital_join": 558
+    },
+    {
+      "pin": "O559",
+      "signal_handle": 2004,
+      "signal": "[Alcoba3]Sleep_30_Minutos_Press",
+      "signal_type": "digital",
+      "digital_join": 559
+    },
+    {
+      "pin": "O560",
+      "signal_handle": 2007,
+      "signal": "[Alcoba3]Sleep_60_Minutos_Press",
+      "signal_type": "digital",
+      "digital_join": 560
+    },
+    {
+      "pin": "O576",
+      "signal_handle": 66,
+      "signal": "[Alcoba-Fontal]Iluminacion_level_Fb",
+      "signal_type": "analog"
+    },
+    {
+      "pin": "O584",
+      "signal_handle": 1291,
+      "signal": "[Alcoba_Ppal]Iluminacion_level_Press",
+      "signal_type": "analog"
+    },
+    {
+      "pin": "O585",
+      "signal_handle": 1303,
+      "signal": "[WC_Ppal]Iluminacion_level_Press",
+      "signal_type": "analog"
+    },
+    {
+      "pin": "O586",
+      "signal_handle": 1320,
+      "signal": "[Corredor]Iluminacion_level_Press",
+      "signal_type": "analog"
+    },
+    {
+      "pin": "O587",
+      "signal_handle": 1337,
+      "signal": "[Estar]Iluminacion_level_Press",
+      "signal_type": "analog"
+    },
+    {
+      "pin": "O588",
+      "signal_handle": 1358,
+      "signal": "[Salon]Iluminacion_level_Press",
+      "signal_type": "analog"
+    },
+    {
+      "pin": "O589",
+      "signal_handle": 1379,
+      "signal": "[Comedor]Iluminacion_level_Press",
+      "signal_type": "analog"
+    },
+    {
+      "pin": "O590",
+      "signal_handle": 1401,
+      "signal": "[Cocina]Iluminacion_level_Press",
+      "signal_type": "analog"
+    },
+    {
+      "pin": "O591",
+      "signal_handle": 1433,
+      "signal": "[Hall]Iluminacion_level_Press",
+      "signal_type": "analog"
+    }
+  ],
+  "feedback": [
+    {
+      "pin": "I5",
+      "signal_handle": 8,
+      "signal": "Iphone[General]Zonas_Int",
+      "signal_type": "digital",
+      "digital_join": 5
+    },
+    {
+      "pin": "I6",
+      "signal_handle": 10,
+      "signal": "Iphone[General]Iluminacion_Int",
+      "signal_type": "digital",
+      "digital_join": 6
+    },
+    {
+      "pin": "I7",
+      "signal_handle": 46,
+      "signal": "Iphone[General]Cortinas_Int",
+      "signal_type": "digital",
+      "digital_join": 7
+    },
+    {
+      "pin": "I8",
+      "signal_handle": 12,
+      "signal": "Iphone[General]Volumen_Int",
+      "signal_type": "digital",
+      "digital_join": 8
+    },
+    {
+      "pin": "I9",
+      "signal_handle": 13,
+      "signal": "Iphone[General]Fondos_Int",
+      "signal_type": "digital",
+      "digital_join": 9
+    },
+    {
+      "pin": "I10",
+      "signal_handle": 14,
+      "signal": "Iphone[General]Power_Int",
+      "signal_type": "digital",
+      "digital_join": 10
+    },
+    {
+      "pin": "I11",
+      "signal_handle": 24,
+      "signal": "Iphone[General]Luces_Alcoba_Ppal_Int",
+      "signal_type": "digital",
+      "digital_join": 11
+    },
+    {
+      "pin": "I12",
+      "signal_handle": 44,
+      "signal": "Iphone[General]Luces_WC_Alcoba_Ppal_Int",
+      "signal_type": "digital",
+      "digital_join": 12
+    },
+    {
+      "pin": "I13",
+      "signal_handle": 47,
+      "signal": "Iphone[General]Luces_Alcoba_2_Int",
+      "signal_type": "digital",
+      "digital_join": 13
+    },
+    {
+      "pin": "I14",
+      "signal_handle": 48,
+      "signal": "Iphone[General]Luces_Alcoba_3_Int",
+      "signal_type": "digital",
+      "digital_join": 14
+    },
+    {
+      "pin": "I15",
+      "signal_handle": 49,
+      "signal": "Iphone[General]Luces_Corredor_Int",
+      "signal_type": "digital",
+      "digital_join": 15
+    },
+    {
+      "pin": "I16",
+      "signal_handle": 50,
+      "signal": "Iphone[General]Luces_Estar_Int",
+      "signal_type": "digital",
+      "digital_join": 16
+    },
+    {
+      "pin": "I17",
+      "signal_handle": 27,
+      "signal": "Iphone[General]Luces_Salon_Int",
+      "signal_type": "digital",
+      "digital_join": 17
+    },
+    {
+      "pin": "I18",
+      "signal_handle": 51,
+      "signal": "Iphone[General]Luces_Balcon_Int",
+      "signal_type": "digital",
+      "digital_join": 18
+    },
+    {
+      "pin": "I19",
+      "signal_handle": 30,
+      "signal": "Iphone[General]Luces_Comedor_Int",
+      "signal_type": "digital",
+      "digital_join": 19
+    },
+    {
+      "pin": "I20",
+      "signal_handle": 52,
+      "signal": "Iphone[General]Luces_Cocina_Int",
+      "signal_type": "digital",
+      "digital_join": 20
+    },
+    {
+      "pin": "I21",
+      "signal_handle": 53,
+      "signal": "Iphone[General]Luces_Oficina_Int",
+      "signal_type": "digital",
+      "digital_join": 21
+    },
+    {
+      "pin": "I22",
+      "signal_handle": 28,
+      "signal": "Iphone[General]Cortinas_Alcoba_Ppal_Int",
+      "signal_type": "digital",
+      "digital_join": 22
+    },
+    {
+      "pin": "I23",
+      "signal_handle": 29,
+      "signal": "Iphone[General]Cortinas_Alcoba_2y3_Int",
+      "signal_type": "digital",
+      "digital_join": 23
+    },
+    {
+      "pin": "I24",
+      "signal_handle": 54,
+      "signal": "Iphone[General]Volumen_Alcobas_Int",
+      "signal_type": "digital",
+      "digital_join": 24
+    },
+    {
+      "pin": "I25",
+      "signal_handle": 55,
+      "signal": "Iphone[General]Volumen_Area_Social_Int",
+      "signal_type": "digital",
+      "digital_join": 25
+    },
+    {
+      "pin": "I26",
+      "signal_handle": 1086,
+      "signal": "[Acceso]Lights_On_Ls",
+      "signal_type": "digital",
+      "digital_join": 26
+    },
+    {
+      "pin": "I27",
+      "signal_handle": 2017,
+      "signal": "Iphone[General]Luces_Huesped_Int",
+      "signal_type": "digital",
+      "digital_join": 27
+    },
+    {
+      "pin": "I30",
+      "signal_handle": 2064,
+      "signal": "Stereo_Fb",
+      "signal_type": "digital",
+      "digital_join": 30
+    },
+    {
+      "pin": "I31",
+      "signal_handle": 2066,
+      "signal": "Pro_Logic_II_Movie_Fb",
+      "signal_type": "digital",
+      "digital_join": 31
+    },
+    {
+      "pin": "I32",
+      "signal_handle": 2071,
+      "signal": "Pro_Logic_II_Music_Fb",
+      "signal_type": "digital",
+      "digital_join": 32
+    },
+    {
+      "pin": "I33",
+      "signal_handle": 2072,
+      "signal": "Pro_Logic_II_Game_Fb",
+      "signal_type": "digital",
+      "digital_join": 33
+    },
+    {
+      "pin": "I34",
+      "signal_handle": 2073,
+      "signal": "Neo_6_Cinema_Fb",
+      "signal_type": "digital",
+      "digital_join": 34
+    },
+    {
+      "pin": "I35",
+      "signal_handle": 2074,
+      "signal": "Neo_6_Music_Fb",
+      "signal_type": "digital",
+      "digital_join": 35
+    },
+    {
+      "pin": "I36",
+      "signal_handle": 2062,
+      "signal": "Dts_Neo_6_Fb",
+      "signal_type": "digital",
+      "digital_join": 36
+    },
+    {
+      "pin": "I39",
+      "signal_handle": 2075,
+      "signal": "[Alcoba_Home_Ajustes_Int",
+      "signal_type": "digital",
+      "digital_join": 39
+    },
+    {
+      "pin": "I40",
+      "signal_handle": 120,
+      "signal": "[Alcoba_Home_Directv_Int",
+      "signal_type": "digital",
+      "digital_join": 40
+    },
+    {
+      "pin": "I41",
+      "signal_handle": 121,
+      "signal": "[Alcoba_Home_Bluray_Int",
+      "signal_type": "digital",
+      "digital_join": 41
+    },
+    {
+      "pin": "I42",
+      "signal_handle": 123,
+      "signal": "[Alcoba_Home_AppleTv_Int",
+      "signal_type": "digital",
+      "digital_join": 42
+    },
+    {
+      "pin": "I43",
+      "signal_handle": 125,
+      "signal": "[Alcoba_Home_Radio_Int",
+      "signal_type": "digital",
+      "digital_join": 43
+    },
+    {
+      "pin": "I44",
+      "signal_handle": 91,
+      "signal": "[Alcoba_Home_SmartTv_Int",
+      "signal_type": "digital",
+      "digital_join": 44
+    },
+    {
+      "pin": "I45",
+      "signal_handle": 126,
+      "signal": "[Alcoba_Home_Luces_Int",
+      "signal_type": "digital",
+      "digital_join": 45
+    },
+    {
+      "pin": "I46",
+      "signal_handle": 92,
+      "signal": "[Alcoba_Home_Cortinas_Int",
+      "signal_type": "digital",
+      "digital_join": 46
+    },
+    {
+      "pin": "I47",
+      "signal_handle": 128,
+      "signal": "[Alcoba_Home_Apagado_Int",
+      "signal_type": "digital",
+      "digital_join": 47
+    },
+    {
+      "pin": "I48",
+      "signal_handle": 99,
+      "signal": "[Alcoba_Ppal]DirecTv_Navegar_Int",
+      "signal_type": "digital",
+      "digital_join": 48
+    },
+    {
+      "pin": "I49",
+      "signal_handle": 100,
+      "signal": "[Alcoba_Ppal]DirecTv_Reproducir_Int",
+      "signal_type": "digital",
+      "digital_join": 49
+    },
+    {
+      "pin": "I50",
+      "signal_handle": 101,
+      "signal": "[Alcoba_Ppal]DirecTv_Teclado_Int",
+      "signal_type": "digital",
+      "digital_join": 50
+    },
+    {
+      "pin": "I51",
+      "signal_handle": 107,
+      "signal": "[Alcoba_Ppal]Bluray_Navegar_Int",
+      "signal_type": "digital",
+      "digital_join": 51
+    },
+    {
+      "pin": "I52",
+      "signal_handle": 108,
+      "signal": "[Alcoba_Ppal]Bluray_Reproducir_Int",
+      "signal_type": "digital",
+      "digital_join": 52
+    },
+    {
+      "pin": "I53",
+      "signal_handle": 110,
+      "signal": "[Alcoba_Ppal]Bluray_Teclado_Int",
+      "signal_type": "digital",
+      "digital_join": 53
+    },
+    {
+      "pin": "I54",
+      "signal_handle": 112,
+      "signal": "[Alcoba_Ppal]TV_Navegar_Int",
+      "signal_type": "digital",
+      "digital_join": 54
+    },
+    {
+      "pin": "I55",
+      "signal_handle": 113,
+      "signal": "[Alcoba_Ppal]TV_Reproducir_Int",
+      "signal_type": "digital",
+      "digital_join": 55
+    },
+    {
+      "pin": "I56",
+      "signal_handle": 114,
+      "signal": "[Alcoba_Ppal]TV_Teclado_Int",
+      "signal_type": "digital",
+      "digital_join": 56
+    },
+    {
+      "pin": "I57",
+      "signal_handle": 134,
+      "signal": "[Alcoba_Ppal]Luces_1_Int",
+      "signal_type": "digital",
+      "digital_join": 57
+    },
+    {
+      "pin": "I58",
+      "signal_handle": 138,
+      "signal": "[Alcoba_Ppal]Luces_2_Int",
+      "signal_type": "digital",
+      "digital_join": 58
+    },
+    {
+      "pin": "I70",
+      "signal_handle": 143,
+      "signal": "[Alcoba_2_Home_Directv_Int",
+      "signal_type": "digital",
+      "digital_join": 70
+    },
+    {
+      "pin": "I71",
+      "signal_handle": 165,
+      "signal": "[Alcoba_2_Home_PM_Int",
+      "signal_type": "digital",
+      "digital_join": 71
+    },
+    {
+      "pin": "I72",
+      "signal_handle": 147,
+      "signal": "[Alcoba_2_Home_SmartTv_Int",
+      "signal_type": "digital",
+      "digital_join": 72
+    },
+    {
+      "pin": "I73",
+      "signal_handle": 148,
+      "signal": "[Alcoba_2_Home_Luces_Int",
+      "signal_type": "digital",
+      "digital_join": 73
+    },
+    {
+      "pin": "I74",
+      "signal_handle": 149,
+      "signal": "[Alcoba_2_Home_Cortinas_Int",
+      "signal_type": "digital",
+      "digital_join": 74
+    },
+    {
+      "pin": "I75",
+      "signal_handle": 150,
+      "signal": "[Alcoba_2_Home_Apagado_Int",
+      "signal_type": "digital",
+      "digital_join": 75
+    },
+    {
+      "pin": "I76",
+      "signal_handle": 157,
+      "signal": "[Alcoba_2]DirecTv_Navegar_Int",
+      "signal_type": "digital",
+      "digital_join": 76
+    },
+    {
+      "pin": "I77",
+      "signal_handle": 158,
+      "signal": "[Alcoba_2]DirecTv_Reproducir_Int",
+      "signal_type": "digital",
+      "digital_join": 77
+    },
+    {
+      "pin": "I78",
+      "signal_handle": 166,
+      "signal": "[Alcoba_2]DirecTv_Teclado_Int",
+      "signal_type": "digital",
+      "digital_join": 78
+    },
+    {
+      "pin": "I79",
+      "signal_handle": 168,
+      "signal": "[Alcoba_2]TV_Navegar_Int",
+      "signal_type": "digital",
+      "digital_join": 79
+    },
+    {
+      "pin": "I80",
+      "signal_handle": 169,
+      "signal": "[Alcoba_2]TV_Reproducir_Int",
+      "signal_type": "digital",
+      "digital_join": 80
+    },
+    {
+      "pin": "I81",
+      "signal_handle": 170,
+      "signal": "[Alcoba_2]TV_Teclado_Int",
+      "signal_type": "digital",
+      "digital_join": 81
+    },
+    {
+      "pin": "I82",
+      "signal_handle": 1600,
+      "signal": "[Alcoba_2_Home_AppleTV_Int",
+      "signal_type": "digital",
+      "digital_join": 82
+    },
+    {
+      "pin": "I90",
+      "signal_handle": 176,
+      "signal": "[Alcoba_3_Home_Directv_Int",
+      "signal_type": "digital",
+      "digital_join": 90
+    },
+    {
+      "pin": "I91",
+      "signal_handle": 177,
+      "signal": "[Alcoba_3_Home_PM_Int",
+      "signal_type": "digital",
+      "digital_join": 91
+    },
+    {
+      "pin": "I92",
+      "signal_handle": 178,
+      "signal": "[Alcoba_3_Home_SmartTv_Int",
+      "signal_type": "digital",
+      "digital_join": 92
+    },
+    {
+      "pin": "I93",
+      "signal_handle": 179,
+      "signal": "[Alcoba_3_Home_Luces_Int",
+      "signal_type": "digital",
+      "digital_join": 93
+    },
+    {
+      "pin": "I94",
+      "signal_handle": 180,
+      "signal": "[Alcoba_3_Home_Cortinas_Int",
+      "signal_type": "digital",
+      "digital_join": 94
+    },
+    {
+      "pin": "I95",
+      "signal_handle": 181,
+      "signal": "[Alcoba_3_Home_Apagado_Int",
+      "signal_type": "digital",
+      "digital_join": 95
+    },
+    {
+      "pin": "I96",
+      "signal_handle": 195,
+      "signal": "[Alcoba_3]DirecTv_Navegar_Int",
+      "signal_type": "digital",
+      "digital_join": 96
+    },
+    {
+      "pin": "I97",
+      "signal_handle": 196,
+      "signal": "[Alcoba_3]DirecTv_Reproducir_Int",
+      "signal_type": "digital",
+      "digital_join": 97
+    },
+    {
+      "pin": "I98",
+      "signal_handle": 197,
+      "signal": "[Alcoba_3]DirecTv_Teclado_Int",
+      "signal_type": "digital",
+      "digital_join": 98
+    },
+    {
+      "pin": "I99",
+      "signal_handle": 198,
+      "signal": "[Alcoba_3]TV_Navegar_Int",
+      "signal_type": "digital",
+      "digital_join": 99
+    },
+    {
+      "pin": "I100",
+      "signal_handle": 199,
+      "signal": "[Alcoba_3]TV_Reproducir_Int",
+      "signal_type": "digital",
+      "digital_join": 100
+    },
+    {
+      "pin": "I101",
+      "signal_handle": 200,
+      "signal": "[Alcoba_3]TV_Teclado_Int",
+      "signal_type": "digital",
+      "digital_join": 101
+    },
+    {
+      "pin": "I102",
+      "signal_handle": 1601,
+      "signal": "[Alcoba_3_Home_AppleTv_Int",
+      "signal_type": "digital",
+      "digital_join": 102
+    },
+    {
+      "pin": "I109",
+      "signal_handle": 2076,
+      "signal": "[Estar_Home_Ajustes_Int",
+      "signal_type": "digital",
+      "digital_join": 109
+    },
+    {
+      "pin": "I110",
+      "signal_handle": 211,
+      "signal": "[Estar_Home_Directv_Int",
+      "signal_type": "digital",
+      "digital_join": 110
+    },
+    {
+      "pin": "I111",
+      "signal_handle": 225,
+      "signal": "[Estar_Home_Xbox_360_Int",
+      "signal_type": "digital",
+      "digital_join": 111
+    },
+    {
+      "pin": "I112",
+      "signal_handle": 231,
+      "signal": "[Estar_Home_Xbox_One_Int",
+      "signal_type": "digital",
+      "digital_join": 112
+    },
+    {
+      "pin": "I113",
+      "signal_handle": 233,
+      "signal": "[Estar_Home_Wii_Int",
+      "signal_type": "digital",
+      "digital_join": 113
+    },
+    {
+      "pin": "I114",
+      "signal_handle": 212,
+      "signal": "[Estar_Home_PM_Int",
+      "signal_type": "digital",
+      "digital_join": 114
+    },
+    {
+      "pin": "I115",
+      "signal_handle": 237,
+      "signal": "[Estar_Home_Radio_Int",
+      "signal_type": "digital",
+      "digital_join": 115
+    },
+    {
+      "pin": "I116",
+      "signal_handle": 213,
+      "signal": "[Estar_Home_SmartTv_Int",
+      "signal_type": "digital",
+      "digital_join": 116
+    },
+    {
+      "pin": "I117",
+      "signal_handle": 214,
+      "signal": "[Estar_Home_Luces_Int",
+      "signal_type": "digital",
+      "digital_join": 117
+    },
+    {
+      "pin": "I118",
+      "signal_handle": 216,
+      "signal": "[Estar_Home_Apagado_Int",
+      "signal_type": "digital",
+      "digital_join": 118
+    },
+    {
+      "pin": "I119",
+      "signal_handle": 244,
+      "signal": "[Estar]DirecTv_Navegar_Int",
+      "signal_type": "digital",
+      "digital_join": 119
+    },
+    {
+      "pin": "I120",
+      "signal_handle": 245,
+      "signal": "[Estar]DirecTv_Reproducir_Int",
+      "signal_type": "digital",
+      "digital_join": 120
+    },
+    {
+      "pin": "I121",
+      "signal_handle": 246,
+      "signal": "[Estar]DirecTv_Teclado_Int",
+      "signal_type": "digital",
+      "digital_join": 121
+    },
+    {
+      "pin": "I122",
+      "signal_handle": 251,
+      "signal": "[Estar]TV_Navegar_Int",
+      "signal_type": "digital",
+      "digital_join": 122
+    },
+    {
+      "pin": "I123",
+      "signal_handle": 252,
+      "signal": "[Estar]TV_Reproducir_Int",
+      "signal_type": "digital",
+      "digital_join": 123
+    },
+    {
+      "pin": "I124",
+      "signal_handle": 253,
+      "signal": "[Estar]TV_Teclado_Int",
+      "signal_type": "digital",
+      "digital_join": 124
+    },
+    {
+      "pin": "I130",
+      "signal_handle": 255,
+      "signal": "[Balcon_Home_Directv_Int",
+      "signal_type": "digital",
+      "digital_join": 130
+    },
+    {
+      "pin": "I131",
+      "signal_handle": 259,
+      "signal": "[Balcon_Home_PM_Int",
+      "signal_type": "digital",
+      "digital_join": 131
+    },
+    {
+      "pin": "I132",
+      "signal_handle": 1602,
+      "signal": "[Balcon_Home_AppleTv_Int",
+      "signal_type": "digital",
+      "digital_join": 132
+    },
+    {
+      "pin": "I133",
+      "signal_handle": 260,
+      "signal": "[Balcon_Home_Radio_Int",
+      "signal_type": "digital",
+      "digital_join": 133
+    },
+    {
+      "pin": "I134",
+      "signal_handle": 262,
+      "signal": "[Balcon_Home_Luces_Int",
+      "signal_type": "digital",
+      "digital_join": 134
+    },
+    {
+      "pin": "I135",
+      "signal_handle": 263,
+      "signal": "[Balcon_Home_Apagado_Int",
+      "signal_type": "digital",
+      "digital_join": 135
+    },
+    {
+      "pin": "I140",
+      "signal_handle": 2083,
+      "signal": "Estar_Stereo_Fb",
+      "signal_type": "digital",
+      "digital_join": 140
+    },
+    {
+      "pin": "I141",
+      "signal_handle": 2084,
+      "signal": "Estar_Pro_Logic_II_Movie_Fb",
+      "signal_type": "digital",
+      "digital_join": 141
+    },
+    {
+      "pin": "I142",
+      "signal_handle": 2085,
+      "signal": "Estar_Pro_Logic_II_Music_Fb",
+      "signal_type": "digital",
+      "digital_join": 142
+    },
+    {
+      "pin": "I143",
+      "signal_handle": 2086,
+      "signal": "Estar_Pro_Logic_II_Game_Fb",
+      "signal_type": "digital",
+      "digital_join": 143
+    },
+    {
+      "pin": "I144",
+      "signal_handle": 2087,
+      "signal": "Estar_Neo_6_Cinema_Fb",
+      "signal_type": "digital",
+      "digital_join": 144
+    },
+    {
+      "pin": "I145",
+      "signal_handle": 2088,
+      "signal": "Estar_Neo_6_Music_Fb",
+      "signal_type": "digital",
+      "digital_join": 145
+    },
+    {
+      "pin": "I146",
+      "signal_handle": 2089,
+      "signal": "Estar_Dts_Neo_6_Fb",
+      "signal_type": "digital",
+      "digital_join": 146
+    },
+    {
+      "pin": "I150",
+      "signal_handle": 373,
+      "signal": "[Alcoba_Ppal.]Mute_Fb",
+      "signal_type": "digital",
+      "digital_join": 150
+    },
+    {
+      "pin": "I151",
+      "signal_handle": 346,
+      "signal": "[Alcoba_Ppal.]Vol-_Press",
+      "signal_type": "digital",
+      "digital_join": 151
+    },
+    {
+      "pin": "I152",
+      "signal_handle": 345,
+      "signal": "[Alcoba_Ppal.]Vol+_Press",
+      "signal_type": "digital",
+      "digital_join": 152
+    },
+    {
+      "pin": "I156",
+      "signal_handle": 392,
+      "signal": "[Alcoba_Ppal]Directv_Guide_Buf",
+      "signal_type": "digital",
+      "digital_join": 156
+    },
+    {
+      "pin": "I157",
+      "signal_handle": 393,
+      "signal": "[Alcoba_Ppal]Directv_Active_Buf",
+      "signal_type": "digital",
+      "digital_join": 157
+    },
+    {
+      "pin": "I158",
+      "signal_handle": 394,
+      "signal": "[Alcoba_Ppal]Directv_List_Buf",
+      "signal_type": "digital",
+      "digital_join": 158
+    },
+    {
+      "pin": "I159",
+      "signal_handle": 395,
+      "signal": "[Alcoba_Ppal]Directv_Exit_Buf",
+      "signal_type": "digital",
+      "digital_join": 159
+    },
+    {
+      "pin": "I160",
+      "signal_handle": 410,
+      "signal": "[Alcoba_Ppal]Directv_Prev_Buf",
+      "signal_type": "digital",
+      "digital_join": 160
+    },
+    {
+      "pin": "I161",
+      "signal_handle": 401,
+      "signal": "[Alcoba_Ppal]Directv_Back_Buf",
+      "signal_type": "digital",
+      "digital_join": 161
+    },
+    {
+      "pin": "I162",
+      "signal_handle": 402,
+      "signal": "[Alcoba_Ppal]Directv_Menu_Buf",
+      "signal_type": "digital",
+      "digital_join": 162
+    },
+    {
+      "pin": "I163",
+      "signal_handle": 403,
+      "signal": "[Alcoba_Ppal]Directv_Info_Buf",
+      "signal_type": "digital",
+      "digital_join": 163
+    },
+    {
+      "pin": "I164",
+      "signal_handle": 383,
+      "signal": "[Alcoba_Ppal]Directv_Power_Buf",
+      "signal_type": "digital",
+      "digital_join": 164
+    },
+    {
+      "pin": "I165",
+      "signal_handle": 408,
+      "signal": "[Alcoba_Ppal]Directv_CH+_Buf",
+      "signal_type": "digital",
+      "digital_join": 165
+    },
+    {
+      "pin": "I166",
+      "signal_handle": 409,
+      "signal": "[Alcoba_Ppal]Directv_CH-_Buf",
+      "signal_type": "digital",
+      "digital_join": 166
+    },
+    {
+      "pin": "I167",
+      "signal_handle": 387,
+      "signal": "[Alcoba_Ppal]Directv_Rew_Buf",
+      "signal_type": "digital",
+      "digital_join": 167
+    },
+    {
+      "pin": "I168",
+      "signal_handle": 386,
+      "signal": "[Alcoba_Ppal]Directv_Replay_Buf",
+      "signal_type": "digital",
+      "digital_join": 168
+    },
+    {
+      "pin": "I169",
+      "signal_handle": 384,
+      "signal": "[Alcoba_Ppal]Directv_Download_Buf",
+      "signal_type": "digital",
+      "digital_join": 169
+    },
+    {
+      "pin": "I170",
+      "signal_handle": 385,
+      "signal": "[Alcoba_Ppal]Directv_Stop_Buf",
+      "signal_type": "digital",
+      "digital_join": 170
+    },
+    {
+      "pin": "I171",
+      "signal_handle": 391,
+      "signal": "[Alcoba_Ppal]Directv_Rec_Buf",
+      "signal_type": "digital",
+      "digital_join": 171
+    },
+    {
+      "pin": "I172",
+      "signal_handle": 389,
+      "signal": "[Alcoba_Ppal]Directv_Play_Buf",
+      "signal_type": "digital",
+      "digital_join": 172
+    },
+    {
+      "pin": "I173",
+      "signal_handle": 390,
+      "signal": "[Alcoba_Ppal]Directv_Pause_Buf",
+      "signal_type": "digital",
+      "digital_join": 173
+    },
+    {
+      "pin": "I174",
+      "signal_handle": 388,
+      "signal": "[Alcoba_Ppal]Directv_Fwd_Buf",
+      "signal_type": "digital",
+      "digital_join": 174
+    },
+    {
+      "pin": "I175",
+      "signal_handle": 404,
+      "signal": "[Alcoba_Ppal]Directv_Red_Buf",
+      "signal_type": "digital",
+      "digital_join": 175
+    },
+    {
+      "pin": "I176",
+      "signal_handle": 405,
+      "signal": "[Alcoba_Ppal]Directv_Green_Buf",
+      "signal_type": "digital",
+      "digital_join": 176
+    },
+    {
+      "pin": "I177",
+      "signal_handle": 406,
+      "signal": "[Alcoba_Ppal]Directv_Yellow_Buf",
+      "signal_type": "digital",
+      "digital_join": 177
+    },
+    {
+      "pin": "I178",
+      "signal_handle": 407,
+      "signal": "[Alcoba_Ppal]Directv_Blue_Buf",
+      "signal_type": "digital",
+      "digital_join": 178
+    },
+    {
+      "pin": "I179",
+      "signal_handle": 422,
+      "signal": "[Alcoba_Ppal]Directv_Enter_Buf",
+      "signal_type": "digital",
+      "digital_join": 179
+    },
+    {
+      "pin": "I180",
+      "signal_handle": 476,
+      "signal": "[Alcoba_Ppal]Bluray_Audio_Buf",
+      "signal_type": "digital",
+      "digital_join": 180
+    },
+    {
+      "pin": "I181",
+      "signal_handle": 477,
+      "signal": "[Alcoba_Ppal]Bluray_Menu_Buf",
+      "signal_type": "digital",
+      "digital_join": 181
+    },
+    {
+      "pin": "I182",
+      "signal_handle": 478,
+      "signal": "[Alcoba_Ppal]Bluray_Subtitle_Buf",
+      "signal_type": "digital",
+      "digital_join": 182
+    },
+    {
+      "pin": "I183",
+      "signal_handle": 479,
+      "signal": "[Alcoba_Ppal]Bluray_Topmenu_Buf",
+      "signal_type": "digital",
+      "digital_join": 183
+    },
+    {
+      "pin": "I184",
+      "signal_handle": 480,
+      "signal": "[Alcoba_Ppal]Bluray_Home_Buf",
+      "signal_type": "digital",
+      "digital_join": 184
+    },
+    {
+      "pin": "I185",
+      "signal_handle": 481,
+      "signal": "[Alcoba_Ppal]Bluray_Options_Buf",
+      "signal_type": "digital",
+      "digital_join": 185
+    },
+    {
+      "pin": "I186",
+      "signal_handle": 482,
+      "signal": "[Alcoba_Ppal]Bluray_Return_Buf",
+      "signal_type": "digital",
+      "digital_join": 186
+    },
+    {
+      "pin": "I187",
+      "signal_handle": 483,
+      "signal": "[Alcoba_Ppal]Bluray_Rew_Buf",
+      "signal_type": "digital",
+      "digital_join": 187
+    },
+    {
+      "pin": "I188",
+      "signal_handle": 484,
+      "signal": "[Alcoba_Ppal]Bluray_Previous_Buf",
+      "signal_type": "digital",
+      "digital_join": 188
+    },
+    {
+      "pin": "I189",
+      "signal_handle": 485,
+      "signal": "[Alcoba_Ppal]Bluray_Stop_Buf",
+      "signal_type": "digital",
+      "digital_join": 189
+    },
+    {
+      "pin": "I190",
+      "signal_handle": 486,
+      "signal": "[Alcoba_Ppal]Bluray_Play_Buf",
+      "signal_type": "digital",
+      "digital_join": 190
+    },
+    {
+      "pin": "I191",
+      "signal_handle": 487,
+      "signal": "[Alcoba_Ppal]Bluray_Pause_Buf",
+      "signal_type": "digital",
+      "digital_join": 191
+    },
+    {
+      "pin": "I192",
+      "signal_handle": 488,
+      "signal": "[Alcoba_Ppal]Bluray_Next_Buf",
+      "signal_type": "digital",
+      "digital_join": 192
+    },
+    {
+      "pin": "I193",
+      "signal_handle": 489,
+      "signal": "[Alcoba_Ppal]Bluray_Fwd_Buf",
+      "signal_type": "digital",
+      "digital_join": 193
+    },
+    {
+      "pin": "I194",
+      "signal_handle": 490,
+      "signal": "[Alcoba_Ppal]Bluray_Power_Buf",
+      "signal_type": "digital",
+      "digital_join": 194
+    },
+    {
+      "pin": "I195",
+      "signal_handle": 491,
+      "signal": "[Alcoba_Ppal]Bluray_Red_Buf",
+      "signal_type": "digital",
+      "digital_join": 195
+    },
+    {
+      "pin": "I196",
+      "signal_handle": 492,
+      "signal": "[Alcoba_Ppal]Bluray_Green_Buf",
+      "signal_type": "digital",
+      "digital_join": 196
+    },
+    {
+      "pin": "I197",
+      "signal_handle": 493,
+      "signal": "[Alcoba_Ppal]Bluray_Yellow_Buf",
+      "signal_type": "digital",
+      "digital_join": 197
+    },
+    {
+      "pin": "I198",
+      "signal_handle": 494,
+      "signal": "[Alcoba_Ppal]Bluray_Blue_Buf",
+      "signal_type": "digital",
+      "digital_join": 198
+    },
+    {
+      "pin": "I200",
+      "signal_handle": 690,
+      "signal": "[Alcoba_Ppal]Tv_Options_Press",
+      "signal_type": "digital",
+      "digital_join": 200
+    },
+    {
+      "pin": "I201",
+      "signal_handle": 691,
+      "signal": "[Alcoba_Ppal]Tv_List_Press",
+      "signal_type": "digital",
+      "digital_join": 201
+    },
+    {
+      "pin": "I202",
+      "signal_handle": 692,
+      "signal": "[Alcoba_Ppal]Tv_Exit_Press",
+      "signal_type": "digital",
+      "digital_join": 202
+    },
+    {
+      "pin": "I203",
+      "signal_handle": 693,
+      "signal": "[Alcoba_Ppal]Tv_Power_Press",
+      "signal_type": "digital",
+      "digital_join": 203
+    },
+    {
+      "pin": "I204",
+      "signal_handle": 694,
+      "signal": "[Alcoba_Ppal]Tv_Input_Press",
+      "signal_type": "digital",
+      "digital_join": 204
+    },
+    {
+      "pin": "I205",
+      "signal_handle": 695,
+      "signal": "[Alcoba_Ppal]Tv_DOT_Press",
+      "signal_type": "digital",
+      "digital_join": 205
+    },
+    {
+      "pin": "I206",
+      "signal_handle": 696,
+      "signal": "[Alcoba_Ppal]Tv_Guide_Press",
+      "signal_type": "digital",
+      "digital_join": 206
+    },
+    {
+      "pin": "I207",
+      "signal_handle": 697,
+      "signal": "[Alcoba_Ppal]Tv_Menu_Press",
+      "signal_type": "digital",
+      "digital_join": 207
+    },
+    {
+      "pin": "I208",
+      "signal_handle": 698,
+      "signal": "[Alcoba_Ppal]Tv_Return_Press",
+      "signal_type": "digital",
+      "digital_join": 208
+    },
+    {
+      "pin": "I209",
+      "signal_handle": 699,
+      "signal": "[Alcoba_Ppal]Tv_ANT_Press",
+      "signal_type": "digital",
+      "digital_join": 209
+    },
+    {
+      "pin": "I210",
+      "signal_handle": 700,
+      "signal": "[Alcoba_Ppal]Tv_CH+_Press",
+      "signal_type": "digital",
+      "digital_join": 210
+    },
+    {
+      "pin": "I211",
+      "signal_handle": 701,
+      "signal": "[Alcoba_Ppal]Tv_CH-_Press",
+      "signal_type": "digital",
+      "digital_join": 211
+    },
+    {
+      "pin": "I212",
+      "signal_handle": 702,
+      "signal": "[Alcoba_Ppal]Tv_Rewind_Press",
+      "signal_type": "digital",
+      "digital_join": 212
+    },
+    {
+      "pin": "I213",
+      "signal_handle": 703,
+      "signal": "[Alcoba_Ppal]Tv_Prev_Press",
+      "signal_type": "digital",
+      "digital_join": 213
+    },
+    {
+      "pin": "I214",
+      "signal_handle": 704,
+      "signal": "[Alcoba_Ppal]Tv_Stop_Press",
+      "signal_type": "digital",
+      "digital_join": 214
+    },
+    {
+      "pin": "I215",
+      "signal_handle": 705,
+      "signal": "[Alcoba_Ppal]Tv_Pause_Press",
+      "signal_type": "digital",
+      "digital_join": 215
+    },
+    {
+      "pin": "I216",
+      "signal_handle": 706,
+      "signal": "[Alcoba_Ppal]Tv_Play_Press",
+      "signal_type": "digital",
+      "digital_join": 216
+    },
+    {
+      "pin": "I217",
+      "signal_handle": 707,
+      "signal": "[Alcoba_Ppal]Tv_Next_Press",
+      "signal_type": "digital",
+      "digital_join": 217
+    },
+    {
+      "pin": "I218",
+      "signal_handle": 708,
+      "signal": "[Alcoba_Ppal]Tv_Forward_Press",
+      "signal_type": "digital",
+      "digital_join": 218
+    },
+    {
+      "pin": "I219",
+      "signal_handle": 709,
+      "signal": "[Alcoba_Ppal]Tv_Red_Press",
+      "signal_type": "digital",
+      "digital_join": 219
+    },
+    {
+      "pin": "I220",
+      "signal_handle": 710,
+      "signal": "[Alcoba_Ppal]Tv_Green_Press",
+      "signal_type": "digital",
+      "digital_join": 220
+    },
+    {
+      "pin": "I221",
+      "signal_handle": 711,
+      "signal": "[Alcoba_Ppal]Tv_Yellow_Press",
+      "signal_type": "digital",
+      "digital_join": 221
+    },
+    {
+      "pin": "I222",
+      "signal_handle": 712,
+      "signal": "[Alcoba_Ppal]Tv_Blue_Press",
+      "signal_type": "digital",
+      "digital_join": 222
+    },
+    {
+      "pin": "I223",
+      "signal_handle": 2060,
+      "signal": "[Alcoba_Ppal]Tv_Netflix_Press",
+      "signal_type": "digital",
+      "digital_join": 223
+    },
+    {
+      "pin": "I224",
+      "signal_handle": 1259,
+      "signal": "[Alcoba]AppleTV_Play-Pause_Buf",
+      "signal_type": "digital",
+      "digital_join": 224
+    },
+    {
+      "pin": "I225",
+      "signal_handle": 1260,
+      "signal": "[Alcoba]AppleTV_Menu_Buf",
+      "signal_type": "digital",
+      "digital_join": 225
+    },
+    {
+      "pin": "I227",
+      "signal_handle": 135,
+      "signal": "[Alcoba]Equipos_Off_Bof",
+      "signal_type": "digital",
+      "digital_join": 227
+    },
+    {
+      "pin": "I228",
+      "signal_handle": 371,
+      "signal": "[Alcoba_Ppal.]Receiver_Power_On_ls",
+      "signal_type": "digital",
+      "digital_join": 228
+    },
+    {
+      "pin": "I229",
+      "signal_handle": 714,
+      "signal": "[Alcoba_Ppal]Tv_Power_Off_Buf",
+      "signal_type": "digital",
+      "digital_join": 229
+    },
+    {
+      "pin": "I230",
+      "signal_handle": 382,
+      "signal": "[Alcoba_Ppal]Directv_Power_Off_Buf",
+      "signal_type": "digital",
+      "digital_join": 230
+    },
+    {
+      "pin": "I231",
+      "signal_handle": 496,
+      "signal": "[Alcoba_Ppal]Bluray_Power_Off_Buf",
+      "signal_type": "digital",
+      "digital_join": 231
+    },
+    {
+      "pin": "I233",
+      "signal_handle": 368,
+      "signal": "[Alcoba_Ppal.][Receiver]Preset_-_Buf",
+      "signal_type": "digital",
+      "digital_join": 233
+    },
+    {
+      "pin": "I234",
+      "signal_handle": 367,
+      "signal": "[Alcoba_Ppal.][Receiver]Preset_+_Buf",
+      "signal_type": "digital",
+      "digital_join": 234
+    },
+    {
+      "pin": "I235",
+      "signal_handle": 370,
+      "signal": "[Alcoba_Ppal.][Receiver]Dial_-_Buf",
+      "signal_type": "digital",
+      "digital_join": 235
+    },
+    {
+      "pin": "I236",
+      "signal_handle": 369,
+      "signal": "[Alcoba_Ppal.][Receiver]Dial_+_Buf",
+      "signal_type": "digital",
+      "digital_join": 236
+    },
+    {
+      "pin": "I237",
+      "signal_handle": 376,
+      "signal": "[Alcoba_Ppal.][Receiver]FM_Ls",
+      "signal_type": "digital",
+      "digital_join": 237
+    },
+    {
+      "pin": "I238",
+      "signal_handle": 375,
+      "signal": "[Alcoba_Ppal.][Receiver]AM_Ls",
+      "signal_type": "digital",
+      "digital_join": 238
+    },
+    {
+      "pin": "I240",
+      "signal_handle": 1115,
+      "signal": "[Alcoba_2]Room_Volume_Mute_Is_On",
+      "signal_type": "digital",
+      "digital_join": 240
+    },
+    {
+      "pin": "I241",
+      "signal_handle": 1097,
+      "signal": "[Alcoba_2]Room_Volume_Dn_Press",
+      "signal_type": "digital",
+      "digital_join": 241
+    },
+    {
+      "pin": "I242",
+      "signal_handle": 1096,
+      "signal": "[Alcoba_2]Room_Volume_Up_Press",
+      "signal_type": "digital",
+      "digital_join": 242
+    },
+    {
+      "pin": "I245",
+      "signal_handle": 554,
+      "signal": "[Alcoba2]Directv_Guide_Buf",
+      "signal_type": "digital",
+      "digital_join": 245
+    },
+    {
+      "pin": "I246",
+      "signal_handle": 555,
+      "signal": "[Alcoba2]Directv_Active_Buf",
+      "signal_type": "digital",
+      "digital_join": 246
+    },
+    {
+      "pin": "I247",
+      "signal_handle": 556,
+      "signal": "[Alcoba2]Directv_List_Buf",
+      "signal_type": "digital",
+      "digital_join": 247
+    },
+    {
+      "pin": "I248",
+      "signal_handle": 557,
+      "signal": "[Alcoba2]Directv_Exit_Buf",
+      "signal_type": "digital",
+      "digital_join": 248
+    },
+    {
+      "pin": "I249",
+      "signal_handle": 572,
+      "signal": "[Alcoba2]Directv_Prev_Buf",
+      "signal_type": "digital",
+      "digital_join": 249
+    },
+    {
+      "pin": "I250",
+      "signal_handle": 563,
+      "signal": "[Alcoba2]Directv_Back_Buf",
+      "signal_type": "digital",
+      "digital_join": 250
+    },
+    {
+      "pin": "I251",
+      "signal_handle": 564,
+      "signal": "[Alcoba2]Directv_Menu_Buf",
+      "signal_type": "digital",
+      "digital_join": 251
+    },
+    {
+      "pin": "I252",
+      "signal_handle": 565,
+      "signal": "[Alcoba2]Directv_Info_Buf",
+      "signal_type": "digital",
+      "digital_join": 252
+    },
+    {
+      "pin": "I253",
+      "signal_handle": 545,
+      "signal": "[Alcoba2]Directv_Power_Buf",
+      "signal_type": "digital",
+      "digital_join": 253
+    },
+    {
+      "pin": "I254",
+      "signal_handle": 570,
+      "signal": "[Alcoba2]Directv_CH+_Buf",
+      "signal_type": "digital",
+      "digital_join": 254
+    },
+    {
+      "pin": "I255",
+      "signal_handle": 571,
+      "signal": "[Alcoba2]Directv_CH-_Buf",
+      "signal_type": "digital",
+      "digital_join": 255
+    },
+    {
+      "pin": "I256",
+      "signal_handle": 549,
+      "signal": "[Alcoba2]Directv_Rew_Buf",
+      "signal_type": "digital",
+      "digital_join": 256
+    },
+    {
+      "pin": "I257",
+      "signal_handle": 548,
+      "signal": "[Alcoba2]Directv_Replay_Buf",
+      "signal_type": "digital",
+      "digital_join": 257
+    },
+    {
+      "pin": "I258",
+      "signal_handle": 546,
+      "signal": "[Alcoba2]Directv_Download_Buf",
+      "signal_type": "digital",
+      "digital_join": 258
+    },
+    {
+      "pin": "I259",
+      "signal_handle": 547,
+      "signal": "[Alcoba2]Directv_Stop_Buf",
+      "signal_type": "digital",
+      "digital_join": 259
+    },
+    {
+      "pin": "I260",
+      "signal_handle": 553,
+      "signal": "[Alcoba2]Directv_Rec_Buf",
+      "signal_type": "digital",
+      "digital_join": 260
+    },
+    {
+      "pin": "I261",
+      "signal_handle": 551,
+      "signal": "[Alcoba2]Directv_Play_Buf",
+      "signal_type": "digital",
+      "digital_join": 261
+    },
+    {
+      "pin": "I262",
+      "signal_handle": 552,
+      "signal": "[Alcoba2]Directv_Pause_Buf",
+      "signal_type": "digital",
+      "digital_join": 262
+    },
+    {
+      "pin": "I263",
+      "signal_handle": 550,
+      "signal": "[Alcoba2]Directv_Fwd_Buf",
+      "signal_type": "digital",
+      "digital_join": 263
+    },
+    {
+      "pin": "I264",
+      "signal_handle": 566,
+      "signal": "[Alcoba2]Directv_Red_Buf",
+      "signal_type": "digital",
+      "digital_join": 264
+    },
+    {
+      "pin": "I265",
+      "signal_handle": 567,
+      "signal": "[Alcoba2]Directv_Green_Buf",
+      "signal_type": "digital",
+      "digital_join": 265
+    },
+    {
+      "pin": "I266",
+      "signal_handle": 568,
+      "signal": "[Alcoba2]Directv_Yellow_Buf",
+      "signal_type": "digital",
+      "digital_join": 266
+    },
+    {
+      "pin": "I267",
+      "signal_handle": 569,
+      "signal": "[Alcoba2]Directv_Blue_Buf",
+      "signal_type": "digital",
+      "digital_join": 267
+    },
+    {
+      "pin": "I268",
+      "signal_handle": 584,
+      "signal": "[Alcoba2]Directv_Enter_Buf",
+      "signal_type": "digital",
+      "digital_join": 268
+    },
+    {
+      "pin": "I270",
+      "signal_handle": 877,
+      "signal": "[Alcoba2]Tv_Options_Buf",
+      "signal_type": "digital",
+      "digital_join": 270
+    },
+    {
+      "pin": "I271",
+      "signal_handle": 878,
+      "signal": "[Alcoba2]Tv_List_Buf",
+      "signal_type": "digital",
+      "digital_join": 271
+    },
+    {
+      "pin": "I272",
+      "signal_handle": 879,
+      "signal": "[Alcoba2]Tv_Exit_Buf",
+      "signal_type": "digital",
+      "digital_join": 272
+    },
+    {
+      "pin": "I273",
+      "signal_handle": 880,
+      "signal": "[Alcoba2]Tv_Power_Buf",
+      "signal_type": "digital",
+      "digital_join": 273
+    },
+    {
+      "pin": "I274",
+      "signal_handle": 881,
+      "signal": "[Alcoba2]Tv_Input_Buf",
+      "signal_type": "digital",
+      "digital_join": 274
+    },
+    {
+      "pin": "I275",
+      "signal_handle": 882,
+      "signal": "[Alcoba2]Tv_DOT_Buf",
+      "signal_type": "digital",
+      "digital_join": 275
+    },
+    {
+      "pin": "I276",
+      "signal_handle": 883,
+      "signal": "[Alcoba2]Tv_Guide_Buf",
+      "signal_type": "digital",
+      "digital_join": 276
+    },
+    {
+      "pin": "I277",
+      "signal_handle": 884,
+      "signal": "[Alcoba2]Tv_Menu_Buf",
+      "signal_type": "digital",
+      "digital_join": 277
+    },
+    {
+      "pin": "I278",
+      "signal_handle": 885,
+      "signal": "[Alcoba2]Tv_Return_Buf",
+      "signal_type": "digital",
+      "digital_join": 278
+    },
+    {
+      "pin": "I279",
+      "signal_handle": 886,
+      "signal": "[Alcoba2]Tv_ANT_Buf",
+      "signal_type": "digital",
+      "digital_join": 279
+    },
+    {
+      "pin": "I280",
+      "signal_handle": 887,
+      "signal": "[Alcoba2]Tv_CH+_Buf",
+      "signal_type": "digital",
+      "digital_join": 280
+    },
+    {
+      "pin": "I281",
+      "signal_handle": 888,
+      "signal": "[Alcoba2]Tv_CH-_Buf",
+      "signal_type": "digital",
+      "digital_join": 281
+    },
+    {
+      "pin": "I282",
+      "signal_handle": 889,
+      "signal": "[Alcoba2]Tv_Rewind_Buf",
+      "signal_type": "digital",
+      "digital_join": 282
+    },
+    {
+      "pin": "I283",
+      "signal_handle": 890,
+      "signal": "[Alcoba2]Tv_Prev_Buf",
+      "signal_type": "digital",
+      "digital_join": 283
+    },
+    {
+      "pin": "I284",
+      "signal_handle": 891,
+      "signal": "[Alcoba2]Tv_Stop_Buf",
+      "signal_type": "digital",
+      "digital_join": 284
+    },
+    {
+      "pin": "I285",
+      "signal_handle": 892,
+      "signal": "[Alcoba2]Tv_Pause_Buf",
+      "signal_type": "digital",
+      "digital_join": 285
+    },
+    {
+      "pin": "I286",
+      "signal_handle": 893,
+      "signal": "[Alcoba2]Tv_Play_Buf",
+      "signal_type": "digital",
+      "digital_join": 286
+    },
+    {
+      "pin": "I287",
+      "signal_handle": 894,
+      "signal": "[Alcoba2]Tv_Next_Buf",
+      "signal_type": "digital",
+      "digital_join": 287
+    },
+    {
+      "pin": "I288",
+      "signal_handle": 895,
+      "signal": "[Alcoba2]Tv_Forward_Buf",
+      "signal_type": "digital",
+      "digital_join": 288
+    },
+    {
+      "pin": "I289",
+      "signal_handle": 896,
+      "signal": "[Alcoba2]Tv_Red_Buf",
+      "signal_type": "digital",
+      "digital_join": 289
+    },
+    {
+      "pin": "I290",
+      "signal_handle": 897,
+      "signal": "[Alcoba2]Tv_Green_Buf",
+      "signal_type": "digital",
+      "digital_join": 290
+    },
+    {
+      "pin": "I291",
+      "signal_handle": 898,
+      "signal": "[Alcoba2]Tv_Yellow_Buf",
+      "signal_type": "digital",
+      "digital_join": 291
+    },
+    {
+      "pin": "I292",
+      "signal_handle": 899,
+      "signal": "[Alcoba2]Tv_Blue_Buf",
+      "signal_type": "digital",
+      "digital_join": 292
+    },
+    {
+      "pin": "I294",
+      "signal_handle": 1090,
+      "signal": "[Alcoba_2_Home_RCA_Int",
+      "signal_type": "digital",
+      "digital_join": 294
+    },
+    {
+      "pin": "I295",
+      "signal_handle": 1233,
+      "signal": "[Alcoba_2_Home_HDMI_Int",
+      "signal_type": "digital",
+      "digital_join": 295
+    },
+    {
+      "pin": "I298",
+      "signal_handle": 1262,
+      "signal": "[Alcoba2]Equipos_Off_Bof",
+      "signal_type": "digital",
+      "digital_join": 298
+    },
+    {
+      "pin": "I299",
+      "signal_handle": 1108,
+      "signal": "[Alcoba_2]Room_Is_On",
+      "signal_type": "digital",
+      "digital_join": 299
+    },
+    {
+      "pin": "I300",
+      "signal_handle": 852,
+      "signal": "[Alcoba2]Tv_Power_Off_Buf",
+      "signal_type": "digital",
+      "digital_join": 300
+    },
+    {
+      "pin": "I301",
+      "signal_handle": 544,
+      "signal": "[Alcoba2]Directv_Power_Off_Buf",
+      "signal_type": "digital",
+      "digital_join": 301
+    },
+    {
+      "pin": "I310",
+      "signal_handle": 1116,
+      "signal": "[Alcoba_3]Room_Volume_Mute_Is_On",
+      "signal_type": "digital",
+      "digital_join": 310
+    },
+    {
+      "pin": "I311",
+      "signal_handle": 1245,
+      "signal": "[Alcoba_3]Room_Volume_Dn_Press",
+      "signal_type": "digital",
+      "digital_join": 311
+    },
+    {
+      "pin": "I312",
+      "signal_handle": 1244,
+      "signal": "[Alcoba_3]Room_Volume_Up_Press",
+      "signal_type": "digital",
+      "digital_join": 312
+    },
+    {
+      "pin": "I315",
+      "signal_handle": 596,
+      "signal": "[Alcoba3]Directv_Guide_Buf",
+      "signal_type": "digital",
+      "digital_join": 315
+    },
+    {
+      "pin": "I316",
+      "signal_handle": 597,
+      "signal": "[Alcoba3]Directv_Active_Buf",
+      "signal_type": "digital",
+      "digital_join": 316
+    },
+    {
+      "pin": "I317",
+      "signal_handle": 598,
+      "signal": "[Alcoba3]Directv_List_Buf",
+      "signal_type": "digital",
+      "digital_join": 317
+    },
+    {
+      "pin": "I318",
+      "signal_handle": 599,
+      "signal": "[Alcoba3]Directv_Exit_Buf",
+      "signal_type": "digital",
+      "digital_join": 318
+    },
+    {
+      "pin": "I319",
+      "signal_handle": 614,
+      "signal": "[Alcoba3]Directv_Prev_Buf",
+      "signal_type": "digital",
+      "digital_join": 319
+    },
+    {
+      "pin": "I320",
+      "signal_handle": 605,
+      "signal": "[Alcoba3]Directv_Back_Buf",
+      "signal_type": "digital",
+      "digital_join": 320
+    },
+    {
+      "pin": "I321",
+      "signal_handle": 606,
+      "signal": "[Alcoba3]Directv_Menu_Buf",
+      "signal_type": "digital",
+      "digital_join": 321
+    },
+    {
+      "pin": "I322",
+      "signal_handle": 607,
+      "signal": "[Alcoba3]Directv_Info_Buf",
+      "signal_type": "digital",
+      "digital_join": 322
+    },
+    {
+      "pin": "I323",
+      "signal_handle": 587,
+      "signal": "[Alcoba3]Directv_Power_Buf",
+      "signal_type": "digital",
+      "digital_join": 323
+    },
+    {
+      "pin": "I324",
+      "signal_handle": 612,
+      "signal": "[Alcoba3]Directv_CH+_Buf",
+      "signal_type": "digital",
+      "digital_join": 324
+    },
+    {
+      "pin": "I325",
+      "signal_handle": 613,
+      "signal": "[Alcoba3]Directv_CH-_Buf",
+      "signal_type": "digital",
+      "digital_join": 325
+    },
+    {
+      "pin": "I326",
+      "signal_handle": 591,
+      "signal": "[Alcoba3]Directv_Rew_Buf",
+      "signal_type": "digital",
+      "digital_join": 326
+    },
+    {
+      "pin": "I327",
+      "signal_handle": 590,
+      "signal": "[Alcoba3]Directv_Replay_Buf",
+      "signal_type": "digital",
+      "digital_join": 327
+    },
+    {
+      "pin": "I328",
+      "signal_handle": 588,
+      "signal": "[Alcoba3]Directv_Download_Buf",
+      "signal_type": "digital",
+      "digital_join": 328
+    },
+    {
+      "pin": "I329",
+      "signal_handle": 589,
+      "signal": "[Alcoba3]Directv_Stop_Buf",
+      "signal_type": "digital",
+      "digital_join": 329
+    },
+    {
+      "pin": "I330",
+      "signal_handle": 595,
+      "signal": "[Alcoba3]Directv_Rec_Buf",
+      "signal_type": "digital",
+      "digital_join": 330
+    },
+    {
+      "pin": "I331",
+      "signal_handle": 593,
+      "signal": "[Alcoba3]Directv_Play_Buf",
+      "signal_type": "digital",
+      "digital_join": 331
+    },
+    {
+      "pin": "I332",
+      "signal_handle": 594,
+      "signal": "[Alcoba3]Directv_Pause_Buf",
+      "signal_type": "digital",
+      "digital_join": 332
+    },
+    {
+      "pin": "I333",
+      "signal_handle": 592,
+      "signal": "[Alcoba3]Directv_Fwd_Buf",
+      "signal_type": "digital",
+      "digital_join": 333
+    },
+    {
+      "pin": "I334",
+      "signal_handle": 608,
+      "signal": "[Alcoba3]Directv_Red_Buf",
+      "signal_type": "digital",
+      "digital_join": 334
+    },
+    {
+      "pin": "I335",
+      "signal_handle": 609,
+      "signal": "[Alcoba3]Directv_Green_Buf",
+      "signal_type": "digital",
+      "digital_join": 335
+    },
+    {
+      "pin": "I336",
+      "signal_handle": 610,
+      "signal": "[Alcoba3]Directv_Yellow_Buf",
+      "signal_type": "digital",
+      "digital_join": 336
+    },
+    {
+      "pin": "I337",
+      "signal_handle": 611,
+      "signal": "[Alcoba3]Directv_Blue_Buf",
+      "signal_type": "digital",
+      "digital_join": 337
+    },
+    {
+      "pin": "I338",
+      "signal_handle": 626,
+      "signal": "[Alcoba3]Directv_Enter_Buf",
+      "signal_type": "digital",
+      "digital_join": 338
+    },
+    {
+      "pin": "I340",
+      "signal_handle": 919,
+      "signal": "[Alcoba3]Tv_Options_Buf",
+      "signal_type": "digital",
+      "digital_join": 340
+    },
+    {
+      "pin": "I341",
+      "signal_handle": 1036,
+      "signal": "[Alcoba3]Tv_List_Buf",
+      "signal_type": "digital",
+      "digital_join": 341
+    },
+    {
+      "pin": "I342",
+      "signal_handle": 927,
+      "signal": "[Alcoba3]Tv_Exit_Buf",
+      "signal_type": "digital",
+      "digital_join": 342
+    },
+    {
+      "pin": "I343",
+      "signal_handle": 900,
+      "signal": "[Alcoba3]Tv_Power_Buf",
+      "signal_type": "digital",
+      "digital_join": 343
+    },
+    {
+      "pin": "I344",
+      "signal_handle": 1037,
+      "signal": "[Alcoba3]Tv_Input_Buf",
+      "signal_type": "digital",
+      "digital_join": 344
+    },
+    {
+      "pin": "I345",
+      "signal_handle": 1038,
+      "signal": "[Alcoba3]Tv_DOT_Buf",
+      "signal_type": "digital",
+      "digital_join": 345
+    },
+    {
+      "pin": "I346",
+      "signal_handle": 921,
+      "signal": "[Alcoba3]Tv_Guide_Buf",
+      "signal_type": "digital",
+      "digital_join": 346
+    },
+    {
+      "pin": "I347",
+      "signal_handle": 918,
+      "signal": "[Alcoba3]Tv_Menu_Buf",
+      "signal_type": "digital",
+      "digital_join": 347
+    },
+    {
+      "pin": "I348",
+      "signal_handle": 1039,
+      "signal": "[Alcoba3]Tv_Return_Buf",
+      "signal_type": "digital",
+      "digital_join": 348
+    },
+    {
+      "pin": "I349",
+      "signal_handle": 1040,
+      "signal": "[Alcoba3]Tv_ANT_Buf",
+      "signal_type": "digital",
+      "digital_join": 349
+    },
+    {
+      "pin": "I350",
+      "signal_handle": 940,
+      "signal": "[Alcoba3]Tv_CH+_Buf",
+      "signal_type": "digital",
+      "digital_join": 350
+    },
+    {
+      "pin": "I351",
+      "signal_handle": 941,
+      "signal": "[Alcoba3]Tv_CH-_Buf",
+      "signal_type": "digital",
+      "digital_join": 351
+    },
+    {
+      "pin": "I352",
+      "signal_handle": 911,
+      "signal": "[Alcoba3]Tv_Rewind_Buf",
+      "signal_type": "digital",
+      "digital_join": 352
+    },
+    {
+      "pin": "I353",
+      "signal_handle": 907,
+      "signal": "[Alcoba3]Tv_Prev_Buf",
+      "signal_type": "digital",
+      "digital_join": 353
+    },
+    {
+      "pin": "I354",
+      "signal_handle": 909,
+      "signal": "[Alcoba3]Tv_Stop_Buf",
+      "signal_type": "digital",
+      "digital_join": 354
+    },
+    {
+      "pin": "I355",
+      "signal_handle": 908,
+      "signal": "[Alcoba3]Tv_Pause_Buf",
+      "signal_type": "digital",
+      "digital_join": 355
+    },
+    {
+      "pin": "I356",
+      "signal_handle": 913,
+      "signal": "[Alcoba3]Tv_Play_Buf",
+      "signal_type": "digital",
+      "digital_join": 356
+    },
+    {
+      "pin": "I357",
+      "signal_handle": 910,
+      "signal": "[Alcoba3]Tv_Next_Buf",
+      "signal_type": "digital",
+      "digital_join": 357
+    },
+    {
+      "pin": "I358",
+      "signal_handle": 912,
+      "signal": "[Alcoba3]Tv_Forward_Buf",
+      "signal_type": "digital",
+      "digital_join": 358
+    },
+    {
+      "pin": "I359",
+      "signal_handle": 914,
+      "signal": "[Alcoba3]Tv_Red_Buf",
+      "signal_type": "digital",
+      "digital_join": 359
+    },
+    {
+      "pin": "I360",
+      "signal_handle": 915,
+      "signal": "[Alcoba3]Tv_Green_Buf",
+      "signal_type": "digital",
+      "digital_join": 360
+    },
+    {
+      "pin": "I361",
+      "signal_handle": 916,
+      "signal": "[Alcoba3]Tv_Yellow_Buf",
+      "signal_type": "digital",
+      "digital_join": 361
+    },
+    {
+      "pin": "I362",
+      "signal_handle": 917,
+      "signal": "[Alcoba3]Tv_Blue_Buf",
+      "signal_type": "digital",
+      "digital_join": 362
+    },
+    {
+      "pin": "I365",
+      "signal_handle": 1247,
+      "signal": "[Alcoba_3_Home_RCA_Int",
+      "signal_type": "digital",
+      "digital_join": 365
+    },
+    {
+      "pin": "I366",
+      "signal_handle": 1263,
+      "signal": "[Alcoba_3_Home_HDMI_Int",
+      "signal_type": "digital",
+      "digital_join": 366
+    },
+    {
+      "pin": "I369",
+      "signal_handle": 1266,
+      "signal": "[Alcoba3]Equipos_Off_Bof",
+      "signal_type": "digital",
+      "digital_join": 369
+    },
+    {
+      "pin": "I370",
+      "signal_handle": 1109,
+      "signal": "[Alcoba_3]Room_Is_On",
+      "signal_type": "digital",
+      "digital_join": 370
+    },
+    {
+      "pin": "I371",
+      "signal_handle": 902,
+      "signal": "[Alcoba3]Tv_Power_Off_Buf",
+      "signal_type": "digital",
+      "digital_join": 371
+    },
+    {
+      "pin": "I372",
+      "signal_handle": 586,
+      "signal": "[Alcoba3]Directv_Power_Off_Buf",
+      "signal_type": "digital",
+      "digital_join": 372
+    },
+    {
+      "pin": "I380",
+      "signal_handle": 1117,
+      "signal": "[Balcon]Room_Volume_Mute_Is_On",
+      "signal_type": "digital",
+      "digital_join": 380
+    },
+    {
+      "pin": "I381",
+      "signal_handle": 194,
+      "signal": "[Balcon]Room_Volume_Dn_Press",
+      "signal_type": "digital",
+      "digital_join": 381
+    },
+    {
+      "pin": "I382",
+      "signal_handle": 1267,
+      "signal": "[Balcon]Room_Volume_Up_Press",
+      "signal_type": "digital",
+      "digital_join": 382
+    },
+    {
+      "pin": "I384",
+      "signal_handle": 1110,
+      "signal": "[Balcon]Room_Is_On",
+      "signal_type": "digital",
+      "digital_join": 384
+    },
+    {
+      "pin": "I390",
+      "signal_handle": 322,
+      "signal": "[Estar]Mute_Fb",
+      "signal_type": "digital",
+      "digital_join": 390
+    },
+    {
+      "pin": "I391",
+      "signal_handle": 289,
+      "signal": "[Estar]Vol-_Press",
+      "signal_type": "digital",
+      "digital_join": 391
+    },
+    {
+      "pin": "I392",
+      "signal_handle": 288,
+      "signal": "[Estar]Vol+_Press",
+      "signal_type": "digital",
+      "digital_join": 392
+    },
+    {
+      "pin": "I395",
+      "signal_handle": 638,
+      "signal": "[Estar]Directv_Guide_Buf",
+      "signal_type": "digital",
+      "digital_join": 395
+    },
+    {
+      "pin": "I396",
+      "signal_handle": 639,
+      "signal": "[Estar]Directv_Active_Buf",
+      "signal_type": "digital",
+      "digital_join": 396
+    },
+    {
+      "pin": "I397",
+      "signal_handle": 640,
+      "signal": "[Estar]Directv_List_Buf",
+      "signal_type": "digital",
+      "digital_join": 397
+    },
+    {
+      "pin": "I398",
+      "signal_handle": 641,
+      "signal": "[Estar]Directv_Exit_Buf",
+      "signal_type": "digital",
+      "digital_join": 398
+    },
+    {
+      "pin": "I399",
+      "signal_handle": 656,
+      "signal": "[Estar]Directv_Prev_Buf",
+      "signal_type": "digital",
+      "digital_join": 399
+    },
+    {
+      "pin": "I400",
+      "signal_handle": 647,
+      "signal": "[Estar]Directv_Back_Buf",
+      "signal_type": "digital",
+      "digital_join": 400
+    },
+    {
+      "pin": "I401",
+      "signal_handle": 648,
+      "signal": "[Estar]Directv_Menu_Buf",
+      "signal_type": "digital",
+      "digital_join": 401
+    },
+    {
+      "pin": "I402",
+      "signal_handle": 649,
+      "signal": "[Estar]Directv_Info_Buf",
+      "signal_type": "digital",
+      "digital_join": 402
+    },
+    {
+      "pin": "I403",
+      "signal_handle": 629,
+      "signal": "[Estar]Directv_Power_Buf",
+      "signal_type": "digital",
+      "digital_join": 403
+    },
+    {
+      "pin": "I404",
+      "signal_handle": 654,
+      "signal": "[Estar]Directv_CH+_Buf",
+      "signal_type": "digital",
+      "digital_join": 404
+    },
+    {
+      "pin": "I405",
+      "signal_handle": 655,
+      "signal": "[Estar]Directv_CH-_Buf",
+      "signal_type": "digital",
+      "digital_join": 405
+    },
+    {
+      "pin": "I406",
+      "signal_handle": 633,
+      "signal": "[Estar]Directv_Rew_Buf",
+      "signal_type": "digital",
+      "digital_join": 406
+    },
+    {
+      "pin": "I407",
+      "signal_handle": 632,
+      "signal": "[Estar]Directv_Replay_Buf",
+      "signal_type": "digital",
+      "digital_join": 407
+    },
+    {
+      "pin": "I408",
+      "signal_handle": 630,
+      "signal": "[Estar]Directv_Download_Buf",
+      "signal_type": "digital",
+      "digital_join": 408
+    },
+    {
+      "pin": "I409",
+      "signal_handle": 631,
+      "signal": "[Estar]Directv_Stop_Buf",
+      "signal_type": "digital",
+      "digital_join": 409
+    },
+    {
+      "pin": "I410",
+      "signal_handle": 637,
+      "signal": "[Estar]Directv_Rec_Buf",
+      "signal_type": "digital",
+      "digital_join": 410
+    },
+    {
+      "pin": "I411",
+      "signal_handle": 635,
+      "signal": "[Estar]Directv_Play_Buf",
+      "signal_type": "digital",
+      "digital_join": 411
+    },
+    {
+      "pin": "I412",
+      "signal_handle": 636,
+      "signal": "[Estar]Directv_Pause_Buf",
+      "signal_type": "digital",
+      "digital_join": 412
+    },
+    {
+      "pin": "I413",
+      "signal_handle": 634,
+      "signal": "[Estar]Directv_Fwd_Buf",
+      "signal_type": "digital",
+      "digital_join": 413
+    },
+    {
+      "pin": "I414",
+      "signal_handle": 650,
+      "signal": "[Estar]Directv_Red_Buf",
+      "signal_type": "digital",
+      "digital_join": 414
+    },
+    {
+      "pin": "I415",
+      "signal_handle": 651,
+      "signal": "[Estar]Directv_Green_Buf",
+      "signal_type": "digital",
+      "digital_join": 415
+    },
+    {
+      "pin": "I416",
+      "signal_handle": 652,
+      "signal": "[Estar]Directv_Yellow_Buf",
+      "signal_type": "digital",
+      "digital_join": 416
+    },
+    {
+      "pin": "I417",
+      "signal_handle": 653,
+      "signal": "[Estar]Directv_Blue_Buf",
+      "signal_type": "digital",
+      "digital_join": 417
+    },
+    {
+      "pin": "I418",
+      "signal_handle": 668,
+      "signal": "[Estar]Directv_Enter_Buf",
+      "signal_type": "digital",
+      "digital_join": 418
+    },
+    {
+      "pin": "I420",
+      "signal_handle": 1151,
+      "signal": "[Estar]Tv_Options_Press",
+      "signal_type": "digital",
+      "digital_join": 420
+    },
+    {
+      "pin": "I421",
+      "signal_handle": 1152,
+      "signal": "[Estar]Tv_List_Press",
+      "signal_type": "digital",
+      "digital_join": 421
+    },
+    {
+      "pin": "I422",
+      "signal_handle": 1153,
+      "signal": "[Estar]Tv_Exit_Press",
+      "signal_type": "digital",
+      "digital_join": 422
+    },
+    {
+      "pin": "I423",
+      "signal_handle": 1154,
+      "signal": "[Estar]Tv_Power_Press",
+      "signal_type": "digital",
+      "digital_join": 423
+    },
+    {
+      "pin": "I424",
+      "signal_handle": 1155,
+      "signal": "[Estar]Tv_Input_Press",
+      "signal_type": "digital",
+      "digital_join": 424
+    },
+    {
+      "pin": "I425",
+      "signal_handle": 1156,
+      "signal": "[Estar]Tv_DOT_Press",
+      "signal_type": "digital",
+      "digital_join": 425
+    },
+    {
+      "pin": "I426",
+      "signal_handle": 1157,
+      "signal": "[Estar]Tv_Guide_Press",
+      "signal_type": "digital",
+      "digital_join": 426
+    },
+    {
+      "pin": "I427",
+      "signal_handle": 1158,
+      "signal": "[Estar]Tv_Menu_Press",
+      "signal_type": "digital",
+      "digital_join": 427
+    },
+    {
+      "pin": "I428",
+      "signal_handle": 1159,
+      "signal": "[Estar]Tv_Return_Press",
+      "signal_type": "digital",
+      "digital_join": 428
+    },
+    {
+      "pin": "I429",
+      "signal_handle": 1160,
+      "signal": "[Estar]Tv_ANT_Press",
+      "signal_type": "digital",
+      "digital_join": 429
+    },
+    {
+      "pin": "I430",
+      "signal_handle": 1161,
+      "signal": "[Estar]Tv_CH+_Press",
+      "signal_type": "digital",
+      "digital_join": 430
+    },
+    {
+      "pin": "I431",
+      "signal_handle": 1162,
+      "signal": "[Estar]Tv_CH-_Press",
+      "signal_type": "digital",
+      "digital_join": 431
+    },
+    {
+      "pin": "I432",
+      "signal_handle": 1163,
+      "signal": "[Estar]Tv_Rewind_Press",
+      "signal_type": "digital",
+      "digital_join": 432
+    },
+    {
+      "pin": "I433",
+      "signal_handle": 1164,
+      "signal": "[Estar]Tv_Prev_Press",
+      "signal_type": "digital",
+      "digital_join": 433
+    },
+    {
+      "pin": "I434",
+      "signal_handle": 1165,
+      "signal": "[Estar]Tv_Stop_Press",
+      "signal_type": "digital",
+      "digital_join": 434
+    },
+    {
+      "pin": "I435",
+      "signal_handle": 1166,
+      "signal": "[Estar]Tv_Pause_Press",
+      "signal_type": "digital",
+      "digital_join": 435
+    },
+    {
+      "pin": "I436",
+      "signal_handle": 1167,
+      "signal": "[Estar]Tv_Play_Press",
+      "signal_type": "digital",
+      "digital_join": 436
+    },
+    {
+      "pin": "I437",
+      "signal_handle": 1168,
+      "signal": "[Estar]Tv_Next_Press",
+      "signal_type": "digital",
+      "digital_join": 437
+    },
+    {
+      "pin": "I438",
+      "signal_handle": 1169,
+      "signal": "[Estar]Tv_Forward_Press",
+      "signal_type": "digital",
+      "digital_join": 438
+    },
+    {
+      "pin": "I439",
+      "signal_handle": 1170,
+      "signal": "[Estar]Tv_Red_Press",
+      "signal_type": "digital",
+      "digital_join": 439
+    },
+    {
+      "pin": "I440",
+      "signal_handle": 1171,
+      "signal": "[Estar]Tv_Green_Press",
+      "signal_type": "digital",
+      "digital_join": 440
+    },
+    {
+      "pin": "I441",
+      "signal_handle": 1172,
+      "signal": "[Estar]Tv_Yellow_Press",
+      "signal_type": "digital",
+      "digital_join": 441
+    },
+    {
+      "pin": "I442",
+      "signal_handle": 1173,
+      "signal": "[Estar]Tv_Blue_Press",
+      "signal_type": "digital",
+      "digital_join": 442
+    },
+    {
+      "pin": "I443",
+      "signal_handle": 2059,
+      "signal": "[Estar]Tv_Netflix_Press",
+      "signal_type": "digital",
+      "digital_join": 443
+    },
+    {
+      "pin": "I445",
+      "signal_handle": 1281,
+      "signal": "[Estar_Home_RCA_Int",
+      "signal_type": "digital",
+      "digital_join": 445
+    },
+    {
+      "pin": "I446",
+      "signal_handle": 1282,
+      "signal": "[Estar_Home_HDMI_Int",
+      "signal_type": "digital",
+      "digital_join": 446
+    },
+    {
+      "pin": "I449",
+      "signal_handle": 223,
+      "signal": "[Estar]Equipos_Off_Bof",
+      "signal_type": "digital",
+      "digital_join": 449
+    },
+    {
+      "pin": "I450",
+      "signal_handle": 320,
+      "signal": "[Estar]Receiver_Power_On_ls",
+      "signal_type": "digital",
+      "digital_join": 450
+    },
+    {
+      "pin": "I451",
+      "signal_handle": 1175,
+      "signal": "[Estar]Tv_Power_Off_Buf",
+      "signal_type": "digital",
+      "digital_join": 451
+    },
+    {
+      "pin": "I452",
+      "signal_handle": 628,
+      "signal": "[Estar]Directv_Power_Off_Buf",
+      "signal_type": "digital",
+      "digital_join": 452
+    },
+    {
+      "pin": "I454",
+      "signal_handle": 315,
+      "signal": "[Estar][Receiver]Preset_-_Buf",
+      "signal_type": "digital",
+      "digital_join": 454
+    },
+    {
+      "pin": "I455",
+      "signal_handle": 314,
+      "signal": "[Estar][Receiver]Preset_+_Buf",
+      "signal_type": "digital",
+      "digital_join": 455
+    },
+    {
+      "pin": "I456",
+      "signal_handle": 317,
+      "signal": "[Estar][Receiver]Dial_-_Buf",
+      "signal_type": "digital",
+      "digital_join": 456
+    },
+    {
+      "pin": "I457",
+      "signal_handle": 316,
+      "signal": "[Estar][Receiver]Dial_+_Buf",
+      "signal_type": "digital",
+      "digital_join": 457
+    },
+    {
+      "pin": "I458",
+      "signal_handle": 329,
+      "signal": "[Estar][Receiver]FM_Ls",
+      "signal_type": "digital",
+      "digital_join": 458
+    },
+    {
+      "pin": "I459",
+      "signal_handle": 328,
+      "signal": "[Estar][Receiver]AM_Ls",
+      "signal_type": "digital",
+      "digital_join": 459
+    },
+    {
+      "pin": "I469",
+      "signal_handle": 1432,
+      "signal": "[Hall]Lights_On_Ls",
+      "signal_type": "digital",
+      "digital_join": 469
+    },
+    {
+      "pin": "I470",
+      "signal_handle": 68,
+      "signal": "[Alcoba_Ppal]Lights_On_Ls",
+      "signal_type": "digital",
+      "digital_join": 470
+    },
+    {
+      "pin": "I471",
+      "signal_handle": 1287,
+      "signal": "[Alcoba_Ppal]IEscena_1_F",
+      "signal_type": "digital",
+      "digital_join": 471
+    },
+    {
+      "pin": "I472",
+      "signal_handle": 1289,
+      "signal": "[Alcoba_Ppal]IEscena_2_F",
+      "signal_type": "digital",
+      "digital_join": 472
+    },
+    {
+      "pin": "I473",
+      "signal_handle": 1288,
+      "signal": "[Alcoba_Ppal]IEscena_3_F",
+      "signal_type": "digital",
+      "digital_join": 473
+    },
+    {
+      "pin": "I474",
+      "signal_handle": 1304,
+      "signal": "[WC_Ppal]Lights_On_Ls",
+      "signal_type": "digital",
+      "digital_join": 474
+    },
+    {
+      "pin": "I475",
+      "signal_handle": 1305,
+      "signal": "[WC_Ppal]IEscena_1_F",
+      "signal_type": "digital",
+      "digital_join": 475
+    },
+    {
+      "pin": "I476",
+      "signal_handle": 1306,
+      "signal": "[WC_Ppal]IEscena_2_F",
+      "signal_type": "digital",
+      "digital_join": 476
+    },
+    {
+      "pin": "I477",
+      "signal_handle": 1307,
+      "signal": "[WC_Ppal]IEscena_3_F",
+      "signal_type": "digital",
+      "digital_join": 477
+    },
+    {
+      "pin": "I478",
+      "signal_handle": 1311,
+      "signal": "[WC]Lights_On_Ls",
+      "signal_type": "digital",
+      "digital_join": 478
+    },
+    {
+      "pin": "I479",
+      "signal_handle": 1422,
+      "signal": "[Alcoba]Luces_Power_On_Ls",
+      "signal_type": "digital",
+      "digital_join": 479
+    },
+    {
+      "pin": "I480",
+      "signal_handle": 85,
+      "signal": "[Alcoba2]Lights_On_Ls",
+      "signal_type": "digital",
+      "digital_join": 480
+    },
+    {
+      "pin": "I481",
+      "signal_handle": 85,
+      "signal": "[Alcoba2]Lights_On_Ls",
+      "signal_type": "digital",
+      "digital_join": 481
+    },
+    {
+      "pin": "I482",
+      "signal_handle": 1313,
+      "signal": "[Alcoba3]Lights_On_Ls",
+      "signal_type": "digital",
+      "digital_join": 482
+    },
+    {
+      "pin": "I483",
+      "signal_handle": 1313,
+      "signal": "[Alcoba3]Lights_On_Ls",
+      "signal_type": "digital",
+      "digital_join": 483
+    },
+    {
+      "pin": "I484",
+      "signal_handle": 1322,
+      "signal": "[Corredor]Lights_On_Ls",
+      "signal_type": "digital",
+      "digital_join": 484
+    },
+    {
+      "pin": "I485",
+      "signal_handle": 1332,
+      "signal": "[Corredor]IEscena_1_F",
+      "signal_type": "digital",
+      "digital_join": 485
+    },
+    {
+      "pin": "I486",
+      "signal_handle": 1333,
+      "signal": "[Corredor]IEscena_2_F",
+      "signal_type": "digital",
+      "digital_join": 486
+    },
+    {
+      "pin": "I487",
+      "signal_handle": 1334,
+      "signal": "[Corredor]IEscena_3_F",
+      "signal_type": "digital",
+      "digital_join": 487
+    },
+    {
+      "pin": "I488",
+      "signal_handle": 1339,
+      "signal": "[Estar]Lights_On_Ls",
+      "signal_type": "digital",
+      "digital_join": 488
+    },
+    {
+      "pin": "I489",
+      "signal_handle": 1343,
+      "signal": "[Estar]IEscena_1_F",
+      "signal_type": "digital",
+      "digital_join": 489
+    },
+    {
+      "pin": "I490",
+      "signal_handle": 1344,
+      "signal": "[Estar]IEscena_2_F",
+      "signal_type": "digital",
+      "digital_join": 490
+    },
+    {
+      "pin": "I491",
+      "signal_handle": 1345,
+      "signal": "[Estar]IEscena_3_F",
+      "signal_type": "digital",
+      "digital_join": 491
+    },
+    {
+      "pin": "I492",
+      "signal_handle": 1339,
+      "signal": "[Estar]Lights_On_Ls",
+      "signal_type": "digital",
+      "digital_join": 492
+    },
+    {
+      "pin": "I493",
+      "signal_handle": 1347,
+      "signal": "[Balcon]Lights_On_Ls",
+      "signal_type": "digital",
+      "digital_join": 493
+    },
+    {
+      "pin": "I494",
+      "signal_handle": 1347,
+      "signal": "[Balcon]Lights_On_Ls",
+      "signal_type": "digital",
+      "digital_join": 494
+    },
+    {
+      "pin": "I495",
+      "signal_handle": 1359,
+      "signal": "[Salon]Lights_On_Ls",
+      "signal_type": "digital",
+      "digital_join": 495
+    },
+    {
+      "pin": "I496",
+      "signal_handle": 1360,
+      "signal": "[Salon]IEscena_1_F",
+      "signal_type": "digital",
+      "digital_join": 496
+    },
+    {
+      "pin": "I497",
+      "signal_handle": 1361,
+      "signal": "[Salon]IEscena_2_F",
+      "signal_type": "digital",
+      "digital_join": 497
+    },
+    {
+      "pin": "I498",
+      "signal_handle": 1362,
+      "signal": "[Salon]IEscena_3_F",
+      "signal_type": "digital",
+      "digital_join": 498
+    },
+    {
+      "pin": "I499",
+      "signal_handle": 1086,
+      "signal": "[Acceso]Lights_On_Ls",
+      "signal_type": "digital",
+      "digital_join": 499
+    },
+    {
+      "pin": "I500",
+      "signal_handle": 67,
+      "signal": "[Lampara]Lights_On_Ls",
+      "signal_type": "digital",
+      "digital_join": 500
+    },
+    {
+      "pin": "I501",
+      "signal_handle": 1381,
+      "signal": "[Comedor]Lights_On_Ls",
+      "signal_type": "digital",
+      "digital_join": 501
+    },
+    {
+      "pin": "I502",
+      "signal_handle": 1385,
+      "signal": "[Comedor]IEscena_1_F",
+      "signal_type": "digital",
+      "digital_join": 502
+    },
+    {
+      "pin": "I503",
+      "signal_handle": 1386,
+      "signal": "[Comedor]IEscena_2_F",
+      "signal_type": "digital",
+      "digital_join": 503
+    },
+    {
+      "pin": "I504",
+      "signal_handle": 1387,
+      "signal": "[Comedor]IEscena_3_F",
+      "signal_type": "digital",
+      "digital_join": 504
+    },
+    {
+      "pin": "I505",
+      "signal_handle": 1398,
+      "signal": "[Cocina]Lights_On_Ls",
+      "signal_type": "digital",
+      "digital_join": 505
+    },
+    {
+      "pin": "I506",
+      "signal_handle": 1407,
+      "signal": "[Cocina]IEscena_1_F",
+      "signal_type": "digital",
+      "digital_join": 506
+    },
+    {
+      "pin": "I507",
+      "signal_handle": 1408,
+      "signal": "[Cocina]IEscena_2_F",
+      "signal_type": "digital",
+      "digital_join": 507
+    },
+    {
+      "pin": "I508",
+      "signal_handle": 1409,
+      "signal": "[Cocina]IEscena_3_F",
+      "signal_type": "digital",
+      "digital_join": 508
+    },
+    {
+      "pin": "I509",
+      "signal_handle": 1404,
+      "signal": "[Auxiliar]Lights_On_Ls",
+      "signal_type": "digital",
+      "digital_join": 509
+    },
+    {
+      "pin": "I510",
+      "signal_handle": 1425,
+      "signal": "[Cocina]Luces_Power_On_Ls",
+      "signal_type": "digital",
+      "digital_join": 510
+    },
+    {
+      "pin": "I511",
+      "signal_handle": 1411,
+      "signal": "[Oficina]Lights_On_Ls",
+      "signal_type": "digital",
+      "digital_join": 511
+    },
+    {
+      "pin": "I512",
+      "signal_handle": 2021,
+      "signal": "[Huesped]Lights_On_Ls",
+      "signal_type": "digital",
+      "digital_join": 512
+    },
+    {
+      "pin": "I513",
+      "signal_handle": 2025,
+      "signal": "[Central]Lights_On_Ls",
+      "signal_type": "digital",
+      "digital_join": 513
+    },
+    {
+      "pin": "I514",
+      "signal_handle": 1427,
+      "signal": "[General]Luces_Power_On_Ls",
+      "signal_type": "digital",
+      "digital_join": 514
+    },
+    {
+      "pin": "I515",
+      "signal_handle": 1429,
+      "signal": "[General]Equipos_Off_Bof",
+      "signal_type": "digital",
+      "digital_join": 515
+    },
+    {
+      "pin": "I516",
+      "signal_handle": 2030,
+      "signal": "[Huesped]IEscena_1_F",
+      "signal_type": "digital",
+      "digital_join": 516
+    },
+    {
+      "pin": "I517",
+      "signal_handle": 2031,
+      "signal": "[Huesped]IEscena_2_F",
+      "signal_type": "digital",
+      "digital_join": 517
+    },
+    {
+      "pin": "I518",
+      "signal_handle": 2032,
+      "signal": "[Huesped]IEscena_3_F",
+      "signal_type": "digital",
+      "digital_join": 518
+    },
+    {
+      "pin": "I520",
+      "signal_handle": 1444,
+      "signal": "[Alcoba_Ppal]Cortina_Up_F",
+      "signal_type": "digital",
+      "digital_join": 520
+    },
+    {
+      "pin": "I521",
+      "signal_handle": 1446,
+      "signal": "[Alcoba_Ppal]Cortina_Stop_F",
+      "signal_type": "digital",
+      "digital_join": 521
+    },
+    {
+      "pin": "I522",
+      "signal_handle": 1445,
+      "signal": "[Alcoba_Ppal]Cortina_Down_F",
+      "signal_type": "digital",
+      "digital_join": 522
+    },
+    {
+      "pin": "I523",
+      "signal_handle": 1470,
+      "signal": "[Alcoba_Ppal]Blackout_Up_F",
+      "signal_type": "digital",
+      "digital_join": 523
+    },
+    {
+      "pin": "I524",
+      "signal_handle": 1475,
+      "signal": "[Alcoba_Ppal]Blackout_Stop_F",
+      "signal_type": "digital",
+      "digital_join": 524
+    },
+    {
+      "pin": "I525",
+      "signal_handle": 1474,
+      "signal": "[Alcoba_Ppal]Blackout_Down_F",
+      "signal_type": "digital",
+      "digital_join": 525
+    },
+    {
+      "pin": "I526",
+      "signal_handle": 1454,
+      "signal": "[Alcoba2]Cortina_Up_F",
+      "signal_type": "digital",
+      "digital_join": 526
+    },
+    {
+      "pin": "I527",
+      "signal_handle": 1456,
+      "signal": "[Alcoba2]Cortina_Stop_F",
+      "signal_type": "digital",
+      "digital_join": 527
+    },
+    {
+      "pin": "I528",
+      "signal_handle": 1455,
+      "signal": "[Alcoba2]Cortina_Down_F",
+      "signal_type": "digital",
+      "digital_join": 528
+    },
+    {
+      "pin": "I529",
+      "signal_handle": 1464,
+      "signal": "[Alcoba3]Cortina_Up_F",
+      "signal_type": "digital",
+      "digital_join": 529
+    },
+    {
+      "pin": "I530",
+      "signal_handle": 1466,
+      "signal": "[Alcoba3]Cortina_Stop_F",
+      "signal_type": "digital",
+      "digital_join": 530
+    },
+    {
+      "pin": "I531",
+      "signal_handle": 1465,
+      "signal": "[Alcoba3]Cortina_Down_F",
+      "signal_type": "digital",
+      "digital_join": 531
+    },
+    {
+      "pin": "I532",
+      "signal_handle": 1471,
+      "signal": "[General]Cortinas_Down_Ls",
+      "signal_type": "digital",
+      "digital_join": 532
+    },
+    {
+      "pin": "I533",
+      "signal_handle": 1468,
+      "signal": "[General]Cortinas_Stop_Ls",
+      "signal_type": "digital",
+      "digital_join": 533
+    },
+    {
+      "pin": "I534",
+      "signal_handle": 1472,
+      "signal": "[General]Cortinas_Up_Ls",
+      "signal_type": "digital",
+      "digital_join": 534
+    },
+    {
+      "pin": "I540",
+      "signal_handle": 1473,
+      "signal": "[Cocina_Home_Directv_Int",
+      "signal_type": "digital",
+      "digital_join": 540
+    },
+    {
+      "pin": "I541",
+      "signal_handle": 1487,
+      "signal": "[Cocina_Home_Luces_Int",
+      "signal_type": "digital",
+      "digital_join": 541
+    },
+    {
+      "pin": "I542",
+      "signal_handle": 1489,
+      "signal": "[Cocina_Home_Apagado_Int",
+      "signal_type": "digital",
+      "digital_join": 542
+    },
+    {
+      "pin": "I543",
+      "signal_handle": 1430,
+      "signal": "[Cocina]Equipos_Off_Bof",
+      "signal_type": "digital",
+      "digital_join": 543
+    },
+    {
+      "pin": "I544",
+      "signal_handle": 1506,
+      "signal": "[Cocina]DirecTv_Navegar_Int",
+      "signal_type": "digital",
+      "digital_join": 544
+    },
+    {
+      "pin": "I545",
+      "signal_handle": 1507,
+      "signal": "[Cocina]DirecTv_Reproducir_Int",
+      "signal_type": "digital",
+      "digital_join": 545
+    },
+    {
+      "pin": "I546",
+      "signal_handle": 1508,
+      "signal": "[Cocina]DirecTv_Teclado_Int",
+      "signal_type": "digital",
+      "digital_join": 546
+    },
+    {
+      "pin": "I547",
+      "signal_handle": 1556,
+      "signal": "[Cocina]Tv_vol_+_Buf",
+      "signal_type": "digital",
+      "digital_join": 547
+    },
+    {
+      "pin": "I548",
+      "signal_handle": 1557,
+      "signal": "[Cocina]Tv_vol_-_Buf",
+      "signal_type": "digital",
+      "digital_join": 548
+    },
+    {
+      "pin": "I549",
+      "signal_handle": 1558,
+      "signal": "[Cocina]Tv_vol_Mute_Buf",
+      "signal_type": "digital",
+      "digital_join": 549
+    },
+    {
+      "pin": "I555",
+      "signal_handle": 1989,
+      "signal": "[Alcoba_Ppal.]Sleep_30_Minutos_Ls",
+      "signal_type": "digital",
+      "digital_join": 555
+    },
+    {
+      "pin": "I556",
+      "signal_handle": 1992,
+      "signal": "[Alcoba_Ppal.]Sleep_60_Minutos_Ls",
+      "signal_type": "digital",
+      "digital_join": 556
+    },
+    {
+      "pin": "I557",
+      "signal_handle": 2002,
+      "signal": "[Alcoba2]Sleep_30_Minutos_Ls",
+      "signal_type": "digital",
+      "digital_join": 557
+    },
+    {
+      "pin": "I558",
+      "signal_handle": 2003,
+      "signal": "[Alcoba2]Sleep_60_Minutos_Ls",
+      "signal_type": "digital",
+      "digital_join": 558
+    },
+    {
+      "pin": "I559",
+      "signal_handle": 2005,
+      "signal": "[Alcoba3]Sleep_30_Minutos_Ls",
+      "signal_type": "digital",
+      "digital_join": 559
+    },
+    {
+      "pin": "I560",
+      "signal_handle": 2006,
+      "signal": "[Alcoba3]Sleep_60_Minutos_Ls",
+      "signal_type": "digital",
+      "digital_join": 560
+    },
+    {
+      "pin": "I575",
+      "signal_handle": 9,
+      "signal": "[General]_Fondos_Press_Iphone",
+      "signal_type": "analog"
+    },
+    {
+      "pin": "I576",
+      "signal_handle": 1120,
+      "signal": "[Alcoba_2]Room_Volume_Fb",
+      "signal_type": "analog"
+    },
+    {
+      "pin": "I577",
+      "signal_handle": 1232,
+      "signal": "[Alcoba_3]Room_Volume_Fb",
+      "signal_type": "analog"
+    },
+    {
+      "pin": "I578",
+      "signal_handle": 1121,
+      "signal": "[Balcon]Room_Volume_Fb",
+      "signal_type": "analog"
+    },
+    {
+      "pin": "I579",
+      "signal_handle": 372,
+      "signal": "[Alcoba_Ppal.]Vol_Fb",
+      "signal_type": "analog"
+    },
+    {
+      "pin": "I580",
+      "signal_handle": 321,
+      "signal": "[Estar]Vol_Fb",
+      "signal_type": "analog"
+    },
+    {
+      "pin": "I584",
+      "signal_handle": 1291,
+      "signal": "[Alcoba_Ppal]Iluminacion_level_Press",
+      "signal_type": "analog"
+    },
+    {
+      "pin": "I585",
+      "signal_handle": 1303,
+      "signal": "[WC_Ppal]Iluminacion_level_Press",
+      "signal_type": "analog"
+    },
+    {
+      "pin": "I586",
+      "signal_handle": 1320,
+      "signal": "[Corredor]Iluminacion_level_Press",
+      "signal_type": "analog"
+    },
+    {
+      "pin": "I587",
+      "signal_handle": 1337,
+      "signal": "[Estar]Iluminacion_level_Press",
+      "signal_type": "analog"
+    },
+    {
+      "pin": "I588",
+      "signal_handle": 1358,
+      "signal": "[Salon]Iluminacion_level_Press",
+      "signal_type": "analog"
+    },
+    {
+      "pin": "I589",
+      "signal_handle": 1379,
+      "signal": "[Comedor]Iluminacion_level_Press",
+      "signal_type": "analog"
+    },
+    {
+      "pin": "I590",
+      "signal_handle": 1401,
+      "signal": "[Cocina]Iluminacion_level_Press",
+      "signal_type": "analog"
+    },
+    {
+      "pin": "I591",
+      "signal_handle": 1433,
+      "signal": "[Hall]Iluminacion_level_Press",
+      "signal_type": "analog"
+    },
+    {
+      "pin": "I607",
+      "signal_handle": 377,
+      "signal": "[Alcoba_Ppal.][Receiver]Front_Panel_Text",
+      "signal_type": "serial"
+    },
+    {
+      "pin": "I608",
+      "signal_handle": 331,
+      "signal": "[Estar][Receiver]Front_Panel_Text",
+      "signal_type": "serial"
+    }
+  ],
+  "smart_objects": [
+    {
+      "handle": 32,
+      "name": "Iphone garden 1001_[Alcoba Ppal] [Bluray] Sp_Bluray_navegar_Cursor_BD_Alcoba Ppal..ced",
+      "id_parameter": "11d",
+      "connections": {
+        "O1": "[Alcoba_Ppal]Bluray_Up_Press",
+        "O2": "[Alcoba_Ppal]Bluray_Down_Press",
+        "O3": "[Alcoba_Ppal]Bluray_Left_Press",
+        "O4": "[Alcoba_Ppal]Bluray_Right_Press",
+        "O5": "[Alcoba_Ppal]Bluray_Ok_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 33,
+      "name": "Iphone garden 1001_[Alcoba Ppal] [Bluray] Sp_Bluray_teclado_Teclado_BD_Alcoba_Ppal.ced",
+      "id_parameter": "12d",
+      "connections": {
+        "O1": "[Alcoba_Ppal]Bluray_1_Press",
+        "O2": "[Alcoba_Ppal]Bluray_2_Press",
+        "O3": "[Alcoba_Ppal]Bluray_3_Press",
+        "O4": "[Alcoba_Ppal]Bluray_4_Press",
+        "O5": "[Alcoba_Ppal]Bluray_5_Press",
+        "O6": "[Alcoba_Ppal]Bluray_6_Press",
+        "O7": "[Alcoba_Ppal]Bluray_7_Press",
+        "O8": "[Alcoba_Ppal]Bluray_8_Press",
+        "O9": "[Alcoba_Ppal]Bluray_9_Press",
+        "O10": "[Alcoba_Ppal]Bluray_0_Press",
+        "O11": "[Alcoba_Ppal]Bluray_Ok_Press",
+        "O12": "[Alcoba_Ppal]Bluray_Eject_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 34,
+      "name": "Iphone garden 1001_[Alcoba Ppal] [Bluray] SP_Control_Bluray_Control_BD_Alcoba Ppal..ced",
+      "id_parameter": "10d",
+      "connections": {
+        "I4": "[Blurayl]Alcoba_Ppal_Navigation_F",
+        "O1": "[Alcoba_Ppal]Bluray_Navegar_Press",
+        "O2": "[Alcoba_Ppal]Bluray_Reproducir_Press",
+        "O3": "[Alcoba_Ppal]Bluray_Teclado_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 35,
+      "name": "Iphone garden 1001_[Alcoba Ppal] [DirecTv] SP_Control_DirecTv_Control_DirecTv_Alcoba Ppal..ced",
+      "id_parameter": "13d",
+      "connections": {
+        "I4": "[DirecTvl]Alcoba_Ppal_Navigation_F",
+        "O1": "[Alcoba_Ppal]DirecTv_Navegar_Press",
+        "O2": "[Alcoba_Ppal]DirecTv_Reproducir_Press",
+        "O3": "[Alcoba_Ppal]DirecTv_Teclado_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 36,
+      "name": "Iphone garden 1001_[Alcoba Ppal] [DirecTv] Sp_Directv_navegar_Cursor_DirecTv_Alcoba_Ppal.ced",
+      "id_parameter": "14d",
+      "connections": {
+        "O1": "[Alcoba_Ppal]Directv_Up_Press",
+        "O2": "[Alcoba_Ppal]Directv_Down_Press",
+        "O3": "[Alcoba_Ppal]Directv_Left_Press",
+        "O4": "[Alcoba_Ppal]Directv_Right_Press",
+        "O5": "[Alcoba_Ppal]Directv_Select_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 37,
+      "name": "Iphone garden 1001_[Alcoba Ppal] [DirecTv] Sp_Directv_teclado_Teclado_DTV_Alcoba_Ppal.ced",
+      "id_parameter": "15d",
+      "connections": {
+        "O1": "[Alcoba_Ppal]Directv_1_Press",
+        "O2": "[Alcoba_Ppal]Directv_2_Press",
+        "O3": "[Alcoba_Ppal]Directv_3_Press",
+        "O4": "[Alcoba_Ppal]Directv_4_Press",
+        "O5": "[Alcoba_Ppal]Directv_5_Press",
+        "O6": "[Alcoba_Ppal]Directv_6_Press",
+        "O7": "[Alcoba_Ppal]Directv_7_Press",
+        "O8": "[Alcoba_Ppal]Directv_8_Press",
+        "O9": "[Alcoba_Ppal]Directv_9_Press",
+        "O10": "[Alcoba_Ppal]Directv_0_Press",
+        "O11": "[Alcoba_Ppal]Directv_Dash_Press",
+        "O12": "[Alcoba_Ppal]Directv_Enter_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 38,
+      "name": "Iphone garden 1001_[Alcoba Ppal] [Luces] Sp_Luces_Luces_Alcoba_Ppal.ced",
+      "id_parameter": "16d",
+      "connections": {
+        "I3": "[Lucesl]Alcoba_Ppal_Navigation_F",
+        "O1": "[Alcoba_Ppal]Luces_1_Press",
+        "O2": "[Alcoba_Ppal]Luces_2_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 39,
+      "name": "Iphone garden 1001_[Home] [Luces] Sp_Luces_Menu_Home_Luces.ced",
+      "id_parameter": "7d",
+      "connections": {
+        "I13": "Iphone[General]Home_Luces_F",
+        "O1": "Iphone[General]Luces_Alcoba_Ppal_Press",
+        "O2": "Iphone[General]Luces_WC_Alcoba_Ppal_Press",
+        "O3": "Iphone[General]Luces_Alcoba_2_Press",
+        "O4": "Iphone[General]Luces_Alcoba_3_Press",
+        "O5": "Iphone[General]Luces_Corredor_Press",
+        "O6": "Iphone[General]Luces_Estar_Press",
+        "O7": "Iphone[General]Luces_Salon_Press",
+        "O8": "Iphone[General]Luces_Balcon_Press",
+        "O9": "Iphone[General]Luces_Comedor_Press",
+        "O10": "Iphone[General]Luces_Cocina_Press",
+        "O11": "Iphone[General]Luces_Oficina_Press",
+        "O12": "Iphone[General]Luces_Huesped_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 40,
+      "name": "Iphone garden 1001_[Home] SP_Navigation_Home_Menu_Home.ced",
+      "id_parameter": "5d",
+      "connections": {
+        "I7": "Iphone[General]Home_Navigation_F",
+        "O1": "Iphone[General]Zonas_Press",
+        "O2": "Iphone[General]Iluminacion_Press",
+        "O3": "Iphone[General]Cortinas_Press",
+        "O4": "Iphone[General]Volumen_Press",
+        "O5": "Iphone[General]Fondos_Press",
+        "O6": "Iphone[General]Power_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 41,
+      "name": "Iphone garden 1001_[Alcoba Ppal] Alcoba Ppal._Menu Alcoba Ppal..ced",
+      "id_parameter": "1d",
+      "connections": {
+        "I12": "[Alcoba_Home_Directv_Int",
+        "I13": "[Alcoba_Home_Bluray_Int",
+        "I14": "[Alcoba_Home_AppleTv_Int",
+        "I15": "[Alcoba_Home_Radio_Int",
+        "I16": "[Alcoba_Home_SmartTv_Int",
+        "I17": "[Alcoba_Home_Luces_Int",
+        "I18": "[Alcoba_Home_Cortinas_Int",
+        "I19": "[Alcoba_Home_Apagado_Int",
+        "I20": "[Alcoba_Home_Ajustes_Int",
+        "O12": "[Alcoba_Home_Directv_Press",
+        "O13": "[Alcoba_Home_Bluray_Press",
+        "O14": "[Alcoba_Home_AppleTv_Press",
+        "O15": "[Alcoba_Home_Radio_Press",
+        "O16": "[Alcoba_Home_SmartTv_Press",
+        "O17": "[Alcoba_Home_Luces_Press",
+        "O18": "[Alcoba_Home_Cortinas_Press",
+        "O19": "[Alcoba_Home_Apagado_Press",
+        "O20": "[Alcoba_Home_Ajustes_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 42,
+      "name": "Iphone garden 1001_[Alcoba Ppal] [SmartTv] Sp_TV_Navegar_Cursor_TV_Alcoba Ppal.ced",
+      "id_parameter": "18d",
+      "connections": {
+        "O1": "[Alcoba_Ppal]Tv_Up_Press",
+        "O2": "[Alcoba_Ppal]Tv_Down_Press",
+        "O3": "[Alcoba_Ppal]Tv_Left_Press",
+        "O4": "[Alcoba_Ppal]Tv_Right_Press",
+        "O5": "[Alcoba_Ppal]Tv_Select_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 43,
+      "name": "Iphone garden 1001_[Alcoba Ppal] [SmartTv] Sp_TV_Teclado_Teclado_TV_Alcoba Ppal.ced",
+      "id_parameter": "19d",
+      "connections": {
+        "O1": "[Alcoba_Ppal]Tv_1_Press",
+        "O2": "[Alcoba_Ppal]Tv_2_Press",
+        "O3": "[Alcoba_Ppal]Tv_3_Press",
+        "O4": "[Alcoba_Ppal]Tv_4_Press",
+        "O5": "[Alcoba_Ppal]Tv_5_Press",
+        "O6": "[Alcoba_Ppal]Tv_6_Press",
+        "O7": "[Alcoba_Ppal]Tv_7_Press",
+        "O8": "[Alcoba_Ppal]Tv_8_Press",
+        "O9": "[Alcoba_Ppal]Tv_9_Press",
+        "O10": "[Alcoba_Ppal]Tv_0_Press",
+        "O11": "[Alcoba_Ppal]Tv_3D_Press",
+        "O12": "[Alcoba_Ppal]Tv_Store_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 44,
+      "name": "Iphone garden 1001_[Alcoba Ppal] [SmartTv] SP_Control_SmarTv_Control_TV_Alcoba Ppal.ced",
+      "id_parameter": "17d",
+      "connections": {
+        "I4": "[TVl]Alcoba_Ppal_Navigation_F",
+        "O1": "[Alcoba_Ppal]TV_Navegar_Press",
+        "O2": "[Alcoba_Ppal]TV_Reproducir_Press",
+        "O3": "[Alcoba_Ppal]TV_Teclado_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 45,
+      "name": "Iphone garden 1001_[Sala de Entretenimiento] [SmartTv] SP_Control_SmarTv_Control_TV_Estar.ced",
+      "id_parameter": "35d",
+      "connections": {
+        "I4": "[TVl]Estar_Navigation_F",
+        "O1": "[Estar]TV_Navegar_Press",
+        "O2": "[Estar]TV_Reproducir_Press",
+        "O3": "[Estar]TV_Teclado_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 46,
+      "name": "Iphone garden 1001_[Sala de Entretenimiento] [SmartTv] Sp_TV_Navegar_Cursor_TV_Estar.ced",
+      "id_parameter": "36d",
+      "connections": {
+        "O1": "[Estar]Tv_Up_Press",
+        "O2": "[Estar]Tv_Down_Press",
+        "O3": "[Estar]Tv_Left_Press",
+        "O4": "[Estar]Tv_Right_Press",
+        "O5": "[Estar]Tv_Select_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 47,
+      "name": "Iphone garden 1001_[Sala de Entretenimiento] [SmartTv] Sp_TV_Teclado_Teclado_TV_Estar.ced",
+      "id_parameter": "37d",
+      "connections": {
+        "O1": "[Estar]Tv_1_Press",
+        "O2": "[Estar]Tv_2_Press",
+        "O3": "[Estar]Tv_3_Press",
+        "O4": "[Estar]Tv_4_Press",
+        "O5": "[Estar]Tv_5_Press",
+        "O6": "[Estar]Tv_6_Press",
+        "O7": "[Estar]Tv_7_Press",
+        "O8": "[Estar]Tv_8_Press",
+        "O9": "[Estar]Tv_9_Press",
+        "O10": "[Estar]Tv_0_Press",
+        "O11": "[Estar]Tv_3D_Press",
+        "O12": "[Estar]Tv_Store_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 48,
+      "name": "Iphone garden 1001_[Sala de Entretenimiento] [DirecTv] SP_Control_DirecTv_Control_DirecTv_Estar.ced",
+      "id_parameter": "32d",
+      "connections": {
+        "I4": "[DirecTvl]Estar_Navigation_F",
+        "O1": "[Estar]DirecTv_Navegar_Press",
+        "O2": "[Estar]DirecTv_Reproducir_Press",
+        "O3": "[Estar]DirecTv_Teclado_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 49,
+      "name": "Iphone garden 1001_[Sala de Entretenimiento] [DirecTv] Sp_Directv_navegar_Cursor_DirecTv_Estar.ced",
+      "id_parameter": "33d",
+      "connections": {
+        "O1": "[Estar]Directv_Up_Press",
+        "O2": "[Estar]Directv_Down_Press",
+        "O3": "[Estar]Directv_Left_Press",
+        "O4": "[Estar]Directv_Right_Press",
+        "O5": "[Estar]Directv_Select_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 50,
+      "name": "Iphone garden 1001_[Sala de Entretenimiento] [DirecTv] Sp_Directv_teclado_Teclado_DirecTv_Estar.ced",
+      "id_parameter": "34d",
+      "connections": {
+        "O1": "[Estar]Directv_1_Press",
+        "O2": "[Estar]Directv_2_Press",
+        "O3": "[Estar]Directv_3_Press",
+        "O4": "[Estar]Directv_4_Press",
+        "O5": "[Estar]Directv_5_Press",
+        "O6": "[Estar]Directv_6_Press",
+        "O7": "[Estar]Directv_7_Press",
+        "O8": "[Estar]Directv_8_Press",
+        "O9": "[Estar]Directv_9_Press",
+        "O10": "[Estar]Directv_0_Press",
+        "O11": "[Estar]Directv_Dash_Press",
+        "O12": "[Estar]Directv_Enter_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 51,
+      "name": "Iphone garden 1001_[Sala de Entretenimiento] Sala de Entretenimiento_Menu Sala de entretenimiento.ced",
+      "id_parameter": "2d",
+      "connections": {
+        "I12": "[Estar_Home_Directv_Int",
+        "I13": "[Estar_Home_Xbox_360_Int",
+        "I14": "[Estar_Home_Xbox_One_Int",
+        "I15": "[Estar_Home_Wii_Int",
+        "I16": "[Estar_Home_PM_Int",
+        "I17": "[Estar_Home_Radio_Int",
+        "I18": "[Estar_Home_SmartTv_Int",
+        "I19": "[Estar_Home_Luces_Int",
+        "I20": "[Estar_Home_Apagado_Int",
+        "I21": "[Estar_Home_Ajustes_Int",
+        "O12": "[Estar_Home_Directv_Press",
+        "O13": "[Estar_Home_Xbox_360_Press",
+        "O14": "[Estar_Home_Xbox_One_Press",
+        "O15": "[Estar_Home_Wii_Press",
+        "O16": "[Estar_Home_PM_Press",
+        "O17": "[Estar_Home_Radio_Press",
+        "O18": "[Estar_Home_SmartTv_Press",
+        "O19": "[Estar_Home_Luces_Press",
+        "O20": "[Estar_Home_Apagado_Press",
+        "O21": "[Estar_Home_Ajustes_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 52,
+      "name": "Iphone garden 1001_[Alcoba2] Alcoba2_Menu Alcoba2.ced",
+      "id_parameter": "3d",
+      "connections": {
+        "I12": "[Alcoba_2_Home_Directv_Int",
+        "I13": "[Alcoba_2_Home_PM_Int",
+        "I14": "[Alcoba_2_Home_SmartTv_Int",
+        "I15": "[Alcoba_2_Home_AppleTV_Int",
+        "I16": "[Alcoba_2_Home_Luces_Int",
+        "I17": "[Alcoba_2_Home_Cortinas_Int",
+        "I18": "[Alcoba_2_Home_Apagado_Int",
+        "O12": "[Alcoba_2_Home_Directv_Press",
+        "O13": "[Alcoba_2_Home_PM_Press",
+        "O14": "[Alcoba_2_Home_SmartTv_Press",
+        "O15": "[Alcoba_2_Home_AppleTv_Press",
+        "O16": "[Alcoba_2_Home_Luces_Press",
+        "O17": "[Alcoba_2_Home_Cortinas_Press",
+        "O18": "[Alcoba_2_Home_Apagado_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 53,
+      "name": "Iphone garden 1001_[Alcoba3] Alcoba3_Menu Alcoba3.ced",
+      "id_parameter": "4d",
+      "connections": {
+        "I12": "[Alcoba_3_Home_Directv_Int",
+        "I13": "[Alcoba_3_Home_PM_Int",
+        "I14": "[Alcoba_3_Home_SmartTv_Int",
+        "I15": "[Alcoba_3_Home_AppleTv_Int",
+        "I16": "[Alcoba_3_Home_Luces_Int",
+        "I17": "[Alcoba_3_Home_Cortinas_Int",
+        "I18": "[Alcoba_3_Home_Apagado_Int",
+        "O12": "[Alcoba_3_Home_Directv_Press",
+        "O13": "[Alcoba_3_Home_PM_Press",
+        "O14": "[Alcoba_3_Home_SmartTv_Press",
+        "O15": "[Alcoba_3_Home_AppleTv_Press",
+        "O16": "[Alcoba_3_Home_Luces_Press",
+        "O17": "[Alcoba_3_Home_Cortinas_Press",
+        "O18": "[Alcoba_3_Home_Apagado_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 54,
+      "name": "Iphone garden 1001_[Alcoba2] [DirecTv] SP_Control_DirecTv_Control_DirecTv_Alcoba 2.ced",
+      "id_parameter": "20d",
+      "connections": {
+        "I4": "[DirecTvl]Alcoba_2_Navigation_F",
+        "O1": "[Alcoba_2]DirecTv_Navegar_Press",
+        "O2": "[Alcoba_2]DirecTv_Reproducir_Press",
+        "O3": "[Alcoba_2]DirecTv_Teclado_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 55,
+      "name": "Iphone garden 1001_[Alcoba2] [DirecTv] Sp_Directv_navegar_Cursor_DirecTv_Alcoba_2.ced",
+      "id_parameter": "21d",
+      "connections": {
+        "O1": "[Alcoba2]Directv_Up_Press",
+        "O2": "[Alcoba2]Directv_Down_Press",
+        "O3": "[Alcoba2]Directv_Left_Press",
+        "O4": "[Alcoba2]Directv_Right_Press",
+        "O5": "[Alcoba2]Directv_Select_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 56,
+      "name": "Iphone garden 1001_[Alcoba2] [DirecTv] Sp_Directv_teclado_Teclado_DirecTv_Alcoba_2.ced",
+      "id_parameter": "22d",
+      "connections": {
+        "O1": "[Alcoba2]Directv_1_Press",
+        "O2": "[Alcoba2]Directv_2_Press",
+        "O3": "[Alcoba2]Directv_3_Press",
+        "O4": "[Alcoba2]Directv_4_Press",
+        "O5": "[Alcoba2]Directv_5_Press",
+        "O6": "[Alcoba2]Directv_6_Press",
+        "O7": "[Alcoba2]Directv_7_Press",
+        "O8": "[Alcoba2]Directv_8_Press",
+        "O9": "[Alcoba2]Directv_9_Press",
+        "O10": "[Alcoba2]Directv_0_Press",
+        "O11": "[Alcoba2]Directv_Dash_Press",
+        "O12": "[Alcoba2]Directv_Enter_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 57,
+      "name": "Iphone garden 1001_[Alcoba2] [SmartTv] SP_Control_SmarTv_Control_TV_Alcoba 2.ced",
+      "id_parameter": "23d",
+      "connections": {
+        "I4": "[TVl]Alcoba_2_Navigation_F",
+        "O1": "[Alcoba_2]TV_Navegar_Press",
+        "O2": "[Alcoba_2]TV_Reproducir_Press",
+        "O3": "[Alcoba_2]TV_Teclado_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 58,
+      "name": "Iphone garden 1001_[Alcoba2] [SmartTv] Sp_TV_Navegar_Cursor_TV_Alcoba_2.ced",
+      "id_parameter": "24d",
+      "connections": {
+        "O1": "[Alcoba2]Tv_Up_Press",
+        "O2": "[Alcoba2]Tv_Down_Press",
+        "O3": "[Alcoba2]Tv_Left_Press",
+        "O4": "[Alcoba2]Tv_Right_Press",
+        "O5": "[Alcoba2]Tv_Select_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 59,
+      "name": "Iphone garden 1001_[Alcoba2] [SmartTv] Sp_TV_Teclado_Teclado_TV_Alcoba_2.ced",
+      "id_parameter": "25d",
+      "connections": {
+        "O1": "[Alcoba2]Tv_1_Press",
+        "O2": "[Alcoba2]Tv_2_Press",
+        "O3": "[Alcoba2]Tv_3_Press",
+        "O4": "[Alcoba2]Tv_4_Press",
+        "O5": "[Alcoba2]Tv_5_Press",
+        "O6": "[Alcoba2]Tv_6_Press",
+        "O7": "[Alcoba2]Tv_7_Press",
+        "O8": "[Alcoba2]Tv_8_Press",
+        "O9": "[Alcoba2]Tv_9_Press",
+        "O10": "[Alcoba2]Tv_0_Press",
+        "O11": "[Alcoba2]Tv_3D_Press",
+        "O12": "[Alcoba2]Tv_Store_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 60,
+      "name": "Iphone garden 1001_[Alcoba3] [DirecTv] SP_Control_DirecTv_Control_DirecTv_Alcoba 3.ced",
+      "id_parameter": "26d",
+      "connections": {
+        "I4": "[DirecTvl]Alcoba_3_Navigation_F",
+        "O1": "[Alcoba_3]DirecTv_Navegar_Press",
+        "O2": "[Alcoba_3]DirecTv_Reproducir_Press",
+        "O3": "[Alcoba_3]DirecTv_Teclado_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 61,
+      "name": "Iphone garden 1001_[Alcoba3] [DirecTv] Sp_Directv_navegar_Cursor_DirecTv_Alcoba_3.ced",
+      "id_parameter": "27d",
+      "connections": {
+        "O1": "[Alcoba3]Directv_Up_Press",
+        "O2": "[Alcoba3]Directv_Down_Press",
+        "O3": "[Alcoba3]Directv_Left_Press",
+        "O4": "[Alcoba3]Directv_Right_Press",
+        "O5": "[Alcoba3]Directv_Select_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 62,
+      "name": "Iphone garden 1001_[Alcoba3] [DirecTv] Sp_Directv_teclado_Teclado_DirecTv_Alcoba_3.ced",
+      "id_parameter": "28d",
+      "connections": {
+        "O1": "[Alcoba3]Directv_1_Press",
+        "O2": "[Alcoba3]Directv_2_Press",
+        "O3": "[Alcoba3]Directv_3_Press",
+        "O4": "[Alcoba3]Directv_4_Press",
+        "O5": "[Alcoba3]Directv_5_Press",
+        "O6": "[Alcoba3]Directv_6_Press",
+        "O7": "[Alcoba3]Directv_7_Press",
+        "O8": "[Alcoba3]Directv_8_Press",
+        "O9": "[Alcoba3]Directv_9_Press",
+        "O10": "[Alcoba3]Directv_0_Press",
+        "O11": "[Alcoba3]Directv_Dash_Press",
+        "O12": "[Alcoba3]Directv_Enter_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 63,
+      "name": "Iphone garden 1001_[Alcoba3] [SmartTv] SP_Control_SmarTv_Control_TV_Alcoba_3.ced",
+      "id_parameter": "29d",
+      "connections": {
+        "I4": "[TVl]Alcoba_3_Navigation_F",
+        "O1": "[Alcoba_3]TV_Navegar_Press",
+        "O2": "[Alcoba_3]TV_Reproducir_Press",
+        "O3": "[Alcoba_3]TV_Teclado_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 64,
+      "name": "Iphone garden 1001_[Alcoba3] [SmartTv] Sp_TV_Navegar_Cursor_TV_Alcoba_3.ced",
+      "id_parameter": "30d",
+      "connections": {
+        "O1": "[Alcoba3]Tv_Up_Press",
+        "O2": "[Alcoba3]Tv_Down_Press",
+        "O3": "[Alcoba3]Tv_Left_Press",
+        "O4": "[Alcoba3]Tv_Right_Press",
+        "O5": "[Alcoba3]Tv_Select_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 65,
+      "name": "Iphone garden 1001_[Alcoba3] [SmartTv] Sp_TV_Teclado_Teclado_TV_Alcoba_3.ced",
+      "id_parameter": "31d",
+      "connections": {
+        "O1": "[Alcoba3]Tv_1_Press",
+        "O2": "[Alcoba3]Tv_2_Press",
+        "O3": "[Alcoba3]Tv_3_Press",
+        "O4": "[Alcoba3]Tv_4_Press",
+        "O5": "[Alcoba3]Tv_5_Press",
+        "O6": "[Alcoba3]Tv_6_Press",
+        "O7": "[Alcoba3]Tv_7_Press",
+        "O8": "[Alcoba3]Tv_8_Press",
+        "O9": "[Alcoba3]Tv_9_Press",
+        "O10": "[Alcoba3]Tv_0_Press",
+        "O11": "[Alcoba3]Tv_3D_Press",
+        "O12": "[Alcoba3]Tv_Store_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 66,
+      "name": "Iphone garden 1001_[Balcon] Balcon_Menu Balcon.ced",
+      "id_parameter": "6d",
+      "connections": {
+        "I12": "[Balcon_Home_Directv_Int",
+        "I13": "[Balcon_Home_PM_Int",
+        "I14": "[Balcon_Home_AppleTv_Int",
+        "I15": "[Balcon_Home_Radio_Int",
+        "I16": "[Balcon_Home_Luces_Int",
+        "I17": "[Balcon_Home_Apagado_Int",
+        "O12": "[Balcon_Home_Directv_Press",
+        "O13": "[Balcon_Home_PM_Press",
+        "O14": "[Balcon_Home_AppleTv_Press",
+        "O15": "[Balcon_Home_Radio_Press",
+        "O16": "[Balcon_Home_Luces_Press",
+        "O17": "[Balcon_Home_Apagado_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 257,
+      "name": "Iphone garden 1001_[Alcoba Ppal] Sp_AppleTv_Cursor_AppleTV.ced",
+      "id_parameter": "9d",
+      "connections": {
+        "O1": "[Alcoba]AppleTV_Up_Press",
+        "O2": "[Alcoba]AppleTV_Down_Press",
+        "O3": "[Alcoba]AppleTV_Left_Press",
+        "O4": "[Alcoba]AppleTV_Right_Press",
+        "O5": "[Alcoba]AppleTV_Select_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 462,
+      "name": "Iphone garden 1001_[Cocina] Cocina_Menu Cocina.ced",
+      "id_parameter": "38d",
+      "connections": {
+        "I12": "[Cocina_Home_Directv_Int",
+        "I13": "[Cocina_Home_Luces_Int",
+        "I14": "[Cocina_Home_Apagado_Int",
+        "O12": "[Cocina_Home_Directv_Press",
+        "O13": "[Cocina_Home_Luces_Press",
+        "O14": "[Cocina_Home_Apagado_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    },
+    {
+      "handle": 463,
+      "name": "Iphone garden 1001_[Cocina] [DirecTv] SP_Control_DirecTv-1_Control_DirecTv_Cocina.ced",
+      "id_parameter": "39d",
+      "connections": {
+        "I4": "[DirecTvl]Cocina_Navigation_F",
+        "O1": "[Cocina]DirecTv_Navegar_Press",
+        "O2": "[Cocina]DirecTv_Reproducir_Press",
+        "O3": "[Cocina]DirecTv_Teclado_Press"
+      },
+      "dom_status": "requires_smart_object_support"
+    }
+  ]
+}

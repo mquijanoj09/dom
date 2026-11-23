@@ -1,0 +1,380 @@
+Name:
+Voice Control Room Climate v2.0.0.cmc
+
+Summary:
+This module allows for climate control and feedback through voice control services such
+as Amazon Alexa and Google Home. This module supports 1 climate device. If more
+devices are required for the room, multiple instances of this module can be added using
+the same room name.
+
+Upgrade Notes:
+
+When upgrading from voice control modules v1.x.x, all modules must be replaced with
+their v2.0.0 equivalent. Mixing version 1.x.x with v2.0.0 is not supported. Please
+upgrade both the registration module and all the room modules. The signal names
+remained the same, so you can do a right-click and drag operation from the old module to
+the new module (and select copy all signals/parameters).
+The registration module is backwards compatible, so you will not need to re-register the
+control system. You will however need to perform a forget all devices and new device
+discovery operation in order to get the devices synchronized. To perform the forget all
+and discovery operation, check with your voice provider app.
+
+General Notes:
+
+All devices within a room must have a unique name. When providing the list of devices
+to the cloud, the module will prepend the room name to the device name (to disable, set
+the PrependRoomNameToDeviceName parameter to false). For example, if
+ThermostatName is “Nest” and CurrentRoomName is “Living Room”, the invocation
+name for the device would be “Living Room Nest” (i.e. “Set the living room nest to 72
+degrees”). The prepending of the room name can be disabled by setting the
+PrependRoomNameToDeviceName parameter to false. This parameter setting will
+only affect the devices on this module and will not affect other voice control modules.
+Also, when setting this parameter to false, the device name must be unique to the
+program since the room name is no longer being prepended.
+
+Setting the EnableRoomThermostat parameter to true will add a device that will be
+available as “[room name] thermostat”. In this case, the ThermostatName is not
+required.
+
+Important Note about device names:
+Device names on the module parameters must be unique to the module. If
+PrependRoomNameToDeviceName is disabled, the name must be unique to the
+program.
+
+The following device names are reserved for the room and cannot be used if
+EnableRoomLight/Shade/Thermostat are enabled:
+       - “lights”
+       - “shades”
+       - “thermostat”
+       -
+These names are reserved for the room. It is fine for a device name to contain a reserved
+word (e.g. “overhead lights”), however it cannot consist of only the reserved word.
+Empty device names (“”) are treated as unused.
+
+This module requires that an instance of the Voice Control Registration module be added
+to the program.
+
+Amazon Alexa Smart Home vs Custom Commands
+
+Smart home commands do not need “ask Crestron” in the command. Custom commands
+will require “ask Crestron” in the command. All smart home commands are supported as
+custom commands (the user could always use “ask Crestron” and have the command
+work).
+
+Smart Home
+- Set
+      “Alexa, set the kitchen thermostat to 75 degrees”
+- Raise/Lower
+      “Alexa, raise/lower the kitchen thermostat by 3 degrees”
+- Change thermostat mode
+      “Alexa, set the kitchen thermostat to heat/cool/auto/off.”
+
+
+
+Custom
+- All smart home commands
+      “Alexa, ask/tell Crestron to [smart home command].
+- Change thermostat fan speed [requires EnableRoomThermostat to be set to true]
+      “Alexa, tell Crestron to set the kitchen fan to low/medium/high/on/off”
+      “Alexa, tell Crestron to set the fan in the kitchen to low/medium/high/on/off”
+
+Google Home Commands
+
+For a list of supported google home commands, please visit:
+
+https://support.google.com/googlehome/answer/7072090?hl=en
+
+
+
+Important Note about thermostats:
+
+The following cues are required to be set in order for any thermostat command to
+function properly:
+-   In[Heat/Cool/Auto/Off]Mode
+-   [Heat/Cool/Auto]ModeAvailable
+-   Current[Heat/Cool/Auto]Setpoint
+-   TemperatureInDeg[F/C]
+-   AutoSetpointIsSingleSetpoint
+-   Min[Heat/Cool/Auto]Setpoint
+-   Max[Heat/Cool/Auto]Setpoint
+
+These cues are used to determine whether or not an incoming command is valid and to
+provide appropriate feedback to the user.
+Inputs/Outputs/Parameters:
+
+Inputs:
+
+Blue = digital signal
+Red = analog signal
+Black = serial signal
+
+
+                             Sets the name of the room. Alternatively, the user
+                             could use the RoomName parameter to set the name of
+                             the room. This field is used to differentiate one room
+                             module from the other. As commands are received
+                             from the voice service, the room name is used to
+ CurrentRoomName             determine which room module the command was
+                             intended for.
+                             If PrependRoomNameToDeviceName is enabled,
+                             the room name will automatically be prepended to
+                             all device names. Do not include the room name in
+                             the device name.
+                             Initializes the room module on the rising edge. This
+                             signal has a default value of 1. The programmer has
+                             the option of programmatically setting this value to
+                             reduce the load on control system startup. The room
+ Initialize                  name is required in order to initialize. If setting the
+                             room name through the serial string
+                             CurrentRoomName instead of the parameter
+                             RoomName, this signal should be pulsed after the
+                             CurrentRoomName signal is set.
+                             Indicates that the thermostat is currently in heat mode.
+                             This information is used to determine which setpoint to
+ InHeatMode                  adjust as well as to inform the user of the current
+                             thermostat mode when an operation is performed on
+                             the thermostat.
+                             Indicates that heat mode is available. This information
+                             may be used to inform the user of the available modes
+ HeatModeAvailable           if the user requests a thermostat mode which is not
+                             available.
+                             Indicates that the thermostat is currently in cool mode.
+                             This information is used to determine which setpoint to
+ InCoolMode                  adjust as well as to inform the user of the current
+                             thermostat mode when an operation is performed on
+                             the thermostat.
+                      Indicates that cool mode is available. This information
+                      may be used to inform the user of the available modes
+CoolModeAvailable     if the user requests a thermostat mode which is not
+                      available.
+                      Indicates that the thermostat is currently in auto mode.
+                      This information is used to determine which setpoint to
+InAutoMode            adjust as well as to inform the user of the current
+                      thermostat mode when an operation is performed on
+                      the thermostat.
+                      Indicates that auto mode is available. This information
+                      may be used to inform the user of the available modes
+AutoModeAvailable     if the user requests a thermostat mode which is not
+                      available.
+                      Indicates that the thermostat is currently in off mode.
+                      This information is used to determine which setpoint to
+                      adjust as well as to inform the user of the current
+                      thermostat mode when an operation is performed on
+InOffMode
+                      the thermostat.
+                      Setting/Raising/Lowering the temperature cannot
+                      be performed while the unit is in off mode.
+                      Indicates that thermostat is offline and not responding.
+
+                      Alexa SmartHome:
+                      “Alexa, set the kitchen thermostat to 70 degrees”
+ThermostatIsOffline
+                      Alexa Response:
+                      “Sorry, the device kitchen thermostat is not
+                      responding.”
+
+                      Indicates what the heat setpoint is currently set to for
+                      the room (1d = 0.1 degrees). This signal is used to
+                      answer commands to support raise/lower commands
+                      while in heat mode.
+                      Alexa Custom:
+                      “Alexa, ask Crestron to raise the heat in the kitchen by
+CurrentHeatSetpoint
+                      3 degrees”.
+                      “Alexa, ask Crestron to raise the kitchen thermostat by
+                      3 degrees”.
+                      Alexa SmartHome:
+                      “Alexa, raise the kitchen thermostat by 3 degrees”
+                               Indicates what the cool setpoint is currently set to for
+                               the room (1d = 0.1 degrees). This signal is used to
+                               answer commands to support raise/lower commands
+                               while in cool mode.
+                               Alexa Custom:
+                               “Alexa, ask Crestron to raise the air conditioning in
+CurrentCoolSetpoint
+                               the kitchen by 3 degrees”.
+                               “Alexa, ask Crestron to raise the kitchen thermostat by
+                               3 degrees”.
+                               Alexa SmartHome:
+                               “Alexa, raise the kitchen thermostat by 3 degrees”
+                               Indicates what the auto setpoint is currently set to for
+                               the room (1d = 0.1 degrees). This signal is used to
+                               answer commands to support raise/lower commands
+                               while in cool mode.
+                               Alexa Custom:
+CurrentAutoSetpoint
+                               “Alexa, ask Crestron to raise the kitchen thermostat by
+                               3 degrees”.
+                               Alexa SmartHome:
+                               “Alexa, raise the kitchen thermostat by 3 degrees”
+
+TemperatureInDegF              Indicates that the thermostat is currently in Fahrenheit.
+
+TemperatureInDegC              Indicates that the thermostat is currently in Celsius.
+
+                               Indicates that auto mode uses a single setpoint.
+                               High: Auto mode uses a single setpoint.
+AutoSetpointIsSingleSetpoint
+                               Low: Auto mode uses dual setpoints (Heat/Cool
+                               setpoints).
+MinHeatSetpoint
+
+MaxHeatSetpoint
+
+MinCoolSetpoint                Indicates the minimum and maximum allowable heat,
+                               cool and single-point auto setpoints that the system
+MaxCoolSetpoint                supports, where 1d = 0.1 degrees.
+
+MinAutoSetpoint
+
+MaxAutoSetpoint
+                     Indicates what the current temperature reading is for
+                     the room where 1d = 0.1 degrees.
+CurrentTemperature   Alexa SmartHome:
+                     “Alexa, what is the temperature in the kitchen
+                     thermostat.”
+
+FanSpeedIsAuto       Indicates that the fan speed is currently set to auto.
+
+FanSpeedIsOn         Indicates that the fan speed is currently set to on.
+
+FanSpeedIsLow        Indicates that the fan speed is currently set to low.
+
+FanSpeedIsMedium     Indicates that the fan speed is currently set to medium.
+
+FanSpeedIsHigh       Indicates that the fan speed is currently set to high.
+
+FanSpeedIsOff        Indicates that the fan is currently off.
+Outputs:
+
+Blue = digital signal
+Red = analog signal
+Black = serial signal
+
+
+                                       Indicates that the room module is finished
+ InitializationComplete
+                                       initializing.
+                                       This command is pulsed when there is a
+                                       request to set the thermostat mode to
+                                       heat/cool/auto/off.
+
+                                        If the RoomName parameter was set to:
+                                       “living room”, the command to trigger
+                                       SetThermostatModeHeat/Cool/Auto/Off
+                                       would be:
+
+                                       Alexa Custom:
+ SetThermostatModeHeat/Cool/Auto/Off    “Alexa, ask Crestron to set the thermostat
+                                       to [heat/cool/auto/off] in the living room”
+                                       “Alexa, ask Crestron to set the living room
+                                       thermostat to [heat/cool/auto/off]”
+
+
+                                       Alexa SmartHome:
+                                       “Alexa, set the living room thermostat to
+                                       [heat/cool/auto/off]”
+                                       Sets what the heat/cool/auto setpoint for the
+                                       thermostat in the room should be set to. The
+                                       signal is triggered by raise/lower and set
+                                       temperature commands. The signal
+                                       triggered depends on the mode
+                                       (heat/cool/auto) that the thermostat is
+                                       currently in. For example, if the room
+                                       name is “living room” the command.
+ SetHeat/Cool/AutoSetpoint
+                                       Alexa Custom:
+                                       “Alexa, ask Crestron to raise/lower the
+                                       temperature in the living room by 5
+                                       degrees”
+                                       “Alexa, ask Crestron to raise/lower the
+                                       heat/air conditioning in the living room by 5
+                                       degrees”
+                     “Alexa, ask Crestron to set the heat/air
+                    conditioning/temperature/thermostat in the
+                    living room to 70 degrees”
+                    Alexa SmartHome:
+                    “Alexa, raise/lower the living room
+                    thermostat by 3 degrees”
+                    “Alexa, set the living room thermostat to 70
+                    degrees”
+                    Command is pulsed when there is a request
+                    to set the fan speed to
+                    [auto/on/low/medium/high/off]
+
+
+                    If the RoomName parameter was set to:
+SetFanSpeedAuto     “living room” and
+SetFanSpeedOn       EnableRoomThermostat was set to
+SetFanSpeedLow      “Enabled”, the commands would be:
+SetFanSpeedMedium   Alexa Custom:
+SetFanSpeedHigh
+SetFanSpeedOff      “Alexa, ask Crestron to set the fan in the
+                    living room to
+                    [auto/on/off/low/medium/high/off]”
+
+
+                    “Alexa, ask Crestron to set the living room
+                    fan to [auto/on/off/low/medium/high/off]”
+Parameters:
+
+ Name                               Description
+                                    Sets the name of the room. Alternatively, the user
+                                    could use the CurrentRoomName serial input to
+                                    set the name of the room. This field is used to
+                                    differentiate one room module from the other. As
+                                    commands are received from the voice service, the
+ RoomName                           room name is used to determine which room
+                                    module the command was intended for.
+                                    If PrependRoomNameToDeviceName is enabled,
+                                    the room name will automatically be prepended
+                                    to all device names. Do not include the room
+                                    name in the device name.
+                             Determines whether or not to prepend the room
+                             name to the device name (Default: true). This
+                             parameter setting will only affect the devices on
+                             this module and will not affect other voice control
+ PrependRoomNameToDeviceName
+                             modules. Also, when setting this parameter to
+                             false, the device name must be unique to the
+                             program since the room name is no longer being
+                             prepended.
+                                    Adds the room thermostat load “[RoomName]
+                                    thermostat” to the list of devices. If this is enabled,
+ EnableRoomThermostat
+                                    the user does not need to specify a
+                                    ThermostatName.
+                                    The name of the thermostat. If no thermostat is
+                                    used or if EnableRoomThermostat is enabled, this
+                                    field can be left blank. Setting a name for this field
+                                    will add a device “[RoomName]
+                                    [ThermostatName]” to the device list.
+ ThermostatName
+
+                                    If EnableRoomThermostat is enabled and
+                                    ThermostatName is populated, there will be 2
+                                    devices shown for the thermostat. The devices will
+                                    both use the same joins on the module.
+                                    Specifies the description of the thermostat listed in
+ ThermostatDescription
+                                    ThermostatName.
+                                       Indicates whether or not the device provides
+                                       feedback. When true, the voice service will be
+  ThermostatSupportsFeedback           updated when the device feedback changes. This
+                                       allows for updated feedback on services such as the
+                                       Alexa app and the Google Home app.
+
+
+
+
+Revision History:
+Version 1.3.0 – Initial Release
+Version 1.3.1 – Conference and calendar input/output signals, CurrentRoomName input
+signal
+Version 1.3.2 – Updated GenericDeviceX limits from 1-10 to 1-5
+Version 2.0.0 – Various fixes and updates including:
+           • Separated the module by device category
+           • Added support for internationalization
+           • Added support for reporting feedback to the voice service
+           • Added support for multiple modules for the same room
+

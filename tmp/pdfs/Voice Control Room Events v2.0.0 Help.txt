@@ -1,0 +1,105 @@
+Name:
+Voice Control Room Events v2.0.0.cmc
+
+Summary:
+This module allows for control through voice control services such as Amazon Alexa and
+Google Home.
+
+Upgrade Notes:
+
+When upgrading from voice control modules v1.x.x, all modules must be replaced with
+their v2.0.0 equivalent. Mixing version 1.x.x with v2.0.0 is not supported. Please
+upgrade both the registration module and all the room modules. The signal names
+remained the same, so you can do a right-click and drag operation from the old module to
+the new module (and select copy all signals/parameters).
+The registration module is backwards compatible, so you will not need to re-register the
+control system. You will however need to perform a forget all devices and new device
+discovery operation in order to get the devices synchronized. To perform the forget all
+and discovery operation, check with your voice provider app.
+Inputs/Outputs/Parameters:
+
+Inputs:
+
+Blue = digital signal
+Red = analog signal
+Black = serial signal
+
+
+                 Sets the name of the room. Alternatively, the user could use the
+                 RoomName parameter to set the name of the room. This field is
+                 used to differentiate one room module from the other. As
+ CurrentRoomName commands are received from the voice service, the room name is
+                 used to determine which room module the command was
+                 intended for.
+                        Initializes the room module on the rising edge. This signal has a
+                        default value of 1. The programmer has the option of
+                        programmatically setting this value to reduce the load on control
+                        system startup. The room name is required in order to initialize.
+ Initialize
+                        If setting the room name through the serial string
+                        CurrentRoomName instead of the parameter RoomName, this
+                        signal should be pulsed after the CurrentRoomName signal is
+                        set.
+Outputs:
+
+Blue = digital signal
+Red = analog signal
+Black = serial signal
+
+
+ InitializationComplete Indicates that the room module is finished initializing.
+                         Pulsed when the user sends a “too cold” request:
+
+                         Alexa Custom:
+ TooCold                 “Alexa, tell Crestron it’s too cold”
+
+                         It is suggested to raise the thermostat temperature by 2
+                         degrees.
+                         Pulsed when the user sends a “too warm” request:
+
+                         Alexa Custom:
+                         “Alexa, tell Crestron it’s too warm”
+ TooWarm
+                         “Alexa, tell Crestron it’s too hot”
+
+                         It is suggested to lower the thermostat temperature by 2
+                         degrees.
+                         Pulsed when the user sends a “too dark” request:
+
+                         Alexa Custom:
+ TooDark
+                         “Alexa, tell Crestron it’s too dark”
+
+                         It is suggested to raise the brightness by 25%.
+                         Pulsed when the user sends a “too bright” request:
+
+                         Alexa Custom:
+ TooBright
+                         “Alexa, tell Crestron it’s too bright”
+
+                         It is suggested to lower the brightness by 25%.
+Parameters:
+
+  Name                                 Description
+                                       Sets the name of the room. Alternatively, the user
+                                       could use the CurrentRoomName serial input to
+                                       set the name of the room. This field is used to
+  RoomName                             differentiate one room module from the other. As
+                                       commands are received from the voice service, the
+                                       room name is used to determine which room
+                                       module the command was intended for.
+
+
+
+
+Revision History:
+Version 1.3.0 – Initial Release
+Version 1.3.1 – Conference and calendar input/output signals, CurrentRoomName input
+signal
+Version 1.3.2 – Updated GenericDeviceX limits from 1-10 to 1-5
+Version 2.0.0 – Various fixes and updates including:
+           • Separated the module by device category
+           • Added support for internationalization
+           • Added support for reporting feedback to the voice service
+           • Added support for multiple modules for the same room
+

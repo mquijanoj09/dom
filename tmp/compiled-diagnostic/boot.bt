@@ -1,0 +1,81 @@
+[LG_BOOT_DATA]
+BinFileName=Gardens 1002 Alexa Diagnostico Inicio.bin
+SMWFileName=Gardens 1002 Alexa Diagnostico Inicio.smw
+NumberSymbols=1805
+NumberSignals=10787
+RouteFileName=Gardens 1002 Alexa Diagnostico Inicio.rte
+CUZ=1.007.0000
+RackType=MC3
+SymParamVersion=21.007.0000
+NumberParameters=7999
+NumRealIntegralParams=5561
+NumRealStringParams=2438
+IRResourceName=Gardens 1002 Alexa Diagnostico Inicio.ird
+NumIRData=176
+NumAnalyzable=14
+NVRAMUsed=0
+SplusNVRAMUsed=0
+CompileDateTime=11/18/2026 4:17 PM
+EventSchedBitMask=29909
+NumberDigitalSigs=9258
+NumberAnalogSigs=1094
+NumberSerialSigs=435
+CompilerVersion=3.03
+SourceEnvironmentVersion=SIMPL Windows v4.3200.02
+SymbolLibraryVersion=1247
+IOLibraryVersion=1247
+CmcvtbinCfgVersion=22
+InputSigFileVersion=4
+OutputSigFileVersion=1
+ParamFileVersion=76
+CresDBVersion=228.70.002.00
+DeviceDBVersion=200.475.002.00
+IllegalJamStatus=0
+AccurateSigCounts=True
+IncludeDatVersion=2.22.40
+HighestNodeType=4
+NumActiveNodes=4
+NodeType1=1
+HighestIDAtNodeType1=11
+NodeType2=2
+HighestIDAtNodeType2=51
+NodeType3=3
+HighestIDAtNodeType3=4
+NodeType4=4
+HighestIDAtNodeType4=8
+NumConsoleSyms=0
+NumTmsgSyms=0
+LogosSPlusExists=False
+NumDevicesToRegister=10
+FriendlyName=Audio_Distribution
+IsProdigy=FALSE
+NumProgramsSupported=10
+ProductID=1
+DevelopmentToolID=1
+CloudInfo=Gardens 1002 Alexa Diagnostico Inicio.cloud
+SourceArchive=Gardens 1002 Alexa Diagnostico Inicio_archive.zip
+
+[LG_SLAVE_INFO]
+LogosNumSlaveEntries=0
+
+[LG_MANIFEST_INFO]
+NumFilesInManifest=8
+ManifestEntry1=Gardens 1002 Alexa Diagnostico Inicio.dip
+ManifestEntry2=Gardens 1002 Alexa Diagnostico Inicio.bin
+ManifestEntry3=Gardens 1002 Alexa Diagnostico Inicio.rte
+ManifestEntry4=Gardens 1002 Alexa Diagnostico Inicio.cdm
+ManifestEntry5=Gardens 1002 Alexa Diagnostico Inicio.ird
+ManifestEntry6=Gardens 1002 Alexa Diagnostico Inicio.dsc
+ManifestEntry7=Gardens 1002 Alexa Diagnostico Inicio.cloud
+ManifestEntry8=boot.bt
+
+[LG_SPLUS_INFO]
+SPlusWriteParamsToBinFile=TRUE
+SPlusWriteParamsToExternalFile=TRUE
+SPlusParametersFile=Gardens 1002 Alexa Diagnostico Inicio.spp
+LogosNumSplusFiles=0
+
+[SNIPPET_INFO]
+NumSnippets=2
+SnippetInfo1=Symlib2.Tio 1247
+SnippetInfo2=Symlib2.Tio 1247

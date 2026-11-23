@@ -1,0 +1,161 @@
+Name:
+Voice Control Room Meeting v2.0.0.cmc
+
+Summary:
+This module allows for calendaring and conferencing control and feedback through voice
+control services such as Amazon Alexa. Only 1 module is allowed per room. This
+module should be used with an Alexa At Work account.
+
+Upgrade Notes:
+
+When upgrading from voice control modules v1.x.x, all modules must be replaced with
+their v2.0.0 equivalent. Mixing version 1.x.x with v2.0.0 is not supported. Please
+upgrade both the registration module and all the room modules. The signal names
+remained the same, so you can do a right-click and drag operation from the old module to
+the new module (and select copy all signals/parameters).
+The registration module is backwards compatible, so you will not need to re-register the
+control system. You will however need to perform a forget all devices and new device
+discovery operation in order to get the devices synchronized. To perform the forget all
+and discovery operation, check with your voice provider app.
+
+General Notes:
+
+Important note about programming the room for Amazon @ work account:
+
+Make sure each room begins initialization before registration initialization begins, so that
+program can send list of all rooms to cloud after session is established. Otherwise, the
+rooms discovered will not be accurate.
+
+Conferencing Commands
+
+Amazon:
+
+   -   Joining a meeting
+       “Alexa, start [my] meeting”
+   -   Leaving a meeting
+       “Alexa, end [my] meeting”
+   -   Provide an ad hoc meeting id (if prompted)
+       “[#]”
+   -   Provide an ad hoc meeting pin (if prompted)
+       “[#]”
+Inputs/Outputs/Parameters:
+
+Inputs:
+
+Blue = digital signal
+Red = analog signal
+Black = serial signal
+
+
+                                 Sets the name of the room. Alternatively, the user
+                                 could use the RoomName parameter to set the name
+                                 of the room. This field is used to differentiate one
+                                 room module from the other. As commands are
+                                 received from the voice service, the room name is
+ CurrentRoomName                 used to determine which room module the command
+                                 was intended for.
+                                 If PrependRoomNameToDeviceName is enabled,
+                                 the room name will automatically be prepended
+                                 to all device names. Do not include the room
+                                 name in the device name.
+                                 Initializes the room module on the rising edge. This
+                                 signal has a default value of 1. The programmer has
+                                 the option of programmatically setting this value to
+                                 reduce the load on control system startup. The room
+ Initialize                      name is required in order to initialize. If setting the
+                                 room name through the serial string
+                                 CurrentRoomName instead of the parameter
+                                 RoomName, this signal should be pulsed after the
+                                 CurrentRoomName signal is set.
+ ConferencingDeviceName          Provides the name of the conference device.
+
+ ConferencingDeviceDescription Provides the description of the conference device.
+                                 Indicates whether the room will enable/allow a
+ ConferencingDeviceIsEnabled
+                                 conference device.
+                                 Indicates whether the conference device is online or
+ ConferencingDeviceIsOnline
+                                 not.
+ JoinMeetingRequest              Sends a request to place the room in meeting.
+
+ LeaveMeetingRequest             Sends a request to remove the room from meeting.
+                                 Indicates whether the room will enable/allow a
+ CalendaringIsEnabled
+                                 calendar.
+CalendarIsOnline          Indicates whether the calendaring service is online.
+
+CurrentMeetingID          Provides the current meeting identifier.
+
+CurrentMeetingOrganizer   Provides the current meeting organizer name.
+
+CurrentMeetingTitle       Provides the current meeting title.
+
+CurrentMeetingStartTime   Provides the current meeting start time.
+
+CurrentMeetingEndTime     Provides the current meeting end time.
+Outputs:
+
+Blue = digital signal
+Red = analog signal
+Black = serial signal
+
+
+ InitializationComplete   Indicates that the room module is finished initializing.
+
+ JoinScheduledMeeting     Pulsed when the room has joined a scheduled meeting.
+                          Indicates identifier of the scheduled meeting, likely from a
+ ScheduledMeetingID
+                          calendar.
+ JoinAdHocMeeting         Pulsed when the room has joined an ad hoc meeting.
+
+ AdHocMeetingProvider     Indicates the provider of the ad hoc meeting.
+
+ AdHocMeetingProtocol     Indicates the protocol of the ad hoc meeting.
+
+ AdHocMeetingEndpoint Indicates the endpoint of the ad hoc meeting.
+
+ AdHocMeetingID           Indicates the identifier of the ad hoc meeting.
+
+ AdHocMeetingPIN          Indicates the PIN of the ad hoc meeting.
+                          Pulsed when the room has left the meeting, for both
+ LeaveMeeting
+                          scheduled and ad hoc meeting.
+ MeetingInProgress        Indicates whether the room is currently in a meeting.
+Parameters:
+
+  Name                                 Description
+                                       Sets the name of the room. Alternatively, the user
+                                       could use the CurrentRoomName serial input to
+                                       set the name of the room. This field is used to
+                                       differentiate one room module from the other. As
+                                       commands are received from the voice service, the
+  RoomName                             room name is used to determine which room
+                                       module the command was intended for.
+                                       If PrependRoomNameToDeviceName is enabled,
+                                       the room name will automatically be prepended
+                                       to all device names. Do not include the room
+                                       name in the device name.
+                              Determines whether or not to prepend the room
+                              name to the device name (Default: true). This
+                              parameter setting will only affect the devices on
+                              this module and will not affect other voice control
+  PrependRoomNameToDeviceName
+                              modules. Also, when setting this parameter to
+                              false, the device name must be unique to the
+                              program since the room name is no longer being
+                              prepended.
+
+
+
+
+Revision History:
+Version 1.3.0 – Initial Release
+Version 1.3.1 – Conference and calendar input/output signals, CurrentRoomName input
+signal
+Version 1.3.2 – Updated GenericDeviceX limits from 1-10 to 1-5
+Version 2.0.0 – Various fixes and updates including:
+           • Separated the module by device category
+           • Added support for internationalization
+           • Added support for reporting feedback to the voice service
+           • Added support for multiple modules for the same room
+

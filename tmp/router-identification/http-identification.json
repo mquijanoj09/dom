@@ -1,0 +1,136 @@
+[
+  {
+    "ip": "192.168.100.123",
+    "scheme": "http",
+    "error": "ConnectionRefusedError"
+  },
+  {
+    "ip": "192.168.100.123",
+    "scheme": "https",
+    "error": "ConnectionRefusedError"
+  },
+  {
+    "ip": "192.168.100.140",
+    "scheme": "http",
+    "status": 200,
+    "server": null,
+    "location": null,
+    "title": [],
+    "hints": []
+  },
+  {
+    "ip": "192.168.100.140",
+    "scheme": "https",
+    "error": "SSLError"
+  },
+  {
+    "ip": "192.168.100.154",
+    "scheme": "http",
+    "error": "ConnectionRefusedError"
+  },
+  {
+    "ip": "192.168.100.154",
+    "scheme": "https",
+    "error": "ConnectionRefusedError"
+  },
+  {
+    "ip": "192.168.100.157",
+    "scheme": "http",
+    "error": "TimeoutError"
+  },
+  {
+    "ip": "192.168.100.157",
+    "scheme": "https",
+    "error": "TimeoutError"
+  },
+  {
+    "ip": "192.168.100.164",
+    "scheme": "http",
+    "status": 200,
+    "server": null,
+    "location": null,
+    "title": [],
+    "hints": []
+  },
+  {
+    "ip": "192.168.100.164",
+    "scheme": "https",
+    "error": "SSLError"
+  },
+  {
+    "ip": "192.168.100.168",
+    "scheme": "http",
+    "status": 503,
+    "server": null,
+    "location": null,
+    "title": [],
+    "hints": []
+  },
+  {
+    "ip": "192.168.100.168",
+    "scheme": "https",
+    "status": 503,
+    "server": null,
+    "location": null,
+    "title": [],
+    "hints": []
+  },
+  {
+    "ip": "192.168.100.169",
+    "scheme": "http",
+    "status": 200,
+    "server": null,
+    "location": null,
+    "title": [],
+    "hints": []
+  },
+  {
+    "ip": "192.168.100.169",
+    "scheme": "https",
+    "error": "SSLError"
+  },
+  {
+    "ip": "192.168.100.175",
+    "scheme": "http",
+    "error": "ConnectionRefusedError"
+  },
+  {
+    "ip": "192.168.100.175",
+    "scheme": "https",
+    "error": "ConnectionRefusedError"
+  },
+  {
+    "ip": "192.168.100.183",
+    "scheme": "http",
+    "error": "TimeoutError"
+  },
+  {
+    "ip": "192.168.100.183",
+    "scheme": "https",
+    "error": "TimeoutError"
+  },
+  {
+    "ip": "192.168.100.184",
+    "scheme": "http",
+    "error": "ConnectionRefusedError"
+  },
+  {
+    "ip": "192.168.100.184",
+    "scheme": "https",
+    "error": "ConnectionRefusedError"
+  },
+  {
+    "ip": "192.168.100.196",
+    "scheme": "http",
+    "status": 200,
+    "server": null,
+    "location": null,
+    "title": [],
+    "hints": []
+  },
+  {
+    "ip": "192.168.100.196",
+    "scheme": "https",
+    "error": "SSLError"
+  }
+]

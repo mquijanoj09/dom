@@ -1,10 +1,9 @@
-"""Casa simulada para desarrollar sin tocar la CP3.
+"""Casa simulada para desarrollar sin conectar el procesador real.
 
 Usa el procesador falso de pycrestron-cip y le agrega un "programa" mínimo: cada botón
 alterna su luz, los dimmers siguen su nivel, las cortinas con posición recorren su camino,
 las zonas de audio responden y la temperatura se mueve sola.
-Los joins salen del mismo house.json, así que lo que ves aquí es lo que el puente
-enviará a la CP3 real cuando cambies el archivo por los joins verdaderos.
+Los joins de la simulación se cargan desde house.json.
 """
 
 from __future__ import annotations
@@ -53,9 +52,11 @@ class DemoHouse:
                 if key in dev:
                     self._press_map[dev[key]] = (dev, key)
             for i, join in enumerate(dev.get("digits", [])):
-                self._press_map[join] = (dev, f"digit:{i}")
+                if isinstance(join, int):  # los de smart object no los simula el procesador falso
+                    self._press_map[join] = (dev, f"digit:{i}")
             for name, join in dev.get("keys", {}).items():
-                self._press_map[join] = (dev, f"key:{name}")
+                if isinstance(join, int):
+                    self._press_map[join] = (dev, f"key:{name}")
             for i, src in enumerate(dev.get("sources", [])):
                 if "press" in src:
                     self._press_map[src["press"]] = (dev, f"source:{i}")
@@ -113,7 +114,7 @@ class DemoHouse:
         if update.type is not JoinType.DIGITAL:
             return
         # Un digital es un nivel, no un evento. El cliente repite "presionado" cada 0.5 s mientras
-        # el botón siga en alto; una CP3 real solo ve un flanco de subida. Imitamos eso.
+        # el botón siga en alto. Imitamos un solo flanco de subida.
         if update.value is not True:
             self._down.discard(update.join)
             return

@@ -1,11 +1,11 @@
-# Casa: interfaz propia para la Crestron CP3
+# Casa: interfaz propia para la Crestron MC3
 
 Dos piezas:
 
-- **Puente** (`bridge/`): un servicio en Python que se conecta a la CP3 como si fuera un panel táctil y expone una API simple por HTTP y WebSocket.
+- **Puente** (`bridge/`): un servicio en Python que se conecta a la MC3 como si fuera un panel táctil y expone una API simple por HTTP y WebSocket.
 - **Interfaz** (`web/`): una web app instalable (PWA) en HTML, CSS y JavaScript sin dependencias ni paso de compilación.
 
-La interfaz nunca habla con la CP3. Habla con el puente. Por eso las funciones nuevas (escenas combinadas, horarios, voz, un agente) se agregan en el puente o en la interfaz sin tocar el programa de la CP3.
+La interfaz habla con el puente. Por eso las funciones nuevas (escenas combinadas, horarios, voz, un agente) se agregan en el puente o en la interfaz sin tocar el programa de la MC3.
 
 ## Probarlo ahora, sin la casa
 
@@ -18,36 +18,36 @@ pip install -r requirements.txt
 python -m bridge.server --demo
 ```
 
-Abre http://127.0.0.1:8080. Verás una casa simulada: las luces cambian, las escenas mueven varias luces a la vez y la temperatura varía sola. La casa simulada usa los joins de `house.json`, así que lo que ves es lo que el puente enviará a la CP3 real.
+Abre http://127.0.0.1:8080. Verás una casa simulada: las luces cambian, las escenas mueven varias luces a la vez y la temperatura varía sola. La casa simulada usa los joins de ejemplo de `house.json`.
 
 Para correr la prueba automática: `python tests/smoke.py`.
 
-## Conectarlo a la CP3 real
+## Conectarlo a la MC3 real
 
-Antes de empezar, lo que necesitas saber de la CP3:
+Antes de empezar, lo que necesitas saber de la MC3:
 
-1. **Un IP ID de panel libre.** El puente se registra como un panel táctil y la CP3 solo lo acepta si ese IP ID está definido en el programa y nadie más lo usa. Si no lo está, el puente muestra el error "El procesador no tiene definido el IP ID". Si dos clientes usan el mismo IP ID comparten el mismo panel, y uno puede cambiar lo que ve el otro.
-2. **El mapa de joins.** Los números de `house.json` son inventados para la demo. Hay que reemplazarlos por los reales (qué join presiona cada luz, cuál muestra su estado).
+1. **Un IP ID de panel libre.** La MC3 acepta los IP ID definidos en el programa. Si dos clientes usan el mismo IP ID, comparten el mismo panel y uno puede cambiar lo que ve el otro. En `Gardens 1002`, el `0x03` corresponde a Crestron App y sirvió para la prueba de conexión mientras estaba libre. El panel físico `TSW-752` usa `0x04`.
+2. **El mapa de joins.** Los números de `house.json` son inventados para la demo. Usa el programa SIMPL y el proyecto de panel para identificar los joins reales de cada control y de su estado.
 3. **Autenticación.** Si el procesador pide usuario y contraseña para CIP, define `CIP_USER` y `CIP_PASSWORD` como variables de entorno. Esa parte de la librería no está verificada con hardware, según su propia documentación.
 
 Pasos sugeridos:
 
-1. Edita `processor` en `house.json` con la IP de la CP3 y el IP ID.
+1. Crea `house.real.json` con los dispositivos reales y pon la IP de la MC3 y el IP ID en `processor`.
 2. Arranca primero en solo lectura, sin enviar ninguna orden:
 
    ```bash
-   python -m bridge.server --read-only
+   python -m bridge.server --config house.real.json --read-only
    ```
 
-3. Descubre los joins con la sonda de la librería, que solo escucha y no envía pulsaciones ni valores:
+3. Comprueba los joins con la sonda de la librería, que solo escucha. Detén el puente antes de correr la sonda y usa la IP real de la MC3 con un IP ID de panel libre:
 
    ```bash
    pycrestron-cip-probe 192.168.1.10 0x03 --seconds 120 --log probe.log --json probe.json
    ```
 
    Mientras corre, cambia luces desde otro panel o interruptor de la casa y mira qué joins digitales cambian: esos son los de estado. No publiques estos logs, contienen nombres de cuartos y direcciones de tu casa.
-4. Para los joins que **presionan** cosas no hay forma de descubrirlos sin probar. No pulses joins desconocidos a ciegas: un join puede abrir una puerta, mover un portón o tocar la alarma. Pídele la lista al integrador o pruébalos de uno en uno, sabiendo qué hace cada uno.
-5. Cuando el estado se vea bien, quita `--read-only`.
+4. Identifica en SIMPL el efecto de cada join de pulsación antes de verificarlo en el equipo real. Prueba los controles de uno en uno.
+5. Cuando hayas verificado los controles, quita `--read-only` y comprueba que `read_only` sea `false` en la configuración.
 
 ## Acceso desde el celular y desde fuera de casa
 
@@ -58,7 +58,7 @@ export BRIDGE_TOKEN="una-clave-larga-y-aleatoria"
 python -m bridge.server --host 0.0.0.0
 ```
 
-El puente se niega a escuchar en la red sin token. La interfaz pide el token una vez y lo guarda en el dispositivo. Para entrar desde fuera de casa usa una VPN como Tailscale o WireGuard hacia la red de la casa. No expongas el puente ni la CP3 directamente a internet. El token viaja por HTTP en la red local o la VPN; si quieres HTTPS, ponle un proxy delante.
+El puente se niega a escuchar en la red sin token. La interfaz pide el token una vez y lo guarda en el dispositivo. Para entrar desde fuera de casa usa una VPN como Tailscale o WireGuard hacia la red de la casa. Mantén el puente y la MC3 en la red privada. El token viaja por HTTP en la red local o la VPN; si quieres HTTPS, ponle un proxy delante.
 
 Para instalarla como app: ábrela en el navegador del celular y elige "Agregar a la pantalla de inicio".
 
@@ -67,7 +67,7 @@ Para instalarla como app: ábrela en el navegador del celular y elige "Agregar a
 `tools/analizar.py` sirve para saber qué join corresponde a cada luz sin enviar nada a la casa. Corre la sonda unos 100 segundos y, con el cronómetro, enciende y apaga **una** luz con su interruptor físico (sin tocar nada los primeros 15 segundos):
 
 ```bash
-pycrestron-cip-probe 192.168.1.100 0x04 --seconds 100 --log luz.log --json luz.json
+pycrestron-cip-probe 192.168.1.100 0x03 --seconds 100 --log luz.log --json luz.json
 python tools/analizar.py luz.json 20 50      # 20 = segundo en que la enciendes, 50 = segundo en que la apagas
 ```
 
@@ -82,7 +82,7 @@ En un proyecto de pantalla táctil, un botón suele usar el mismo número de joi
 `tools/probar_pulso.py` presiona **un** join, una sola vez, y muestra qué cambia. Pide confirmación escrita, no hace bucles y avisa de lo que ya se movía solo antes de pulsar. Apaga el puente antes, porque necesita el IP ID para él solo:
 
 ```bash
-python tools/probar_pulso.py 192.168.1.100 0x04 501
+python tools/probar_pulso.py 192.168.1.100 0x03 501
 ```
 
 Si una luz reacciona (cambia su nivel y su estado), ese join es el botón. Entonces, en `house.real.json`, agrega `"press": 501` a esa luz y cambia `"read_only"` a `false`. Úsalo solo con joins que ya sabes que pertenecen a una luz: un botón desconocido puede abrir una puerta, mover un portón o tocar la alarma.
@@ -111,7 +111,7 @@ Todo sale del archivo de configuración (`house.json` o `house.real.json`). Cada
 | | `speakers` (lista de `{x, y}` en metros) | Dónde están los parlantes de techo de ese sistema: así se dibuja el sonido en el plano del cuarto |
 | | `sources` con `"remote": true` | Al elegir esa fuente (por ejemplo la TV) aparece el control remoto en el panel de sonido; con las demás (Apple TV, PS5) se oculta |
 | | `sources` sin `press` (solo con `"verified": false` en el equipo) | La fuente se ve pero queda deshabilitada hasta conocer su join. Así están hoy la placa multimedia (HDMI y RCA) en `house.real.json` |
-| | `keys` (objeto: `up`, `down`, `left`, `right`, `ok`, `back`, `home`, `menu`, `info`, `guide`, `exit`, `play`, `pause`, `rewind`, `forward`), `digits` (10 joins, del 0 al 9), `sources` (entradas: `{name, press, feedback}`), `source_name` | Cruceta, teclas, teclado numérico y entradas (HDMI, apps). Solo aparecen las teclas configuradas |
+| | `keys` (objeto: `up`, `down`, `left`, `right`, `ok`, `back`, `home`, `menu`, `info`, `guide`, `exit`, `play`, `pause`, `rewind`, `forward`), `digits` (10 joins, del 0 al 9), `sources` (entradas: `{name, press, feedback}`), `source_name` | Cruceta, teclas, teclado numérico y entradas (HDMI, apps). Solo aparecen las teclas configuradas. Cada tecla o dígito es un join (`12`) o un join de smart object (`{"so": 36, "join": 1}`); el segundo formato no está verificado con un procesador real |
 | `sensor` | `analog`, `digital` o `serial`, `scale`, `unit` | Muestra un valor; `scale` convierte el número crudo (0.1 para décimas) |
 
 Campos comunes opcionales: `"scope": "house"` saca el dispositivo de los cuartos y lo pone en "Toda la casa" (por ejemplo, todas las cortinas); `"verified": false` lo marca en la interfaz como "Sin probar"; `"plan": {"x": 1.2, "y": 0.5}` lo ubica en el plano de su cuarto, en metros.
@@ -147,7 +147,7 @@ Los analógicos se envían una sola vez: la librería los repetiría al reconect
 
 Para un tipo de dispositivo nuevo hay que tocar: la validación en `load_config`, `capabilities`, `state_of` y `act` en `bridge/server.py`, y un componente en `web/js/ui/`.
 
-Ideas que caben en el puente sin cambiar la CP3: escenas que combinan varias, horarios, reglas del tipo "si baja la temperatura haz tal cosa", un servidor MCP para que un agente controle la casa.
+El puente también permite agregar escenas combinadas, horarios, reglas como «si baja la temperatura, haz tal cosa» y un servidor MCP para que un agente controle la casa.
 
 ## La interfaz
 
@@ -169,7 +169,9 @@ Probado:
 - La interfaz en Chrome sin cabeza con clics, teclado y arrastres reales: confirmación de órdenes, límite de órdenes al arrastrar, cortinas, audio, categorías, selector 2D/3D, modo solo lectura, y `house.real.json` sobre el procesador simulado para comprobar que no aparecen controles que el hardware no tiene (`pip install playwright` y `python tests/ui_check.py`; usa el Chrome instalado).
 - Capturas en teléfono (390 px), tableta (834 px) y escritorio (1440 px), en tema claro y oscuro.
 
-**No probado:** la interfaz nueva no se ha corrido contra la CP3 real, ni en un iPhone o iPad físicos, ni instalada como PWA. `pycrestron-cip` es una librería alfa y su API puede cambiar.
+- El puente se conectó a la MC3 real en solo lectura por el IP ID `0x03`, recibió señales y respondió a `GET /api/house`.
+
+**Pendiente:** verificar estados y órdenes por dispositivo en la MC3 real, probar la interfaz en un iPhone o iPad físico y verificar su instalación como PWA. `pycrestron-cip` es una librería alfa y su API puede cambiar.
 
 Límites conocidos de la librería: no envía a smart objects, y fijar directamente un analógico que el programa controla (por ejemplo el nivel de un dimmer) suele no hacer nada, porque el programa espera los botones de subir y bajar. Por eso `level_set`, `cct_set`, `position_set` y `volume_set` son opcionales y no están en `house.real.json`: agrégalos solo después de comprobar que el programa los obedece.
 

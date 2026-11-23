@@ -1,0 +1,27 @@
+<Device Model="MC3" Name="MC3.">
+   <Network Type="Cresnet" Id="01">
+      <Device Model="C2N-CB-TS" DeviceId="03" Name="C2N-CB-TS (Cameo 2)"/>
+      <Device Model="ST-IO" DeviceId="14"/>
+      <Device Model="C2N-AMP-4x100" DeviceId="33"/>
+   </Network>
+   <Network Type="Ethernet" Id="02">
+      <Device Model="Crestron_App" DeviceId="03" Name="Iphone"/>
+      <Device Model="TSW-752" DeviceId="04" Name="Pantalla"/>
+   </Network>
+   <Network Type="RF" Id="03">
+      <Device Model="CLW-DIMSWEX-P" DeviceId="03" Name="WC Ppal"/>
+      <Device Model="CLW-DIMSWEX-P" DeviceId="04" Name="Salon"/>
+      <Device Model="CLW-DIMSWEX-P" DeviceId="05" Name="Cocina"/>
+      <Device Model="CLW-DIMEX-P" DeviceId="06" Name="Alcoba Ppal"/>
+      <Device Model="CLW-DIMEX-P" DeviceId="07" Name="Corredor"/>
+      <Device Model="CLW-DIMEX-P" DeviceId="08" Name="Estar"/>
+      <Device Model="CLW-DIMEX-P" DeviceId="0F" Name="Comedor"/>
+      <Device Model="CLWI-SWEX" DeviceId="10" Name="Alcoba2"/>
+      <Device Model="CLWI-SWEX" DeviceId="11" Name="Alcoba3"/>
+      <Device Model="CLWI-SWEX" DeviceId="12" Name="Balcon"/>
+      <Device Model="CLWI-SWEX" DeviceId="13" Name="Oficiba"/>
+      <Device Model="CLW-DIMEX-P" DeviceId="14" Name="Hall"/>
+      <Device Model="CLW-DIMSWEX-P" DeviceId="15" Name="Huesped"/>
+      <Device Model="CLW-LDIMEX-1" DeviceId="1A" Name="Salon-Lampara"/>
+   </Network>
+</Device>

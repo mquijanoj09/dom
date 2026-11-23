@@ -1,0 +1,225 @@
+Name:
+Voice Control Room Generic Devices v2.0.0.cmc
+
+Summary:
+This module allows for device control and feedback through voice control services such
+as Amazon Alexa and Google Home. This module supports up to 10 devices. If more
+devices are required for the room, multiple instances of this module can be added using
+the same room name.
+
+Upgrade Notes:
+
+When upgrading from voice control modules v1.x.x, all modules must be replaced with
+their v2.0.0 equivalent. Mixing version 1.x.x with v2.0.0 is not supported. Please
+upgrade both the registration module and all the room modules. The signal names
+remained the same, so you can do a right-click and drag operation from the old module to
+the new module (and select copy all signals/parameters).
+The registration module is backwards compatible, so you will not need to re-register the
+control system. You will however need to perform a forget all devices and new device
+discovery operation in order to get the devices synchronized. To perform the forget all
+and discovery operation, check with your voice provider app.
+
+General Notes:
+
+All devices within a room must have a unique name. When providing the list of devices
+to the cloud, the module will prepend the room name to the device name (to disable, set
+the PrependRoomNameToDeviceName parameter to false). For example, if
+GenericDevice1Name is “Fireplace” and CurrentRoomName is “Den”, the invocation
+name for the device would be “Den Fireplace” (i.e. “Turn off the Den Fireplace”). The
+prepending of the room name can be disabled by setting the
+PrependRoomNameToDeviceName parameter to false. This parameter setting will
+only affect the devices on this module and will not affect other voice control modules.
+Also, when setting this parameter to false, the device name must be unique to the
+program since the room name is no longer being prepended.
+
+Important Note about device names:
+Device names on the module parameters must be unique to the module. If
+PrependRoomNameToDeviceName is disabled, the name must be unique to the
+program.
+
+The following device names are reserved for the room and cannot be used if
+EnableRoomLight/Shade/Thermostat are enabled:
+       - “lights”
+       - “shades”
+       - “thermostat”
+These names are reserved for the room. It is fine for a device name to contain a reserved
+word (e.g. “blackout shades”), however it cannot consist of only the reserved word.
+Empty device names (“”) are treated as unused.
+
+This module requires that an instance of the Voice Control Registration module be added
+to the program.
+
+Amazon Alexa Smart Home vs Custom Commands
+
+Smart home commands do not need “ask Crestron” in the command. Custom commands
+will require “ask Crestron” in the command. All smart home commands are supported as
+custom commands (the user could always use “ask Crestron” and have the command
+work).
+
+Smart Home
+- On/Off
+      “Alexa, turn on/off the den fireplace.”
+- Set
+      “Alexa, set the den fireplace to 72”
+- Raise/Lower
+      “Alexa, raise/lower the den fireplace by 3”
+
+Custom
+- All smart home commands
+      “Alexa, ask/tell Crestron to [smart home command].
+
+Google Home Commands
+
+For a list of supported google home commands, please visit:
+
+https://support.google.com/googlehome/answer/7072090?hl=en
+Inputs/Outputs/Parameters:
+
+Inputs:
+
+Blue = digital signal
+Red = analog signal
+Black = serial signal
+
+
+                               Sets the name of the room. Alternatively, the user
+                               could use the RoomName parameter to set the name
+                               of the room. This field is used to differentiate one
+                               room module from the other. As commands are
+                               received from the voice service, the room name is
+ CurrentRoomName               used to determine which room module the command
+                               was intended for.
+                               If PrependRoomNameToDeviceName is enabled,
+                               the room name will automatically be prepended to
+                               all device names. Do not include the room name in
+                               the device name.
+                               Initializes the room module on the rising edge. This
+                               signal has a default value of 1. The programmer has
+                               the option of programmatically setting this value to
+                               reduce the load on control system startup. The room
+ Initialize                    name is required in order to initialize. If setting the
+                               room name through the serial string
+                               CurrentRoomName instead of the parameter
+                               RoomName, this signal should be pulsed after the
+                               CurrentRoomName signal is set.
+ GenericDeviceXIsOn (X: 1-
+                               Indicates that Generic Device X is on.
+ 10)
+                               Indicates what the level is currently set to for load X.
+                               This signal is used to support raise/lower commands.
+
+                               Alexa Custom:
+ CurrentGenericDeviceXLevel
+                               “Alexa, ask Crestron to raise the den fireplace by 3”
+ (X: 1-10)
+                               Alexa SmartHome:
+                               “Alexa, raise the den fireplace by 3”
+
+                               Indicates that generic device X is offline and not
+                               responding.
+ GenericDeviceXIsOffline (X:
+ 1-10)
+                               Alexa SmartHome:
+                               “Alexa, turn off the den fireplace.”
+Alexa Response:
+“Sorry, the device den fireplace is not responding.”
+Outputs:
+
+Blue = digital signal
+Red = analog signal
+Black = serial signal
+
+
+ InitializationComplete   Indicates that the room module is finished initializing.
+                          This command is pulsed when there is a request to turn on a
+                          specific generic device in the room.
+
+                          If the RoomName parameter was set to: “living room”
+                          and GenericDevice1Name parameter was set to: “fireplace”,
+                          the command to trigger GenericDevice1On would be:
+ GenericDeviceXOn
+                          Alexa Custom:
+ /Off
+                          “Alexa, ask Crestron to turn on/off the living room fireplace”
+                          “Alexa, ask Crestron to turn on/off the fireplace in the living
+                          room”
+
+                          Alexa SmartHome:
+                          “Alexa, turn on/off the living room fireplace”
+
+                          Sets the level that the generic device should be set to. The
+                          signal is triggered by raise/lower and set level commands and
+                          uses the CurrentGenericDeviceXLevel input to calculate
+                          where to raise/lower the level to.
+
+                          If the RoomName parameter was set to: “living room”
+                          and GenericDevice1Name parameter was set to: “fireplace”,
+                          the command to trigger SetGenericDevice1Level would be:
+
+
+ GenericDeviceXLevel      Alexa Custom:
+                          “Alexa, ask Crestron to raise/lower the living room fireplace
+                          by 3”
+                          “Alexa, ask Crestron to raise/lower the fireplace in the living
+                          room by 3”
+                          “Alexa, ask Crestron to set the living room fireplace to 72”
+
+                          Alexa SmartHome:
+                          “Alexa, raise/lower the living room fireplace by 3”
+                          “Alexa, set the living room fireplace to 72”
+Parameters:
+
+ Name                                Description
+                                     Sets the name of the room. Alternatively, the user
+                                     could use the CurrentRoomName serial input to
+                                     set the name of the room. This field is used to
+                                     differentiate one room module from the other. As
+                                     commands are received from the voice service, the
+ RoomName                            room name is used to determine which room
+                                     module the command was intended for.
+                                     If PrependRoomNameToDeviceName is enabled,
+                                     the room name will automatically be prepended
+                                     to all device names. Do not include the room
+                                     name in the device name.
+                             Determines whether or not to prepend the room
+                             name to the device name (Default: true). This
+                             parameter setting will only affect the devices on
+                             this module and will not affect other voice control
+ PrependRoomNameToDeviceName
+                             modules. Also, when setting this parameter to
+                             false, the device name must be unique to the
+                             program since the room name is no longer being
+                             prepended.
+ GenericDeviceXName (where X         The name of the generic device. Unused generic
+ goes from 1 to 10)                  devices can be left blank.
+                                  The description for the device. This may appear in
+ GenericDeviceXDescription (where
+                                  the voice provider’s app when configuring control
+ X goes from 1 to 10)
+                                  for generic device X.
+                                     Indicates whether or not on and off commands will
+ GenericDeviceXSupportsOn/Off        be supported by the device. This is used by the
+ (where X goes from 1 to 10)         voice service to determine which commands are
+                                     supported.
+                                     Indicates whether or not level commands will be
+ GenericDeviceXSupportsLevels        supported by the device (raise/lower/set level).
+ (where X goes from 1 to 10)         This is used by the voice service to determine
+                                     which commands are supported.
+                                     Indicates whether or not the device provides
+                                     feedback. When true, the voice service will be
+ GenericDeviceXSupportsFeedback
+                                     updated when the device feedback changes. This
+ (where X goes from 1 to 10)
+                                     allows for updated feedback on services such as the
+                                     Alexa App and the Google Home app.
+Revision History:
+Version 1.3.0 – Initial Release
+Version 1.3.1 – Conference and calendar input/output signals, CurrentRoomName input
+signal
+Version 1.3.2 – Updated GenericDeviceX limits from 1-10 to 1-5
+Version 2.0.0 – Various fixes and updates including:
+           • Separated the module by device category
+           • Added support for internationalization
+           • Added support for reporting feedback to the voice service
+           • Added support for multiple modules for the same room
+

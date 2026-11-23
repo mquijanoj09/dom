@@ -1,0 +1,52 @@
+{
+  "gateway": {
+    "ip": "192.168.100.1",
+    "vendor": "D-Link",
+    "model": "DIR-850L",
+    "hardware": "B1",
+    "firmware": "2.07"
+  },
+  "candidates": [
+    {
+      "ip": "192.168.100.140",
+      "family": "TP-Link Deco",
+      "model": null,
+      "vpn_client_support": "not_verified",
+      "evidence": "Public web interface exposes Deco-specific modules; login required for full device details"
+    },
+    {
+      "ip": "192.168.100.164",
+      "family": "TP-Link Deco",
+      "model": null,
+      "vpn_client_support": "not_verified",
+      "evidence": "Public web interface exposes Deco-specific modules; login required for full device details"
+    },
+    {
+      "ip": "192.168.100.169",
+      "family": "TP-Link Deco",
+      "model": null,
+      "vpn_client_support": "not_verified",
+      "evidence": "Public web interface exposes Deco-specific modules; login required for full device details"
+    },
+    {
+      "ip": "192.168.100.196",
+      "family": "TP-Link Deco",
+      "model": null,
+      "vpn_client_support": "not_verified",
+      "evidence": "Public web interface exposes Deco-specific modules; login required for full device details"
+    },
+    {
+      "ip": "192.168.100.123",
+      "vendor": "Ubiquiti",
+      "model": null,
+      "role": "not_verified",
+      "vpn_client_support": "not_verified",
+      "evidence": "MAC manufacturer; no HTTP/HTTPS interface or UDP discovery reply"
+    }
+  ],
+  "limitations": [
+    "Devices turned off, other subnets, or isolated networks may not appear.",
+    "MAC vendor does not prove device role or VPN capabilities."
+  ],
+  "configuration_changes": false
+}

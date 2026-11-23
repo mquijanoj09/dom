@@ -1,5 +1,5 @@
 // Comunicación con el puente: HTTP para las órdenes, WebSocket para el estado en vivo.
-// La interfaz nunca habla con la CP3; todo pasa por el puente.
+// La interfaz se comunica con el puente.
 
 export const token = {
   get() { try { return localStorage.getItem("casa-token") || ""; } catch { return ""; } },
