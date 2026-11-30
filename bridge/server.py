@@ -929,6 +929,17 @@ async def api_house(request: web.Request) -> web.Response:
     return web.json_response(request.app["house"].snapshot())
 
 
+async def api_joins(request: web.Request) -> web.Response:
+    """Diagnóstico de solo lectura: los digitales en alto que el procesador ha enviado, por smart object
+    (None = joins normales del panel). Sirve para comprobar números de join y de smart object."""
+    panel = request.app["house"].panel
+    high: dict[str, list[int]] = {}
+    for (kind, join, so), value in getattr(panel, "_inputs", {}).items():  # noqa: SLF001
+        if getattr(kind, "name", str(kind)) == "DIGITAL" and value:
+            high.setdefault(str(so), []).append(join)
+    return web.json_response({k: sorted(v) for k, v in sorted(high.items())})
+
+
 async def api_action(request: web.Request) -> web.Response:
     house: House = request.app["house"]
     async with house.commands:
@@ -1075,6 +1086,7 @@ def make_app(house: House, token: str | None) -> web.Application:
     app["token"] = token
     app.router.add_get("/", index)
     app.router.add_get("/api/house", api_house)
+    app.router.add_get("/api/debug/joins", api_joins)
     app.router.add_post("/api/devices/{id}/set", api_set)  # antes que la ruta genérica de acciones
     app.router.add_post("/api/devices/{id}/{action}", api_action)
     app.router.add_post("/api/rooms/{room}/lights/{action}", api_room_lights)
