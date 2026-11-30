@@ -262,6 +262,8 @@ def load_config(path: Path) -> dict[str, Any]:
                 isinstance(panes.get(k), (int, float)) and 0 < panes[k] < 1 for k in panes
             ) or not set(panes) <= {"split", "top", "bottom"}:
                 raise ConfigError(f"'{dev_id}'.panes debe ser {{\"split\", \"top\", \"bottom\"}} con valores entre 0 y 1, en una cortina")
+        if "members_direct" in dev and (kind != "shade" or not dev.get("members")):
+            raise ConfigError(f"'{dev_id}'.members_direct solo va en un grupo de cortinas ('members')")
         # Estado del motor que da el programa (módulo de relés): en alto mientras sube, baja o está parado.
         for key in ("up_feedback", "down_feedback", "stop_feedback"):
             if key in dev:
@@ -659,8 +661,16 @@ class House:
         elif kind == "shade" and action in SHADE_ACTIONS:
             if action not in dev:
                 raise web.HTTPBadRequest(text=f"La cortina '{dev_id}' no tiene join '{action}'")
-            await self.panel.pulse(dev[action])
-            for target in (dev, *(self.devices[m] for m in dev.get("members", []))):
+            members = [self.devices[m] for m in dev.get("members", [])]
+            if members and dev.get("members_direct"):
+                # El botón del grupo en el programa corta el recorrido a los ~16 s con un Parar general, y las
+                # cortinas de 20 s quedan a medias. Cada una recibe su propia orden, que sí completa el recorrido.
+                for member in members:
+                    if action in member:
+                        await self.panel.pulse(member[action])
+            else:
+                await self.panel.pulse(dev[action])
+            for target in (dev, *members):
                 self._set_motion(target, None if action == "stop" else action)
         elif kind in MEDIA and action in ("toggle", "on", "off"):
             await self._power(dev, action)
