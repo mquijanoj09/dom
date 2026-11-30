@@ -279,7 +279,7 @@ svg { display: block; }
 .hero h1 { margin: 0; font: 700 var(--t-hero)/1.05 var(--font-display); letter-spacing: -.03em; }
 .hero .line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-top: var(--s4); }
 
-.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--s3); margin-top: var(--s6); }
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); grid-auto-rows: 1fr; gap: var(--s3); margin-top: var(--s6); }
 .stat {
   display: flex; flex-direction: column; gap: 2px; padding: var(--s4); border-radius: var(--r-md);
   background: var(--surface); box-shadow: var(--sh-1);
@@ -288,7 +288,10 @@ svg { display: block; }
 .stat .v { font: 650 26px/1.15 var(--font-display); letter-spacing: -.02em; }
 .stat .v small { font-size: var(--t-sm); font-weight: 600; color: var(--ink-3); margin-left: 2px; }
 .stat .n { font-size: var(--t-xs); font-weight: 600; color: var(--ink-2); }
-.stat.lit { background: linear-gradient(160deg, color-mix(in srgb, var(--lamp) 20%, var(--surface)), var(--surface) 70%); }
+/* Tono de su categoría cuando hay algo prendido: amarillo luces, morado sonido, azul cortinas abiertas. */
+.stat.lit { --tone: var(--lamp); background: linear-gradient(160deg, color-mix(in srgb, var(--tone) 20%, var(--surface)), var(--surface) 70%); }
+.stat.audio { --tone: var(--audio); }
+.stat.shade { --tone: var(--shade); }
 
 /* escenas */
 .scenes {

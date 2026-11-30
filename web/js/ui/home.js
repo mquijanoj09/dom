@@ -62,10 +62,10 @@ export function RoomTile(room, scope, { onOpen = null, note = null } = {}) {
   return tile;
 }
 
-function Stat(k, scope, compute) {
+function Stat(k, scope, compute, tone = "light") {
   const v = el("span", { class: "v num" });
   const sub = el("span", { class: "n" });
-  const node = el("div", { class: "stat" }, el("span", { class: "k" }, k), v, sub);
+  const node = el("div", { class: `stat ${tone}` }, el("span", { class: "k" }, k), v, sub);
   const update = () => {
     const { value, unit = "", lit = false, note = "" } = compute();
     v.replaceChildren(String(value), unit ? el("small", {}, unit) : "");
@@ -301,15 +301,15 @@ export function HomeOverview(scope) {
     }
     const note = [closed && `${closed} ${closed === 1 ? "cerrada" : "cerradas"}`, moving && `${moving} en movimiento`,
       unknown && `${unknown} sin posición`].filter(Boolean).join(" · ");
-    return { value: open, unit: ` de ${shades.length}`, note };
-  }));
+    return { value: open, unit: ` de ${shades.length}`, note, lit: open > 0 || moving > 0 };
+  }, "shade"));
   // Sonido: por cuarto (zonas de sonido), no por cada TV o decodificador.
   const inMedia = mediaDevicesOf(all);
   const zones = all.filter((d) => isSound(d) && !inMedia.has(d.id));
   if (zones.length) stats.append(Stat("Sonido activo", scope, () => {
     const s = summarize(zones, view);
-    return { value: s.audioOn, unit: ` de ${zones.length}` };
-  }));
+    return { value: s.audioOn, unit: ` de ${zones.length}`, lit: s.audioOn > 0 };
+  }, "audio"));
   for (const d of all.filter((x) => x.type === "sensor").slice(0, 2)) {
     stats.append(Stat(`${d.name} · ${d.room}`, scope, () => {
       const value = view(d).state.value;
@@ -348,6 +348,8 @@ export function HomeOverview(scope) {
   out.append(ActiveNow(rooms, scope));
 
   if (stats.childElementCount) {
+    // Todas del mismo tamaño: una columna por tarjeta (hasta 3) y la misma altura.
+    stats.style.gridTemplateColumns = `repeat(${Math.min(3, stats.childElementCount)}, minmax(0, 1fr))`;
     out.append(el("section", { class: "section", "aria-labelledby": "stats-h" },
       el("div", { class: "section-head" }, el("h2", { id: "stats-h" }, "Resumen")), stats));
   }
