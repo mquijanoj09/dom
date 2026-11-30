@@ -76,6 +76,8 @@ INT_FIELDS = (
 DEFAULT_TRAVEL_S = 20.0
 # Posición estimada de las cortinas: se guarda para no perderla cada vez que el puente se reinicia.
 SHADE_STATE_FILE = ROOT / "estado-cortinas.json"
+# Una parada que llega a menos de esto del final del recorrido cuenta como llegada al tope.
+SHADE_END_MARGIN_S = 2.0
 
 
 # --------------------------------------------------------------------------------------
@@ -926,7 +928,13 @@ class House:
     def _set_motion(self, dev: dict[str, Any], direction: str | None) -> None:
         """Recuerda la última orden de una cortina durante su recorrido, para mostrarla en todos los clientes."""
         if self._estimates(dev):
-            self._estimate[dev["id"]] = self._estimate_now(dev)  # congela donde iba
+            moving = self._motion.get(dev["id"])
+            if moving and direction is None and time.monotonic() - moving[2] >= dev["travel_s"] - SHADE_END_MARGIN_S:
+                # Parada al terminar el recorrido (el relé del programa dura lo mismo que el recorrido y su aviso
+                # de "parado" puede llegar un instante antes que el temporizador): cuenta como recorrido completo.
+                self._estimate[dev["id"]] = 100.0 if moving[0] == "up" else 0.0
+            else:
+                self._estimate[dev["id"]] = self._estimate_now(dev)  # congela donde iba
             self._save_estimates()
         old = self._motion.pop(dev["id"], None)
         if old:
