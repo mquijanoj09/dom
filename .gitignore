@@ -15,3 +15,4 @@ estado.log
 # Secretos
 .env
 .env.*
+estado-cortinas.json

@@ -183,7 +183,7 @@ export function shadeStateText(dev, st) {
     const verb = st.motion === "up" ? w.upping : w.downing;
     return pos ? `${verb} · ${pct}` : `${verb} · orden enviada`;
   }
-  if (!pos) return cap(dev, "positionEstimate") ? "Posición por estimar" : "Sin sensor de posición";
+  if (!pos) return cap(dev, "positionEstimate") ? "Posición desconocida · ábrela o ciérrala una vez" : "Sin sensor de posición";
   const tail = pos.estimated ? " (aprox.)" : "";
   if (pos.value >= 99) return w.open + tail;
   if (pos.value <= 1) return w.closed + tail;

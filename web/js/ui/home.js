@@ -108,27 +108,49 @@ function ActiveNow(rooms, scope) {
     audio: { cls: " audio-chip", turnOff: (d) => tvPower(d), word: "sonando", icon: "volume" },
     tv: { cls: " audio-chip", turnOff: (d) => tvPower(d), word: "sonando", icon: "volume" },
   };
-  function chip(r, d) {
+  // Al tocar para apagar: el botón dice "Apagando…" con un indicador mientras la casa confirma, y cuando
+  // se confirma muestra "Apagado" con un visto un momento antes de desaparecer. Así se sabe que funcionó.
+  const done = new Map(); // id -> { r, d } recién apagados, que se ven un momento más
+  let wasPending = new Set();
+  function chip(r, d, { finished = false } = {}) {
     const k = KIND[d.type];
     const writable = canWrite(d, "onOff");
-    const extra = d.type === "light" ? "" : sourceName(d, view(d).state);
+    const pending = !finished && isPending(d.id);
+    const extra = d.type === "light" ? "" : sourceName(d, view(d).confirmed);
     const label = `${r.name} · ${d.name}${extra ? ` · ${extra}` : ""}`;
-    return el(writable ? "button" : "span", {
-      class: `btn lit-chip${k.cls}`, type: writable ? "button" : null,
-      "aria-label": `${label}, ${k.word}.${writable ? " Toca para apagar" : ""}`,
-      onclick: writable ? () => k.turnOff(store.devices.get(d.id)) : null,
-      disabled: writable && !canAct(),
-      dataset: { pending: String(isPending(d.id)) },
-    }, k.icon ? icon(k.icon, "sm") : el("i", { class: "bulb-dot", "aria-hidden": "true" }), label, writable ? icon("power", "sm") : null);
+    const tail = finished ? el("span", { class: "chip-status" }, icon("check", "sm"), d.type === "light" ? "Apagada" : "Apagado")
+      : pending ? el("span", { class: "chip-status" }, el("span", { class: "spinner" }), "Apagando…")
+        : writable ? icon("power", "sm") : null;
+    return el(writable && !finished ? "button" : "span", {
+      class: `btn lit-chip${k.cls}`, type: writable && !finished ? "button" : null,
+      "aria-label": `${label}, ${finished ? "apagado" : pending ? "apagando" : k.word}.${writable && !finished && !pending ? " Toca para apagar" : ""}`,
+      onclick: writable && !finished ? () => k.turnOff(store.devices.get(d.id)) : null,
+      disabled: writable && !finished && (!canAct() || pending),
+      dataset: { pending: String(pending), done: String(finished) },
+    }, k.icon ? icon(k.icon, "sm") : el("i", { class: "bulb-dot", "aria-hidden": "true" }), label, tail);
   }
 
   const update = () => {
     // Estado confirmado: el elemento sigue (pendiente) hasta que la casa confirma que se apagó.
+    const pendingNow = new Set();
     const on = (match) => rooms.flatMap((r) => r.devices
-      .filter((d) => match(d) && canRead(d, "onOff") && view(d).confirmed.on)
-      .map((d) => chip(r, d)));
+      .filter((d) => match(d) && canRead(d, "onOff"))
+      .flatMap((d) => {
+        if (view(d).confirmed.on) {
+          if (isPending(d.id)) pendingNow.add(d.id);
+          done.delete(d.id);
+          return [chip(r, d)];
+        }
+        // Se acaba de confirmar apagado tras tocarlo aquí: se queda un momento con el visto.
+        if (wasPending.has(d.id) && !done.has(d.id)) {
+          done.set(d.id, true);
+          setTimeout(() => { done.delete(d.id); update(); }, 1400);
+        }
+        return done.has(d.id) ? [chip(r, d, { finished: true })] : [];
+      }));
     const l = on((d) => d.type === "light");
     const m = on(isSound);
+    wasPending = pendingNow;
     lights.set(l);
     sound.set(m);
     section.hidden = l.length + m.length === 0;

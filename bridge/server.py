@@ -74,6 +74,8 @@ INT_FIELDS = (
 
 # Si una cortina no dice cuánto tarda, se asume este recorrido para dejar de mostrarla en movimiento.
 DEFAULT_TRAVEL_S = 20.0
+# Posición estimada de las cortinas: se guarda para no perderla cada vez que el puente se reinicia.
+SHADE_STATE_FILE = ROOT / "estado-cortinas.json"
 
 
 # --------------------------------------------------------------------------------------
@@ -244,6 +246,12 @@ def load_config(path: Path) -> dict[str, Any]:
                 dev[key] = _as_int(dev[key], f"'{dev_id}'.{key}")
         if "travel_s" in dev:
             dev["travel_s"] = _as_float(dev["travel_s"], f"'{dev_id}'.travel_s")
+        # Estado del motor que da el programa (módulo de relés): en alto mientras sube, baja o está parado.
+        for key in ("up_feedback", "down_feedback", "stop_feedback"):
+            if key in dev:
+                if kind != "shade":
+                    raise ConfigError(f"'{dev_id}'.{key} solo va en una cortina")
+                dev[key] = _as_int(dev[key], f"'{dev_id}'.{key}")
         if "cct" in dev and dev.get("cct_min", 2700) >= dev.get("cct_max", 6500):
             raise ConfigError(f"'{dev_id}': 'cct_min' debe ser menor que 'cct_max'")
         for i, src in enumerate(dev.get("sources", [])):
@@ -341,6 +349,8 @@ class House:
         self._motion: dict[str, tuple[str, asyncio.TimerHandle, float, float | None]] = {}
         # Cortinas sin sensor con 'travel_s': posición estimada por tiempo, en %. None = aún no se sabe.
         self._estimate: dict[str, float | None] = {}
+        if not demo:
+            self._estimate.update(self._load_estimates())
 
         # (tipo de join, número) -> dispositivos que lo muestran
         self._index: dict[tuple[str, int], list[str]] = {}
@@ -377,6 +387,9 @@ class House:
             add("feedback", JoinType.DIGITAL)
         elif kind == "shade":
             add("position", JoinType.ANALOG)
+            add("up_feedback", JoinType.DIGITAL)
+            add("down_feedback", JoinType.DIGITAL)
+            add("stop_feedback", JoinType.DIGITAL)
         elif kind == "sensor":
             for k in SENSOR_KINDS:
                 add(k, JoinType(k[0]))
@@ -569,6 +582,19 @@ class House:
 
     def _on_join(self, update: JoinUpdate) -> None:
         for dev_id in self._index.get((update.type.value, update.join), []):
+            dev = self.devices[dev_id]
+            if dev["type"] == "shade" and update.type is JoinType.DIGITAL and update.value:
+                # El motor empezó a subir, a bajar o se paró (desde la app, la pared o Alexa): se sigue igual.
+                current = self._motion.get(dev_id, (None,))[0]
+                if update.join == dev.get("up_feedback") and current != "up":
+                    self._set_motion(dev, "up")
+                    continue
+                if update.join == dev.get("down_feedback") and current != "down":
+                    self._set_motion(dev, "down")
+                    continue
+                if update.join == dev.get("stop_feedback") and current is not None:
+                    self._set_motion(dev, None)
+                    continue
             self._push_state(dev_id)
 
     def _push_state(self, dev_id: str) -> None:
@@ -901,6 +927,7 @@ class House:
         """Recuerda la última orden de una cortina durante su recorrido, para mostrarla en todos los clientes."""
         if self._estimates(dev):
             self._estimate[dev["id"]] = self._estimate_now(dev)  # congela donde iba
+            self._save_estimates()
         old = self._motion.pop(dev["id"], None)
         if old:
             old[1].cancel()
@@ -917,7 +944,22 @@ class House:
             if self._estimates(self.devices[dev_id]):
                 # Un recorrido completo sin interrupciones deja la cortina en el tope.
                 self._estimate[dev_id] = 100.0 if moving[0] == "up" else 0.0
+                self._save_estimates()
             self._push_state(dev_id)
+
+    def _load_estimates(self) -> dict[str, float]:
+        try:
+            data = json.loads(SHADE_STATE_FILE.read_text())
+        except (OSError, ValueError):
+            return {}
+        return {k: float(v) for k, v in data.items() if k in self.devices and isinstance(v, (int, float))}
+
+    def _save_estimates(self) -> None:
+        if self.demo:
+            return
+        known = {k: round(v, 1) for k, v in self._estimate.items() if v is not None}
+        with contextlib.suppress(OSError):
+            SHADE_STATE_FILE.write_text(json.dumps(known))
 
     # --- WebSocket ----------------------------------------------------------------
 

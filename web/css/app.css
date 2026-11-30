@@ -716,6 +716,10 @@ svg { display: block; }
 .window[data-motion] .fabric { transition-duration: 260ms; transition-timing-function: linear; }
 .window[data-known="false"] .fabric { opacity: .8; }
 .window[data-known="false"] .sun { opacity: .3; }
+/* Posición desconocida y quieta: sin tela a medias, un "?" claro. En movimiento se ve la tela animándose. */
+.window .unknown { position: absolute; inset: 0; z-index: 3; display: none; place-items: center; font: 700 22px/1 var(--font-display); color: color-mix(in srgb, #fff 85%, transparent); text-shadow: 0 1px 4px rgba(0, 0, 0, .4); }
+.window[data-known="false"]:not([data-motion]) .unknown { display: grid; }
+.window[data-known="false"]:not([data-motion]) .fabric { opacity: 0; }
 .window .motion { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; color: #fff; opacity: 0; transition: opacity var(--d); }
 .window[data-motion] .motion { opacity: 1; }
 .window .motion .ico { width: 30px; height: 30px; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .4)); stroke-width: 2.2; }
@@ -870,7 +874,15 @@ svg { display: block; }
 .lit-chip .bulb-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--lamp); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lamp) 25%, transparent), 0 0 10px var(--lamp); }
 .lit-chip .ico { color: color-mix(in srgb, var(--lamp) 70%, var(--ink)); }
 .lit-chip:hover:not(:disabled) { background: color-mix(in srgb, var(--lamp) 30%, var(--surface)); }
-.lit-chip[data-pending="true"] { animation: pulse 1s var(--ease) infinite; }
+/* Apagando: brillo que respira y "Apagando…" con indicador; al confirmarse, visto y se desvanece. */
+.lit-chip[data-pending="true"] { animation: chip-wait 1.1s var(--ease) infinite; }
+.lit-chip[data-pending="true"] .bulb-dot { animation: pulse 1s var(--ease) infinite; }
+.btn.lit-chip[data-done="true"] { animation: chip-out 1.4s var(--ease) forwards; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-2); }
+.btn.lit-chip[data-done="true"] .bulb-dot { background: var(--line-2); box-shadow: none; }
+.lit-chip .chip-status { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-xs); font-weight: 650; color: var(--ink-2); }
+.lit-chip .chip-status .spinner { width: 12px; height: 12px; }
+@keyframes chip-wait { 50% { opacity: .55; transform: scale(.98); } }
+@keyframes chip-out { 0%, 65% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(.92); } }
 .audio-chip { background: color-mix(in srgb, var(--audio) 16%, var(--surface)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--audio) 45%, transparent), 0 6px 18px -10px color-mix(in srgb, var(--audio) 90%, transparent); }
 .audio-chip .ico { color: var(--audio); }
 .audio-chip:hover:not(:disabled) { background: color-mix(in srgb, var(--audio) 26%, var(--surface)); }

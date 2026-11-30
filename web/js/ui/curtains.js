@@ -24,7 +24,9 @@ export function CurtainPositionVisualizer(dev, { large = false } = {}) {
   const pct = large ? el("span", { class: "pct num", "aria-hidden": "true" }) : null;
   // El sol queda detrás de la tela: se descubre a medida que la cortina se abre.
   const sun = el("span", { class: "sun", "aria-hidden": "true" });
-  const node = el("div", { class: `window${large ? " lg" : ""}`, dataset: { style } }, sun, ...fabrics, motion, pct);
+  // Sin posición conocida no se dibuja una tela a medias (confundía): solo un signo de pregunta.
+  const unknown = el("span", { class: "unknown", "aria-hidden": "true" }, "?");
+  const node = el("div", { class: `window${large ? " lg" : ""}`, dataset: { style } }, sun, ...fabrics, motion, unknown, pct);
   return {
     el: node,
     paint({ open, known, motion: dir, label }) {
