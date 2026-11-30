@@ -284,14 +284,14 @@ export function HomeOverview(scope) {
   const sum0 = summarize(all, view);
   const stats = el("div", { class: "stat-row" });
   if (sum0.lights) {
-    stats.append(Stat("Luces encendidas", scope, () => {
+    stats.append(Stat(["Luces", el("br"), "encendidas"], scope, () => {
       const s = summarize(all, view);
       return { value: s.lightsKnown ? s.lightsOn : "—", unit: s.lightsKnown ? ` de ${s.lightsKnown}` : "", lit: s.lightsOn > 0 };
     }));
   }
   // Cortinas: cuántas abiertas y cuántas cerradas (y las que se mueven o aún no tienen posición).
   const shades = all.filter((d) => d.type === "shade" && d.scope !== "house");
-  if (shades.length) stats.append(Stat("Cortinas abiertas", scope, () => {
+  if (shades.length) stats.append(Stat(["Cortinas", el("br"), "abiertas"], scope, () => {
     let open = 0, closed = 0, moving = 0, unknown = 0;
     for (const d of shades) {
       const st = view(d).state;
@@ -308,7 +308,7 @@ export function HomeOverview(scope) {
   // Sonido: por cuarto (zonas de sonido), no por cada TV o decodificador.
   const inMedia = mediaDevicesOf(all);
   const zones = all.filter((d) => isSound(d) && !inMedia.has(d.id));
-  if (zones.length) stats.append(Stat("Sonido activo", scope, () => {
+  if (zones.length) stats.append(Stat(["Sonido", el("br"), "activo"], scope, () => {
     const s = summarize(zones, view);
     return { value: s.audioOn, unit: ` de ${zones.length}`, lit: s.audioOn > 0 };
   }, "audio"));
