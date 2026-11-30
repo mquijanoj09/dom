@@ -507,6 +507,23 @@ svg { display: block; }
 .viz-node[data-on="true"] .viz-tv-beam { opacity: 1; }
 .viz-tv-beam-0 { stop-color: var(--audio); stop-opacity: .32; }
 .viz-tv-beam-1 { stop-color: var(--audio); stop-opacity: 0; }
+/* TV prendida: la pantalla cambia de color despacio y la luz que proyecta parpadea suave, como una imagen en movimiento. */
+.viz-node[data-on="true"] .viz-tv-screen { animation: tv-screen 6s ease-in-out infinite; }
+.viz-node[data-on="true"] .viz-tv-beam { animation: tv-flicker 2.6s ease-in-out infinite; }
+@keyframes tv-screen {
+  0%, 100% { fill: var(--audio); }
+  30% { fill: #6FA8FF; }
+  60% { fill: #FFB36B; }
+  80% { fill: #7FD6C2; }
+}
+@keyframes tv-flicker {
+  0%, 100% { opacity: 1; }
+  18% { opacity: .55; }
+  35% { opacity: .9; }
+  52% { opacity: .65; }
+  70% { opacity: 1; }
+  86% { opacity: .75; }
+}
 .viz.is-plan .viz-bulb { stroke-width: 3; }
 @media (prefers-color-scheme: dark) {
   .viz-sky-0 { stop-color: #1C2A3E; } .viz-sky-1 { stop-color: #3A3646; }

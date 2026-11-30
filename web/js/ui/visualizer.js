@@ -10,7 +10,7 @@
 import { el, svg, icon } from "./dom.js";
 import { store, viewOf, canAct, targetOf } from "../store.js";
 import { tvStateText } from "../model.js";
-import { canRead, canWrite, lightRgb, lightLevel, lightStateText, shadeStateText, shadeVisual, shadeAtLimit, audioStateText, formatReading } from "../model.js";
+import { cap, canRead, canWrite, lightRgb, lightLevel, lightStateText, shadeStateText, shadeVisual, shadeAtLimit, audioStateText, formatReading } from "../model.js";
 import { toggleLight } from "../commands.js";
 
 const live = (dev) => store.devices.get(dev.id) || dev;
@@ -226,7 +226,7 @@ function ceilingSpeakers(dev, points, mode, scope) {
  * un abanico de luz hacia el cuarto. Tocarla abre el panel de sonido, donde están la TV y sus equipos.
  * 'plan': centro de la pantalla en metros; 'w': ancho en metros (1.2 si no se dice).
  */
-function tvNode(dev, S, scope) {
+function tvNode(dev, S, scope, zone = null) {
   const { x: mx, y: my, w: mw = 1.2, wall = "top" } = dev.plan;
   const vertical = wall === "left" || wall === "right";
   const len = mw * S;
@@ -264,12 +264,17 @@ function tvNode(dev, S, scope) {
   const update = () => {
     const d = live(dev);
     const v = viewOf(d);
-    g.dataset.on = String(canRead(d, "onOff") && Boolean(v.state.on));
+    // La TV no informa si está prendida; se toma de la zona de medios del cuarto: prendida si suena un medio
+    // de video (cualquiera menos la radio).
+    const z = zone ? viewOf(live(zone)).state : null;
+    const viaZone = z?.source ? !/radio|fm|am\b/i.test(z.source) : false;
+    g.dataset.on = String((canRead(d, "onOff") && Boolean(v.state.on)) || viaZone);
     const text = describe(d);
     title.textContent = text;
     g.setAttribute("aria-label", act ? `${text}. Abre el panel de sonido y TV` : text);
   };
   scope.watch(dev.id, update);
+  if (zone) scope.watch(zone.id, update);
   scope.watch("link", update);
   update();
   return { g, box: { x0: r.x - pad, y0: r.y - pad, x1: r.x + r.width + pad, y1: r.y + r.height + pad } };
@@ -388,7 +393,10 @@ function floorPlan(room, scope) {
     // Un equipo que se ve en la pantalla de otra TV del cuarto (DirecTV, Blu-ray...) queda ubicado con ella.
     if (d.type === "tv" && d.screen && room.devices.some((t) => t.id === d.screen && t.plan)) continue;
     if (d.type === "tv" && d.plan && !d.speakers?.length) {
-      const { g, box: b } = tvNode(d, S, scope);
+      // La zona de medios que usa esta TV (o la de su decodificador) dice si está prendida.
+      const uses = (z) => (cap(z, "sourceSelection")?.options || []).some((o) => o.device === d.id || room.devices.some((x) => x.id === o.device && x.screen === d.id));
+      const zone = room.devices.find((z) => z.type === "audio" && uses(z)) || null;
+      const { g, box: b } = tvNode(d, S, scope, zone);
       front.append(g);
       groups.push([d, "tv", [b]]);
       continue;
