@@ -258,6 +258,12 @@ def load_config(path: Path) -> dict[str, Any]:
                 raise ConfigError(f"'{dev_id}'.sources[{i}].remote debe ser true/false o el id de un equipo")
             # 'controls': botones propios del medio (entradas HDMI/RCA de la placa, FM/AM y presintonías de la radio).
             _check_buttons(src.setdefault("controls", []), f"'{dev_id}'.sources[{i}].controls")
+        # 'media_off': botones que apagan los medios del cuarto (el "Apagado" del menú y los apagados de sonido,
+        # TV y decodificador), en orden. Es el botón Apagar del panel de medios.
+        if "media_off" in dev:
+            if kind not in MEDIA or not isinstance(dev["media_off"], list) or not dev["media_off"]:
+                raise ConfigError(f"'{dev_id}'.media_off debe ser una lista de joins en un equipo de sonido")
+            dev["media_off"] = [_as_ref(r, f"'{dev_id}'.media_off[{i}]") for i, r in enumerate(dev["media_off"])]
         # 'modes': modos de sonido del receptor (Stereo, Pro Logic...). Solo se pulsan.
         if "modes" in dev:
             if kind not in MEDIA:
@@ -438,6 +444,8 @@ class House:
                                     if s.get("controls") else {})}
                                 for s in dev["sources"]],
                 }
+            if dev.get("media_off"):
+                caps["mediaOff"] = {"write": True}
             if dev.get("modes"):
                 caps["soundModes"] = {"write": True, "options": [{"id": m["id"], "name": m["name"]} for m in dev["modes"]]}
             playback = [a for a in ("play", "pause", "previous", "next") if a in dev]
@@ -611,6 +619,12 @@ class House:
             if ctl is None:
                 raise web.HTTPBadRequest(text=f"'{dev_id}' no tiene el botón '{ctl_id}' en la fuente '{src_id}'")
             await self._pulse_ref(ctl["press"])
+        elif kind in MEDIA and action == "media_off":
+            if not dev.get("media_off"):
+                raise web.HTTPBadRequest(text=f"'{dev_id}' no tiene 'media_off'")
+            for ref in dev["media_off"]:
+                await self._pulse_ref(ref)
+                await asyncio.sleep(0.15)  # una orden tras otra, como al tocarlas en el panel
         elif kind in MEDIA and action.startswith("mode:"):
             mode = next((m for m in dev.get("modes", []) if m["id"] == action[5:]), None)
             if mode is None:

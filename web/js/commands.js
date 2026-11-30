@@ -184,6 +184,8 @@ export const tvChannel = (dev, up) => fire(dev, up ? "channel_up" : "channel_dow
 export const playback = (dev, action) => fire(dev, action);
 /** Botón propio de un medio (entrada HDMI/RCA de la placa, FM/AM de la radio...). */
 export const mediaControl = (dev, sourceId, controlId) => fire(dev, `control:${sourceId}:${controlId}`);
+/** Apagar los medios del cuarto (TV, decodificador y sonido), como el "Apagado" del panel antiguo. */
+export const mediaOff = (dev) => fire(dev, "media_off");
 /** Modo de sonido del receptor (Stereo, Pro Logic...). */
 export const soundMode = (dev, modeId, name) => fire(dev, `mode:${modeId}`, `Modo «${name}» enviado.`);
 

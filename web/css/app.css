@@ -961,17 +961,11 @@ svg { display: block; }
 }
 .media-tab:active:not(:disabled) { transform: scale(.96); }
 .media-tab:disabled { opacity: .45; }
-.media-tab[aria-selected="true"] { background: var(--audio); color: #fff; box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--audio) 90%, transparent); }
-/* punto: el medio que suena según la casa (puede no ser el que se está mirando) */
-.media-tab[data-active="true"]::after {
-  content: ""; position: absolute; top: 8px; right: 8px; width: 7px; height: 7px; border-radius: 50%;
-  background: var(--ok); box-shadow: 0 0 0 2px var(--surface);
-}
+/* A la vista pero apagado: solo un borde. Morado únicamente el medio prendido (el que suena según la casa). */
+.media-tab[aria-selected="true"] { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-2); }
+.media-tab[data-active="true"] { background: var(--audio); color: #fff; box-shadow: none; }
+.media-panel .media-off { flex: none; }
 .media-stage { display: grid; gap: var(--s4); animation: fade-in var(--d) var(--ease) both; }
-.media-power { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
-.media-power .note { font-weight: 650; color: var(--ink-2); }
-.media-power .power-row { display: flex; gap: var(--s2); }
-.media-power .power-row .btn { flex: none; }
 .remote-views { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 3px; border-radius: var(--r-pill); background: var(--sunk); box-shadow: inset 0 0 0 1px var(--line); }
 .remote-views button { min-height: 40px; border: 0; border-radius: var(--r-pill); background: none; font-size: var(--t-sm); font-weight: 650; color: var(--ink-2); transition: background-color var(--d), color var(--d); }
 .remote-views button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--sh-1); }

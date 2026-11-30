@@ -10,9 +10,9 @@
 
 import { el, icon } from "./dom.js";
 import { store, viewOf, canAct } from "../store.js";
-import { cap, canRead, audioStateText } from "../model.js";
-import { selectSource, mediaControl, soundMode, toggleMute, stepVolume } from "../commands.js";
-import { PowerButtons, RemoteKeys } from "./tv.js";
+import { cap, canRead } from "../model.js";
+import { selectSource, mediaControl, soundMode, toggleMute, stepVolume, mediaOff } from "../commands.js";
+import { RemoteKeys } from "./tv.js";
 
 const live = (dev) => store.devices.get(dev.id) || dev;
 
@@ -41,9 +41,8 @@ function Stage(dev, option, scope) {
   if (option.device) {
     const tv = store.devices.get(option.device);
     if (tv) {
-      const power = PowerButtons(tv);
+      // Sin botones de encender: tocar la pestaña ya prende el equipo, y Apagar (arriba) apaga todo.
       const remote = RemoteKeys(tv);
-      if (power.el) parts.push(el("div", { class: "media-power" }, el("span", { class: "note" }, tv.name), power.el));
       if (remote) {
         // Como el panel antiguo: Navegar, Reproducir y Teclado, cada uno por separado (el control entero es muy largo).
         const views = [["nav", "Navegar"], ["play", "Reproducir"], ["keys", "Teclado"]]
@@ -61,11 +60,7 @@ function Stage(dev, option, scope) {
         }
         parts.push(remote.el);
       }
-      const update = () => {
-        const v = viewOf(live(tv));
-        power.update(v);
-        remote?.update(v);
-      };
+      const update = () => remote?.update(viewOf(live(tv)));
       scope.watch(tv.id, update);
       updates.push(update);
     }
@@ -161,13 +156,17 @@ export function MediaPanel(dev, scope) {
     stage.update();
   }
 
+  // Apagar: lo único que hace falta, porque cada medio se prende al tocar su pestaña.
+  const off = cap(dev, "mediaOff")
+    ? el("button", { type: "button", class: "btn sm media-off", onclick: () => mediaOff(live(dev)) }, icon("power", "sm"), "Apagar")
+    : null;
   const volume = VolumeBar(dev);
   const modes = Modes(dev);
   const panel = el("article", { class: "card sound-panel media-panel", "aria-label": `Sonido y TV · ${dev.name}` },
     el("div", { class: "card-head" },
       el("span", { class: "bulb sound-glyph", "aria-hidden": "true" }, icon("speaker")),
       el("div", { class: "text" }, el("span", { class: "name" }, "Sonido y TV"), state),
-      dev.verified === false ? el("span", { class: "chip warn", title: "Estos joins todavía no se han probado en la casa" }, icon("alert"), "Sin probar") : null),
+      off),
     tabRow,
     stageBox,
     modes?.el,
@@ -178,9 +177,10 @@ export function MediaPanel(dev, scope) {
     tabs.forEach((b, i) => {
       const o = options[i];
       b.setAttribute("aria-selected", String(o.id === shown));
-      b.dataset.active = String(o.id === st.source); // el que suena según la casa
+      b.dataset.active = String(o.id === st.source); // prendido: el que suena según la casa (morado)
       b.disabled = !canAct() || !o.write;
     });
+    if (off) off.disabled = !canAct() || !st.source;
   }
 
   const update = () => {
@@ -195,9 +195,9 @@ export function MediaPanel(dev, scope) {
         renderStage();
       }
     }
-    panel.dataset.on = String(Boolean(st.on));
+    panel.dataset.on = String(Boolean(st.source)); // prendido = hay un medio activo
     const active = options.find((o) => o.id === st.source);
-    state.replaceChildren(v.pending ? el("span", { class: "spinner" }) : "", active ? `Suena: ${active.name}` : audioStateText(d, v));
+    state.replaceChildren(v.pending ? el("span", { class: "spinner" }) : "", active ? `Suena: ${active.name}` : "Apagado");
     paintTabs();
     stage?.update();
     volume?.update(v);
