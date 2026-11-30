@@ -263,7 +263,7 @@ svg { display: block; }
 /* Ventana de conexión: centrada, con fondo opaco que tapa y bloquea toda la app. */
 .gate {
   position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: var(--s6);
-  background: rgba(8, 8, 8, .66); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  background: rgba(8, 8, 8, .7);
   animation: fade-in var(--d) var(--ease) both;
 }
 .gate[hidden] { display: none; }
@@ -847,7 +847,8 @@ svg { display: block; }
 }
 .sheet[open] { display: flex; animation: sheet-in var(--d-slow) var(--ease) both; }
 .sheet.closing { animation: sheet-out var(--d) var(--ease) both; }
-.sheet::backdrop { background: var(--scrim); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: fade-in var(--d) var(--ease) both; }
+/* Solo oscurece, sin desenfoque: el desenfoque de la pantalla de atrás confundía. */
+.sheet::backdrop { background: var(--scrim); animation: fade-in var(--d) var(--ease) both; }
 .sheet.closing::backdrop { animation: fade-out var(--d) var(--ease) both; }
 @keyframes sheet-in { from { transform: translateY(100%); } }
 @keyframes sheet-out { to { transform: translateY(100%); } }
