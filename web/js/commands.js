@@ -4,7 +4,7 @@
 // - los deslizadores mandan como mucho una orden en vuelo y una cada INTERVAL_MS.
 
 import { api } from "./api.js";
-import { canAct, isPending, beginPending, dropPending, setTarget, clearTarget, store } from "./store.js";
+import { canAct, isPending, beginPending, dropPending, setTarget, clearTarget, store, emit } from "./store.js";
 import { canRead, canWrite, shadeWords } from "./model.js";
 import { toast } from "./ui/dom.js";
 
@@ -165,7 +165,12 @@ export function toggleAudioPower(dev) {
 }
 
 export function toggleMute(dev) {
-  if (!canRead(dev, "mute")) return fire(dev, "toggle_mute", `Orden de silencio enviada a «${dev.name}».`);
+  if (!canRead(dev, "mute")) {
+    // La casa no dice si quedó silenciado: basta con cambiar el icono, sin aviso emergente.
+    store.guessedMute.set(dev.id, !store.guessedMute.get(dev.id));
+    emit(dev.id);
+    return fire(dev, "toggle_mute");
+  }
   return toggleWithState(dev, { action: "toggle_mute", key: "muted", label: (m) => (m ? "Silenciando…" : "Activando sonido…") });
 }
 

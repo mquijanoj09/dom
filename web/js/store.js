@@ -7,6 +7,7 @@ export const store = {
   bridgeUp: false,      // hay WebSocket abierto con el puente
   pending: new Map(),   // id -> { optimistic, expect, label, timer }
   targets: new Map(),   // "id:clave" -> valor que el usuario está fijando y aún no se confirma
+  guessedMute: new Map(), // id -> silencio supuesto, en zonas que no informan si están silenciadas
 };
 
 const watchers = new Map(); // clave -> Set(fn). Claves: id de dispositivo, "*", "link", "snapshot"
@@ -131,11 +132,14 @@ export function clearTarget(id, key) {
 
 export const targetOf = (id, key) => store.targets.get(`${id}:${key}`)?.value;
 
+const withGuess = (dev, st) => (store.guessedMute.has(dev.id) && !("muted" in st) ? { ...st, muted: store.guessedMute.get(dev.id) } : st);
+
 /** Lo que se dibuja: el estado confirmado, más lo esperado si hay una orden en curso. */
 export function viewOf(dev) {
   const p = store.pending.get(dev.id);
   return {
-    state: p ? { ...dev.state, ...p.optimistic } : dev.state,
+    // Sin estado de silencio en la casa, se muestra el que se supone por los toques en este dispositivo.
+    state: withGuess(dev, p ? { ...dev.state, ...p.optimistic } : dev.state),
     confirmed: dev.state,
     pending: Boolean(p),
     pendingLabel: p?.label || "",
