@@ -12,6 +12,7 @@ import { store, viewOf, canAct, targetOf } from "../store.js";
 import { tvStateText } from "../model.js";
 import { cap, canRead, canWrite, lightRgb, lightLevel, lightStateText, shadeStateText, shadeVisual, shadeAtLimit, audioStateText, formatReading } from "../model.js";
 import { toggleLight } from "../commands.js";
+import { isLight } from "../theme.js";
 
 const live = (dev) => store.devices.get(dev.id) || dev;
 let uid = 0;
@@ -93,7 +94,7 @@ function lampNode(dev, defs, { x, y, glowR, pendant, cord = 0 }, scope) {
     const lvl = lightLevel(d, v.state);
     tint(lightRgb(d, v.state));
     // La luz blanca se funde con el suelo claro: en modo claro su resplandor va a tope para que se note.
-    const strong = d.tone === "white" && window.matchMedia?.("(prefers-color-scheme: light)").matches;
+    const strong = d.tone === "white" && isLight();
     glow.style.opacity = String(Math.min(1, lvl * (strong ? 1.25 : 0.85)));
     if (pool) pool.style.opacity = String(lvl * 0.8);
     g.dataset.on = String(Boolean(v.state.on));

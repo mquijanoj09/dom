@@ -159,14 +159,14 @@ Sin dependencias ni paso de compilación: módulos de JavaScript nativos.
 - **Cuarto:** acciones rápidas (encender/apagar todas), representación 2D en la que tocar una lámpara la enciende o apaga, y controles agrupados por categoría (solo las categorías que el cuarto tiene).
 - **Controles avanzados** (brillo preciso, temperatura de color, apertura de cortina, fuentes de audio) en una hoja inferior en el teléfono y en un panel lateral en escritorio.
 - **Confiabilidad:** una orden se muestra como pendiente hasta que la casa confirma el estado; si el puente la rechaza o la casa no la confirma en unos segundos, se descarta y se avisa. Los deslizadores muestran al instante lo que fijas, marcan aparte el valor confirmado y mandan como mucho una orden cada 200 ms.
-- **Modo 2D/3D:** el selector está en la barra lateral (escritorio) y en el dock inferior (teléfono y tableta). 3D muestra "Próximamente"; no hay nada de 3D implementado. Cada modo tiene su renderizador en `VIEWS` (`web/js/main.js`), así un visor 3D futuro se conecta sin rehacer la navegación.
+- **Tema claro/oscuro:** el selector está en la barra lateral (escritorio) y en la barra superior (teléfono y tableta). Sin elección sigue al sistema; al elegir uno se guarda en el dispositivo y se aplica con `<html data-theme>` (`web/js/theme.js`). Las reglas de cada tema del CSS existen dos veces: dentro de `@media (prefers-color-scheme)` y con `:root[data-theme=...]`.
 - Tema claro y oscuro automáticos, movimiento reducido respetado, navegación por teclado y etiquetas de accesibilidad.
 
 ## Qué está probado y qué no
 
 Probado:
 - El puente completo contra el procesador falso de la librería: estado inicial, órdenes, WebSocket, token, solo lectura, luces de solo estado, capacidades, valores absolutos, validación, acciones por cuarto, movimiento de cortinas y que los analógicos no se repitan al reconectar (`python tests/smoke.py`).
-- La interfaz en Chrome sin cabeza con clics, teclado y arrastres reales: confirmación de órdenes, límite de órdenes al arrastrar, cortinas, audio, categorías, selector 2D/3D, modo solo lectura, y `house.real.json` sobre el procesador simulado para comprobar que no aparecen controles que el hardware no tiene (`pip install playwright` y `python tests/ui_check.py`; usa el Chrome instalado).
+- La interfaz en Chrome sin cabeza con clics, teclado y arrastres reales: confirmación de órdenes, límite de órdenes al arrastrar, cortinas, audio, categorías, selector de tema, modo solo lectura, y `house.real.json` sobre el procesador simulado para comprobar que no aparecen controles que el hardware no tiene (`pip install playwright` y `python tests/ui_check.py`; usa el Chrome instalado).
 - Capturas en teléfono (390 px), tableta (834 px) y escritorio (1440 px), en tema claro y oscuro.
 
 - El puente se conectó a la MC3 real en solo lectura por el IP ID `0x03`, recibió señales y respondió a `GET /api/house`.
@@ -186,7 +186,7 @@ web/js/api.js          comunicación con el puente (HTTP y WebSocket)
 web/js/store.js        estado de la app y órdenes pendientes de confirmar
 web/js/model.js        lógica de dispositivos: capacidades, cuartos, textos y colores
 web/js/commands.js     órdenes con confirmación y envío controlado de deslizadores
-web/js/main.js         arranque y navegación (#/, #/room/<id>, #/3d)
+web/js/main.js         arranque y navegación (#/, #/room/<id>, #/all/<categoría>)
 web/js/ui/             componentes: home, room, visualizer (2D), lights, curtains, audio, slider, sheet, shell
 web/sw.js              service worker: abre la interfaz al instante
 house.json             casa de ejemplo para la demo (joins inventados)

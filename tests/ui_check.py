@@ -6,7 +6,7 @@
 Levanta el puente en modo demo y revisa con clics, teclado y arrastres:
 - que una orden se muestre como pendiente y luego como confirmada por la casa,
 - que arrastrar un deslizador no inunde la casa de órdenes,
-- cortinas, audio, el selector 2D/3D y la ausencia de errores en la consola,
+- cortinas, audio, el selector de tema claro/oscuro y la ausencia de errores en la consola,
 - que con la configuración real (house.real.json, sobre el procesador simulado) no aparezcan
   controles que el hardware no tiene.
 """
@@ -190,10 +190,11 @@ async def check_demo(browser, base: str) -> None:
     await expect(page.locator("#dev-sala-cortina")).to_be_visible()
     await page.goto(base + "/#/room/alcoba")
 
-    # Modo 3D: solo "próximamente", y se vuelve al 2D donde estaba.
-    await page.locator(".sidebar .mode").get_by_role("button", name="3D").click()
-    await expect(page.locator(".soon")).to_be_visible()
-    await page.get_by_role("button", name="Volver al modo 2D").click()
+    # Tema: el selector fuerza oscuro y claro, y la elección queda guardada.
+    await page.locator(".sidebar .mode").get_by_role("button", name="Modo oscuro").click()
+    await expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+    await page.locator(".sidebar .mode").get_by_role("button", name="Modo claro").click()
+    await expect(page.locator("html")).to_have_attribute("data-theme", "light")
     await expect(page).to_have_url(f"{base}/#/room/alcoba")
 
     assert not errors, errors

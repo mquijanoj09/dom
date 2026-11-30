@@ -1,51 +1,41 @@
 // Arranque: conexión en vivo, enrutador por hash y montaje de la vista.
 //
-// Rutas:  #/            inicio (2D)
-//         #/room/<id>   un cuarto (2D)
-//         #/3d          modo 3D (por ahora, "próximamente")
-// Cada modo tiene su propio renderizador en VIEWS; el 3D podrá reemplazar el suyo sin tocar la navegación.
+// Rutas:  #/                  inicio
+//         #/room/<id>         un cuarto
+//         #/all/<categoría>   todas las luces, todo el sonido o todas las cortinas de la casa
 
 import { connectLive, token } from "./api.js";
 import { store, Scope, setSnapshot, setDeviceState, setLink, setBridgeUp } from "./store.js";
 import { roomsOf } from "./model.js";
 import { el, reducedMotion } from "./ui/dom.js";
-import { navigate, onRouteChange } from "./nav.js";
+import { onRouteChange } from "./nav.js";
 import { initSheet, closeSheet } from "./ui/sheet.js";
 import { HomeOverview } from "./ui/home.js";
 import { RoomDetail, forgetRoomFilters } from "./ui/room.js";
 import { AllDevices, ALL_KINDS } from "./ui/all.js";
-import { Sidebar, Topbar, Banners, ComingSoon3D } from "./ui/shell.js";
+import { Sidebar, Topbar, Banners } from "./ui/shell.js";
+import { applyTheme } from "./theme.js";
+
+applyTheme(); // marcas de color de la barra de estado según el tema
 
 const $ = (id) => document.getElementById(id);
 let scope = new Scope();
-let last2d = "#/";
 let rendered = null;
 let banners = null;
 
 function parseRoute() {
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
-  if (parts[0] === "3d") return { mode: "3d", room: null };
-  if (parts[0] === "room" && parts[1]) return { mode: "2d", room: decodeURIComponent(parts[1]) };
+  if (parts[0] === "room" && parts[1]) return { room: decodeURIComponent(parts[1]) };
   // Toda la casa por categoría: #/all/luces, #/all/sonido, #/all/cortinas.
-  if (parts[0] === "all" && parts[1]) return { mode: "2d", room: null, all: parts[1] };
-  return { mode: "2d", room: null };
+  if (parts[0] === "all" && parts[1]) return { room: null, all: parts[1] };
+  return { room: null };
 }
 
-const nav = {
-  mode(m) {
-    navigate(m === "3d" ? "#/3d" : last2d);
-  },
-};
-
-const VIEWS = {
-  "2d": (route, s) => (route.room ? RoomDetail(route.room, s) : route.all ? AllDevices(route.all, s) : HomeOverview(s)),
-  "3d": () => ComingSoon3D(nav),
-};
+const view = (route, s) => (route.room ? RoomDetail(route.room, s) : route.all ? AllDevices(route.all, s) : HomeOverview(s));
 
 function render({ animate = true } = {}) {
   if (!store.house) return;
   const route = parseRoute();
-  if (route.mode === "2d") last2d = location.hash || "#/";
   const key = location.hash;
   const sameRoute = key === rendered;
   const scrollY = window.scrollY;
@@ -53,14 +43,14 @@ function render({ animate = true } = {}) {
   if (!sameRoute) forgetRoomFilters(); // al entrar a un cuarto se empieza siempre en "Todo"
   scope.dispose();
   scope = new Scope();
-  $("sidebar").replaceChildren(...Sidebar(route, nav, scope));
-  $("topbar").replaceChildren(...Topbar(route, nav));
+  $("sidebar").replaceChildren(...Sidebar(route, scope));
+  $("topbar").replaceChildren(...Topbar(route, scope));
   if (!banners) {
     banners = Banners();
     $("banners").replaceChildren(banners.el);
   }
   banners.setRoute(route);
-  const content = VIEWS[route.mode](route, scope);
+  const content = view(route, scope);
   // Cada vista puede dejar sus controles en el dock inferior; si no trae ninguno, el dock no se muestra.
   const dock = $("dock");
   const wasHidden = dock.hidden;
@@ -80,7 +70,7 @@ function render({ animate = true } = {}) {
 
   const room = route.room && roomsOf(store.house).find((r) => r.id === route.room);
   const page = route.all && ALL_KINDS[route.all]?.title;
-  document.title = route.mode === "3d" ? `3D · ${store.house.name}` : room ? `${room.name} · ${store.house.name}` : page ? `${page} · ${store.house.name}` : store.house.name;
+  document.title = room ? `${room.name} · ${store.house.name}` : page ? `${page} · ${store.house.name}` : store.house.name;
 
   if (sameRoute) {
     window.scrollTo(0, scrollY); // un snapshot nuevo (reconexión) no debe mover la pantalla

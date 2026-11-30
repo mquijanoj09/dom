@@ -1,8 +1,8 @@
 // Estructura de navegación: barra lateral (escritorio), barra superior (móvil y tableta) con el
-// selector de modo 2D/3D, avisos de conexión y la vista de 3D "próximamente".
+// selector de tema claro/oscuro y los avisos de conexión.
 // El dock inferior no se arma aquí: lo llena cada vista con sus propios controles (p. ej. los filtros del cuarto).
 
-import { el, svg, icon, activityRing } from "./dom.js";
+import { el, icon, activityRing } from "./dom.js";
 import { store, watch, viewOf, linkReady } from "../store.js";
 import { roomsOf, roomGroups, roomIcon, canRead, summarize, roomStatusText, activeKinds } from "../model.js";
 import { token } from "../api.js";
@@ -10,26 +10,34 @@ import { StatusIndicator } from "./misc.js";
 import { openSheet } from "./sheet.js";
 import { ALL_KINDS } from "./all.js";
 import { goBack } from "../nav.js";
+import { currentTheme, setTheme } from "../theme.js";
 
 const view = (d) => viewOf(store.devices.get(d.id) || d);
 const litCount = (room) => room.devices.filter((d) => d.type === "light" && canRead(d, "onOff") && view(d).state.on).length;
 
-/** Selector 2D / 3D. El modo 3D todavía no existe: abre la vista "próximamente". */
-export function ModeSwitcher(route, nav) {
-  const mode = route.mode;
-  const b2 = el("button", { type: "button", "aria-pressed": String(mode === "2d"), onclick: () => nav.mode("2d") }, "2D");
-  const b3 = el("button", { type: "button", "aria-pressed": String(mode === "3d"), onclick: () => nav.mode("3d") }, "3D");
-  return el("div", { class: "mode", role: "group", "aria-label": "Modo de vista", dataset: { mode } },
-    el("span", { class: "thumb", "aria-hidden": "true" }), b2, b3);
+/** Selector de tema: claro u oscuro. Se queda guardado en este dispositivo. */
+export function ThemeSwitcher(scope) {
+  const light = el("button", { type: "button", "aria-label": "Modo claro", title: "Modo claro", onclick: () => setTheme("light") }, icon("sun", "sm"));
+  const dark = el("button", { type: "button", "aria-label": "Modo oscuro", title: "Modo oscuro", onclick: () => setTheme("dark") }, icon("moon", "sm"));
+  const node = el("div", { class: "mode", role: "group", "aria-label": "Tema de la app" }, el("span", { class: "thumb", "aria-hidden": "true" }), light, dark);
+  const update = () => {
+    const t = currentTheme();
+    node.dataset.mode = t;
+    light.setAttribute("aria-pressed", String(t === "light"));
+    dark.setAttribute("aria-pressed", String(t === "dark"));
+  };
+  scope.watch("link", update);
+  update();
+  return node;
 }
 
-export function Sidebar(route, nav, scope) {
+export function Sidebar(route, scope) {
   const house = store.house;
   const rooms = roomsOf(house);
   const { main, others } = roomGroups(house);
   const link = (r) => {
     const s = el("span", { class: "s num" });
-    const a = el("a", { href: `#/room/${r.id}`, "aria-current": route.mode === "2d" && route.room === r.id ? "page" : null },
+    const a = el("a", { href: `#/room/${r.id}`, "aria-current": route.room === r.id ? "page" : null },
       icon(roomIcon(r), "sm"), el("span", { class: "t" }, r.name), s);
     const update = () => {
       const n = litCount(r);
@@ -49,27 +57,26 @@ export function Sidebar(route, nav, scope) {
       el("h1", {}, house.name),
       el("div", { class: "line" }, StatusIndicator(scope), house.demo ? el("span", { class: "badge-demo" }, "DEMO") : null)),
     el("nav", { "aria-label": "Secciones" },
-      el("a", { href: "#/", "aria-current": route.mode === "2d" && !route.room && !route.all ? "page" : null }, icon("home", "sm"), el("span", { class: "t" }, "Inicio")),
+      el("a", { href: "#/", "aria-current": !route.room && !route.all ? "page" : null }, icon("home", "sm"), el("span", { class: "t" }, "Inicio")),
       rooms.length ? el("p", { class: "eyebrow label" }, "Zonas") : null,
       ...main.map(link),
       others.length ? el("p", { class: "eyebrow label" }, "Otros") : null,
       ...others.map(link)),
-    el("div", { class: "bottom" }, ModeSwitcher(route, nav), logout),
+    el("div", { class: "bottom" }, ThemeSwitcher(scope), logout),
   ];
 }
 
-export function Topbar(route, nav) {
+export function Topbar(route, scope) {
   const room = route.room ? roomsOf(store.house).find((r) => r.id === route.room) : null;
   const all = route.all ? ALL_KINDS[route.all] : null;
-  const title = route.mode === "3d" ? "Modo 3D" : room ? room.name : all ? all.title : store.house.name;
+  const title = room ? room.name : all ? all.title : store.house.name;
   return [
-    (room || all) && route.mode === "2d"
+    room || all
       ? el("button", { class: "icon-btn", type: "button", "aria-label": "Volver", onclick: () => goBack("#/") }, icon("back"))
-      : el("span", { class: "icon-btn", "aria-hidden": "true" }, icon(route.mode === "3d" ? "cube" : "home")),
+      : el("span", { class: "icon-btn", "aria-hidden": "true" }, icon("home")),
     el("span", { class: "title" }, title),
     store.house.demo ? el("span", { class: "badge-demo", title: "Casa simulada: ningún estado viene de dispositivos reales" }, "DEMO") : null,
-    // Aparece al desplazarse, junto con el título. En 3D se queda visible: esa vista casi no tiene scroll.
-    el("div", { class: `topbar-mode${route.mode === "3d" ? " pinned" : ""}` }, ModeSwitcher(route, nav)),
+    el("div", { class: "topbar-mode pinned" }, ThemeSwitcher(scope)),
   ].filter(Boolean);
 }
 
@@ -125,7 +132,7 @@ export function Banners() {
       return ["warn", "info", "Conectando con la casa", "Los estados pueden estar desactualizados hasta que termine la conexión.", true];
     } else if (h?.read_only) {
       return ["info", "lock", "Modo solo lectura", "Puedes ver el estado de la casa, pero las órdenes no se envían."];
-    } else if (h?.demo && route.mode === "2d" && !route.room) {
+    } else if (h?.demo && !route.room && !route.all) {
       // En los demás cuartos la insignia DEMO de la barra superior y la lateral lo sigue indicando.
       return ["info", "info", "Modo demo", "Esta es una casa simulada. Ningún estado viene de dispositivos reales."];
     }
@@ -170,26 +177,4 @@ export function Banners() {
     el: box,
     setRoute(r) { route = r; update(); },
   };
-}
-
-/** Vista del modo 3D. Solo una presentación: no hay nada de 3D implementado todavía. */
-export function ComingSoon3D(nav) {
-  // Ilustración plana (SVG 2D) de unas losas isométricas: sugiere profundidad sin motor 3D.
-  const tile = (x, y, cls = "") => svg("path", { d: `M${x} ${y}l60 -34 60 34 -60 34z`, class: `tile ${cls}`.trim() });
-  const side = (x, y) => [
-    svg("path", { d: `M${x} ${y}l60 34v26l-60 -34z`, class: "tile" }),
-    svg("path", { d: `M${x + 120} ${y}l-60 34v26l60 -34z`, class: "tile" }),
-  ];
-  const art = svg("svg", { viewBox: "0 0 340 220", class: "art", "aria-hidden": "true" },
-    svg("g", { transform: "translate(50 120)" }, ...side(0, 0), tile(0, 0, "top")),
-    svg("g", { transform: "translate(110 86)", class: "float" }, ...side(0, 0), tile(0, 0, "lit")),
-    svg("g", { transform: "translate(170 120)" }, ...side(0, 0), tile(0, 0, "top")));
-  return el("div", { class: "view" },
-    el("section", { class: "soon", "aria-labelledby": "soon-h" },
-      el("div", {},
-        art,
-        el("span", { class: "tag" }, "Modo 3D · Próximamente"),
-        el("h1", { id: "soon-h" }, "Tu casa en una nueva dimensión"),
-        el("p", {}, "Estamos preparando una forma de recorrer tus espacios en 3D y controlarlos desde ahí. Mientras tanto, todo funciona en el modo 2D."),
-        el("button", { class: "btn primary", type: "button", onclick: () => nav.mode("2d") }, icon("back", "sm"), "Volver al modo 2D"))));
 }

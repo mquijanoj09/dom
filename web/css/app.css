@@ -58,9 +58,9 @@
   --dock-h: 64px;
 }
 
+/* tema dark: sigue al sistema o se fuerza con data-theme="dark" */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0E0D0C;
+  :root:not([data-theme="light"]) { --bg: #0E0D0C;
     --bg-2: #141312;
     --surface: #1A1917;
     --surface-2: #211F1D;
@@ -84,9 +84,34 @@
     --focus: #8DB3FF;
     --sh-1: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 1px 2px rgba(0, 0, 0, .4);
     --sh-2: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 12px 30px -12px rgba(0, 0, 0, .7);
-    --sh-3: 0 30px 80px -20px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .05);
-  }
+    --sh-3: 0 30px 80px -20px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .05); }
 }
+:root[data-theme="dark"] { --bg: #0E0D0C;
+    --bg-2: #141312;
+    --surface: #1A1917;
+    --surface-2: #211F1D;
+    --sunk: #12110F;
+    --ink: #F5F1EA;
+    --ink-2: #ADA599;
+    --ink-3: #7A746A;
+    --line: rgba(255, 246, 230, .07);
+    --line-2: rgba(255, 246, 230, .14);
+    --scrim: rgba(0, 0, 0, .55);
+    --accent: #F5F1EA;
+    --accent-ink: #141311;
+    --lamp: #F4B45A;
+    --lamp-ink: #3A2404;
+    --shade: #82A6CE;
+    --audio: #A890EA;
+    --tv: #5CC4BE;
+    --ok: #4CC493;
+    --warn: #E8A746;
+    --bad: #F27765;
+    --focus: #8DB3FF;
+    --sh-1: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 1px 2px rgba(0, 0, 0, .4);
+    --sh-2: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 12px 30px -12px rgba(0, 0, 0, .7);
+    --sh-3: 0 30px 80px -20px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .05); }
+
 
 /* ------------------------------------------------------------------ base */
 * { box-sizing: border-box; }
@@ -114,6 +139,12 @@ svg { display: block; }
 .ico.sm { width: 18px; height: 18px; }
 .ico.lg { width: 26px; height: 26px; }
 
+/* Tema: sigue al sistema (prefers-color-scheme) o lo fuerza el selector de la barra superior con
+   <html data-theme="light|dark">. Cada bloque por tema existe dos veces: dentro de @media (sistema) y con
+   :root[data-theme=...] (forzado). Si agregas reglas de un tema, agrégalas en las dos formas. */
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }
+
 /* ------------------------------------------------------------------ shell */
 .app { min-height: 100dvh; }
 .main {
@@ -131,7 +162,7 @@ svg { display: block; }
   position: sticky; top: 0; z-index: 20;
   display: flex; align-items: center; gap: var(--s3);
   /* Un respiro bajo la barra de estado: iOS difumina y apaga la franja que queda justo debajo de la hora y la batería,
-     y el título y el selector 2D/3D, pegados a ella, se veían borrosos. */
+     y el título y el selector de tema, pegados a ella, se veían borrosos. */
   min-height: 56px; margin: 0 calc(-1 * max(var(--gutter), env(safe-area-inset-left)));
   padding: calc(env(safe-area-inset-top) + var(--s5)) max(var(--gutter), env(safe-area-inset-right)) var(--s2) max(var(--gutter), env(safe-area-inset-left));
   background: color-mix(in srgb, var(--bg) 90%, transparent);
@@ -169,7 +200,7 @@ svg { display: block; }
 }
 @keyframes pulse { 50% { opacity: .35; } }
 
-/* selector 2D / 3D */
+/* selector de tema (claro / oscuro) */
 .mode {
   position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 3px;
   border-radius: var(--r-pill); background: var(--sunk); box-shadow: inset 0 0 0 1px var(--line);
@@ -185,12 +216,11 @@ svg { display: block; }
   border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--sh-1);
   transition: transform var(--d) var(--ease-spring);
 }
-.mode[data-mode="3d"] .thumb { transform: translateX(100%); }
+.mode[data-mode="dark"] .thumb { transform: translateX(100%); }
 
-/* selector 2D / 3D en la barra superior: entra al desplazarse, como el título */
-.topbar-mode { flex: none; margin-left: auto; opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity var(--d) var(--ease), transform var(--d) var(--ease); }
-.topbar.scrolled .topbar-mode, .topbar-mode.pinned { opacity: 1; transform: none; pointer-events: auto; }
-.topbar-mode .mode button { min-height: 32px; min-width: 42px; }
+/* selector de tema en la barra superior: siempre visible */
+.topbar-mode { flex: none; margin-left: auto; }
+.topbar-mode .mode button { min-height: 32px; min-width: 42px; display: grid; place-items: center; }
 
 /* dock inferior: píldora flotante oscura y translúcida, como la barra de Instagram (igual en ambos temas).
    Al bajar se achica un poco y al subir vuelve a su tamaño; ver .compact en main.js. */
@@ -224,17 +254,34 @@ svg { display: block; }
 .dock .filter.zones { flex: 0 0 56px; }
 @media (hover: hover) { .dock .filter:not([aria-pressed="true"]):hover { background: rgba(255, 255, 255, .07); } }
 /* Modo claro: la barra de abajo es clara (translúcida), no un óvalo negro. */
+/* tema light: sigue al sistema o se fuerza con data-theme="light" */
 @media (prefers-color-scheme: light) {
-  .dock { background: rgba(255, 255, 255, .8); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(40, 30, 10, .08), 0 12px 30px -10px rgba(60, 45, 20, .3); }
-  .dock .sep { background: rgba(40, 30, 10, .16); }
-  .dock .filter { color: var(--ink-2); }
-  .dock .filter[aria-pressed="true"] { background: rgba(40, 30, 10, .09); color: var(--ink); }
-  .dock .filter[aria-pressed="true"] .ico { color: var(--ink); }
-  .dock .filter.light[aria-pressed="true"] .ico { color: color-mix(in srgb, var(--lamp) 80%, #000); }
-  .dock .filter.shade[aria-pressed="true"] .ico { color: color-mix(in srgb, var(--shade) 85%, #000); }
-  .dock .filter.audio[aria-pressed="true"] .ico { color: color-mix(in srgb, var(--audio) 85%, #000); }
+  :root:not([data-theme="dark"]) .dock { background: rgba(255, 255, 255, .8); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(40, 30, 10, .08), 0 12px 30px -10px rgba(60, 45, 20, .3); }
+  :root:not([data-theme="dark"]) .dock .sep { background: rgba(40, 30, 10, .16); }
+  :root:not([data-theme="dark"]) .dock .filter { color: var(--ink-2); }
+  :root:not([data-theme="dark"]) .dock .filter[aria-pressed="true"] { background: rgba(40, 30, 10, .09); color: var(--ink); }
+  :root:not([data-theme="dark"]) .dock .filter[aria-pressed="true"] .ico { color: var(--ink); }
+  :root:not([data-theme="dark"]) .dock .filter.light[aria-pressed="true"] .ico { color: color-mix(in srgb, var(--lamp) 80%, #000); }
+  :root:not([data-theme="dark"]) .dock .filter.shade[aria-pressed="true"] .ico { color: color-mix(in srgb, var(--shade) 85%, #000); }
+  :root:not([data-theme="dark"]) .dock .filter.audio[aria-pressed="true"] .ico { color: color-mix(in srgb, var(--audio) 85%, #000); }
 }
-@media (hover: hover) and (prefers-color-scheme: light) { .dock .filter:not([aria-pressed="true"]):hover { background: rgba(40, 30, 10, .06); } }
+:root[data-theme="light"] .dock { background: rgba(255, 255, 255, .8); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(40, 30, 10, .08), 0 12px 30px -10px rgba(60, 45, 20, .3); }
+:root[data-theme="light"] .dock .sep { background: rgba(40, 30, 10, .16); }
+:root[data-theme="light"] .dock .filter { color: var(--ink-2); }
+:root[data-theme="light"] .dock .filter[aria-pressed="true"] { background: rgba(40, 30, 10, .09); color: var(--ink); }
+:root[data-theme="light"] .dock .filter[aria-pressed="true"] .ico { color: var(--ink); }
+:root[data-theme="light"] .dock .filter.light[aria-pressed="true"] .ico { color: color-mix(in srgb, var(--lamp) 80%, #000); }
+:root[data-theme="light"] .dock .filter.shade[aria-pressed="true"] .ico { color: color-mix(in srgb, var(--shade) 85%, #000); }
+:root[data-theme="light"] .dock .filter.audio[aria-pressed="true"] .ico { color: color-mix(in srgb, var(--audio) 85%, #000); }
+
+/* tema light: sigue al sistema o se fuerza con data-theme="light" */
+@media (hover: hover) and (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .dock .filter:not([aria-pressed="true"]):hover { background: rgba(40, 30, 10, .06); }
+}
+@media (hover: hover) {
+:root[data-theme="light"] .dock .filter:not([aria-pressed="true"]):hover { background: rgba(40, 30, 10, .06); }
+}
+
 
 /* barra lateral (escritorio) */
 .sidebar { display: none; }
@@ -287,7 +334,12 @@ svg { display: block; }
 .chip .ico { width: 14px; height: 14px; }
 .chip.lit { background: color-mix(in srgb, var(--lamp) 20%, transparent); color: var(--lamp-ink); }
 .chip.warn { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
-@media (prefers-color-scheme: dark) { .chip.lit { color: var(--lamp); } }
+/* tema dark: sigue al sistema o se fuerza con data-theme="dark" */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .chip.lit { color: var(--lamp); }
+}
+:root[data-theme="dark"] .chip.lit { color: var(--lamp); }
+
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
@@ -537,24 +589,44 @@ svg { display: block; }
 .viz { --tone-warm: color-mix(in srgb, var(--lamp) 70%, var(--ink)); --tone-white: color-mix(in srgb, #9FB8D6 30%, var(--ink)); --tone-color: color-mix(in srgb, rgb(236 132 220) 75%, var(--ink)); }
 /* Puntos de la leyenda (claros, no el color del texto) y luz blanca legible en modo claro. */
 .viz { --dot-warm: var(--lamp); --dot-white: #FFFFFF; --dot-color: rgb(236 132 220); }
-@media (prefers-color-scheme: dark) { .viz { --dot-white: #E7EEF8; } }
+/* tema dark: sigue al sistema o se fuerza con data-theme="dark" */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .viz { --dot-white: #E7EEF8; }
+}
+:root[data-theme="dark"] .viz { --dot-white: #E7EEF8; }
+
 .viz .legend .cat-dot { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent); }
 /* Modo claro: el suelo del plano se oscurece un poco para que la luz blanca (casi blanca) se note al prender,
    y las divisiones de las ventanas van negras. */
+/* tema light: sigue al sistema o se fuerza con data-theme="light" */
 @media (prefers-color-scheme: light) {
-  .viz-room { fill: #C0BBAF; }
-  .window[data-style] .mul { background: #1C1A16; opacity: .9; }
-  .window[data-style]::after { background: #1C1A16; opacity: .85; }
+  :root:not([data-theme="dark"]) .viz-room { fill: #C0BBAF; }
+  :root:not([data-theme="dark"]) .window[data-style] .mul { background: #1C1A16; opacity: .9; }
+  :root:not([data-theme="dark"]) .window[data-style]::after { background: #1C1A16; opacity: .85; }
 }
+:root[data-theme="light"] .viz-room { fill: #C0BBAF; }
+:root[data-theme="light"] .window[data-style] .mul { background: #1C1A16; opacity: .9; }
+:root[data-theme="light"] .window[data-style]::after { background: #1C1A16; opacity: .85; }
+
 /* Modo claro: bombillo con aro oscuro; apagado vacío y gris, prendido relleno de su color (el blanco, azul claro). */
+/* tema light: sigue al sistema o se fuerza con data-theme="light" */
 @media (prefers-color-scheme: light) {
-  .viz-node .viz-bulb { stroke: color-mix(in srgb, var(--ink) 38%, transparent); stroke-width: 2.5; }
-  .viz-node[data-on="false"] .viz-bulb { fill: #E7E2D8 !important; }
-  .viz-node[data-on="true"] .viz-bulb { stroke: color-mix(in srgb, var(--ink) 70%, transparent); fill: #FFA928 !important; }
-  .viz-node[data-on="true"][data-tone="white"] .viz-bulb { fill: #FFFFFF !important; filter: drop-shadow(0 0 8px rgba(255, 255, 255, 1)); }
-  .viz-node[data-on="true"][data-tone="color"] .viz-bulb { fill: #F27BE0 !important; filter: drop-shadow(0 0 7px rgba(220, 80, 200, .8)); }
-  .viz-node[data-on="true"][data-tone="warm"] .viz-bulb, .viz-node[data-on="true"][data-tone="neutral"] .viz-bulb { filter: drop-shadow(0 0 7px rgba(255, 150, 20, .85)); }
+  :root:not([data-theme="dark"]) .viz-node .viz-bulb { stroke: color-mix(in srgb, var(--ink) 38%, transparent); stroke-width: 2.5; }
+  :root:not([data-theme="dark"]) .viz-node[data-on="false"] .viz-bulb { fill: #E7E2D8 !important; }
+  :root:not([data-theme="dark"]) .viz-node[data-on="true"] .viz-bulb { stroke: color-mix(in srgb, var(--ink) 70%, transparent); fill: #FFA928 !important; }
+  :root:not([data-theme="dark"]) .viz-node[data-on="true"][data-tone="white"] .viz-bulb { fill: #FFFFFF !important; filter: drop-shadow(0 0 8px rgba(255, 255, 255, 1)); }
+  :root:not([data-theme="dark"]) .viz-node[data-on="true"][data-tone="color"] .viz-bulb { fill: #F27BE0 !important; filter: drop-shadow(0 0 7px rgba(220, 80, 200, .8)); }
+  :root:not([data-theme="dark"]) .viz-node[data-on="true"][data-tone="warm"] .viz-bulb,
+  :root:not([data-theme="dark"]) .viz-node[data-on="true"][data-tone="neutral"] .viz-bulb { filter: drop-shadow(0 0 7px rgba(255, 150, 20, .85)); }
 }
+:root[data-theme="light"] .viz-node .viz-bulb { stroke: color-mix(in srgb, var(--ink) 38%, transparent); stroke-width: 2.5; }
+:root[data-theme="light"] .viz-node[data-on="false"] .viz-bulb { fill: #E7E2D8 !important; }
+:root[data-theme="light"] .viz-node[data-on="true"] .viz-bulb { stroke: color-mix(in srgb, var(--ink) 70%, transparent); fill: #FFA928 !important; }
+:root[data-theme="light"] .viz-node[data-on="true"][data-tone="white"] .viz-bulb { fill: #FFFFFF !important; filter: drop-shadow(0 0 8px rgba(255, 255, 255, 1)); }
+:root[data-theme="light"] .viz-node[data-on="true"][data-tone="color"] .viz-bulb { fill: #F27BE0 !important; filter: drop-shadow(0 0 7px rgba(220, 80, 200, .8)); }
+:root[data-theme="light"] .viz-node[data-on="true"][data-tone="warm"] .viz-bulb,
+  :root[data-theme="light"] .viz-node[data-on="true"][data-tone="neutral"] .viz-bulb { filter: drop-shadow(0 0 7px rgba(255, 150, 20, .85)); }
+
 .viz-label.light.tone-warm { fill: var(--tone-warm); }
 .viz-label.light.tone-white, .viz-label.light.tone-neutral { fill: var(--tone-white); }
 .viz-label.light.tone-color { fill: var(--tone-color); }
@@ -586,11 +658,18 @@ svg { display: block; }
   86% { opacity: .75; }
 }
 .viz.is-plan .viz-bulb { stroke-width: 3; }
+/* tema dark: sigue al sistema o se fuerza con data-theme="dark" */
 @media (prefers-color-scheme: dark) {
-  .viz-sky-0 { stop-color: #1C2A3E; } .viz-sky-1 { stop-color: #3A3646; }
-  .viz-shade { fill: #3A3733; opacity: 1; }
-  .viz-speaker { fill: #34312D; opacity: 1; }
+  :root:not([data-theme="light"]) .viz-sky-0 { stop-color: #1C2A3E; }
+  :root:not([data-theme="light"]) .viz-sky-1 { stop-color: #3A3646; }
+  :root:not([data-theme="light"]) .viz-shade { fill: #3A3733; opacity: 1; }
+  :root:not([data-theme="light"]) .viz-speaker { fill: #34312D; opacity: 1; }
 }
+:root[data-theme="dark"] .viz-sky-0 { stop-color: #1C2A3E; }
+:root[data-theme="dark"] .viz-sky-1 { stop-color: #3A3646; }
+:root[data-theme="dark"] .viz-shade { fill: #3A3733; opacity: 1; }
+:root[data-theme="dark"] .viz-speaker { fill: #34312D; opacity: 1; }
+
 
 /* ------------------------------------------------------------------ tarjetas de dispositivos */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: var(--s3); }
@@ -737,7 +816,12 @@ svg { display: block; }
   background: linear-gradient(180deg, #BFD8EE, #E7F0F8 60%, #F6E9D6); box-shadow: inset 0 0 0 5px var(--surface-2), inset 0 0 0 6px var(--line-2);
   touch-action: none;
 }
-@media (prefers-color-scheme: dark) { .window { background: linear-gradient(180deg, #1D2A3D, #2C3D55 60%, #3B3A44); } }
+/* tema dark: sigue al sistema o se fuerza con data-theme="dark" */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .window { background: linear-gradient(180deg, #1D2A3D, #2C3D55 60%, #3B3A44); }
+}
+:root[data-theme="dark"] .window { background: linear-gradient(180deg, #1D2A3D, #2C3D55 60%, #3B3A44); }
+
 .window::after { content: ""; position: absolute; left: 50%; top: 5px; bottom: 5px; width: 2px; margin-left: -1px; background: var(--surface-2); opacity: .9; }
 .window .fabric { position: absolute; z-index: 1; background: var(--shade); }
 /* Marcos de la ventana real ('panes'), detrás de la tela. Sin ellos, una sola división al centro. */
@@ -753,10 +837,14 @@ svg { display: block; }
 }
 .window[data-full="true"] { background: linear-gradient(180deg, #CFE6FB, #F3F7FB 55%, #FFF0D6); }
 .window[data-full="true"] .sun { opacity: 1; transform: scale(1.12); filter: drop-shadow(0 0 10px rgba(255, 196, 80, .8)); }
+/* tema dark: sigue al sistema o se fuerza con data-theme="dark" */
 @media (prefers-color-scheme: dark) {
-  .window .sun { opacity: .6; }
-  .window[data-full="true"] { background: linear-gradient(180deg, #34557A, #5B7899 55%, #8C7A63); }
+  :root:not([data-theme="light"]) .window .sun { opacity: .6; }
+  :root:not([data-theme="light"]) .window[data-full="true"] { background: linear-gradient(180deg, #34557A, #5B7899 55%, #8C7A63); }
 }
+:root[data-theme="dark"] .window .sun { opacity: .6; }
+:root[data-theme="dark"] .window[data-full="true"] { background: linear-gradient(180deg, #34557A, #5B7899 55%, #8C7A63); }
+
 .window[data-style="roller"] .fabric {
   left: 5px; right: 5px; top: 5px; height: calc((1 - var(--open)) * (100% - 10px));
   background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--shade) 92%, #fff) 0 7px, var(--shade) 7px 8px);
@@ -890,22 +978,6 @@ svg { display: block; }
 .room-list a[aria-current="page"] { background: var(--ink); color: var(--bg); }
 .room-list a[aria-current="page"] .glyph { background: color-mix(in srgb, var(--bg) 16%, transparent); color: inherit; }
 .room-list a[aria-current="page"] .s { color: color-mix(in srgb, var(--bg) 70%, transparent); }
-
-/* ------------------------------------------------------------------ 3D próximamente */
-.soon {
-  position: relative; overflow: hidden; display: grid; place-items: center; min-height: calc(100dvh - 180px); margin-top: var(--s5);
-  border-radius: var(--r-xl); background: radial-gradient(90% 70% at 50% 100%, color-mix(in srgb, var(--shade) 22%, transparent), transparent 70%), var(--surface);
-  box-shadow: var(--sh-2); text-align: center; padding: var(--s8) var(--s5);
-}
-.soon .art { width: min(340px, 80vw); margin: 0 auto var(--s6); }
-.soon .art .tile { fill: var(--surface-2); stroke: var(--line-2); stroke-width: 1; }
-.soon .art .tile.top { fill: color-mix(in srgb, var(--shade) 16%, var(--surface)); }
-.soon .art .tile.lit { fill: color-mix(in srgb, var(--lamp) 40%, var(--surface)); }
-.soon .art .float { animation: float 5s var(--ease) infinite alternate; }
-@keyframes float { to { transform: translateY(-10px); } }
-.soon .tag { display: inline-flex; padding: 6px 12px; border-radius: var(--r-pill); background: var(--sunk); font-size: var(--t-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
-.soon h1 { margin: var(--s4) 0 var(--s2); font: 700 var(--t-hero)/1.05 var(--font-display); letter-spacing: -.03em; }
-.soon p { margin: 0 auto var(--s6); max-width: 40ch; color: var(--ink-2); }
 
 /* ------------------------------------------------------------------ acceso y avisos */
 .auth { max-width: 400px; margin: 14vh auto 0; padding: var(--s7) var(--s6); border-radius: var(--r-xl); background: var(--surface); box-shadow: var(--sh-2); display: grid; gap: var(--s4); }

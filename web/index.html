@@ -16,6 +16,10 @@
 <link rel="stylesheet" href="/css/app.css">
 <link rel="modulepreload" href="/js/main.js">
 <script>
+  // Tema elegido en el selector (si hay uno): se aplica antes de pintar, para que no parpadee el otro tema.
+  try { var t = localStorage.getItem("dom-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
+<script>
   // Sin zoom: pellizco (Safari de iOS ignora user-scalable=no, así que se frenan los gestos) y doble toque (touch-action en el CSS).
   (function () {
     var stop = function (e) { e.preventDefault(); };
