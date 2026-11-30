@@ -87,7 +87,9 @@ export function roomLights(room, on) {
 
 /** Enciende luces y sonido del cuarto. Lo que informa su estado queda pendiente hasta confirmarse. */
 export function roomOn(room) {
-  const known = room.devices.filter((d) => ["light", "audio", "tv"].includes(d.type) && canWrite(d, "onOff") && canRead(d, "onOff"));
+  // Una zona de medios no se prende aquí: se prende eligiendo un medio en su panel.
+  const known = room.devices.filter((d) => ["light", "audio", "tv"].includes(d.type) && canWrite(d, "onOff") && canRead(d, "onOff")
+    && !d.capabilities?.onOff?.offOnly);
   return bulk(known, "on", true, "Encendiendo…", () => api.roomOn(room.id));
 }
 

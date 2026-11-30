@@ -5,7 +5,7 @@
 
 import { el, icon } from "./dom.js";
 import { store, viewOf, canAct } from "../store.js";
-import { roomsOf, roomScenesOf, summarize, roomStatusText, CATEGORIES, canRead, canWrite, shadeStateText, audioStateText, tvStateText, formatReading } from "../model.js";
+import { roomsOf, roomScenesOf, summarize, roomStatusText, CATEGORIES, cap, canRead, canWrite, shadeStateText, audioStateText, tvStateText, formatReading } from "../model.js";
 import { roomLights, controllableLights, roomOn, roomOff, roomShades, tvPower } from "../commands.js";
 import { LightControl, LightDetail, hasAdvancedLight } from "./lights.js";
 import { CurtainControl } from "./curtains.js";
@@ -109,7 +109,9 @@ function RoomOverview(room, categories, scope, { goTo }) {
       });
       const onBtn = btn("Encender", "volume", () => power(true), { aria: `Encender el sonido de ${room.name}` });
       const off = btn("Apagar", "power", () => power(false), { aria: `Apagar el sonido de ${room.name}` });
-      if (zones.some((d) => canWrite(d, "onOff"))) actions.append(onBtn, off);
+      // Las zonas de medios se prenden eligiendo un medio en su panel: aquí solo Apagar.
+      const offOnly = zones.every((d) => cap(d, "onOff")?.offOnly);
+      if (zones.some((d) => canWrite(d, "onOff"))) actions.append(...(offOnly ? [off] : [onBtn, off]));
       render = () => {
         const one = zones[0];
         const playing = zones.filter(isOn);

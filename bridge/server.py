@@ -114,6 +114,11 @@ def _as_ref(value: Any, where: str) -> int | dict[str, int]:
     return _as_int(value, where)
 
 
+def _media_zone(dev: dict[str, Any]) -> bool:
+    """Zona de sonido manejada por medios (pestañas del panel antiguo) y con su Apagar."""
+    return bool(dev.get("media_off")) and all("feedback" in s for s in dev.get("sources", []))
+
+
 def _check_buttons(items: Any, where: str) -> None:
     """Lista de botones simples: {"name", "press"} y, si el panel lo informa, "feedback" (activo)."""
     if not isinstance(items, list):
@@ -423,6 +428,10 @@ class House:
                 caps["onOff"] = {"read": "power_feedback" in dev, "write": "power" in dev or "power_on" in dev}
                 if "power" not in dev and "power_on" in dev:
                     caps["onOff"]["discrete"] = True  # dos botones: encender y apagar
+            if _media_zone(dev):
+                # Zona de medios: prendida = hay un medio activo (como en el panel antiguo). Se prende con su
+                # pestaña y se apaga con Apagar ('media_off'), así que no hay botón de encendido aparte.
+                caps["onOff"] = {"read": True, "write": True, "offOnly": True}
             if any(k in dev for k in ("volume", "volume_set", "volume_up", "volume_down")):
                 caps["volume"] = {
                     "read": "volume" in dev, "write": "volume_set" in dev,
@@ -516,6 +525,8 @@ class House:
                 lit = [c["id"] for s in dev["sources"] for c in s.get("controls", []) if "feedback" in c and p.get_digital(c["feedback"])]
                 if any(s.get("controls") for s in dev["sources"]):
                     state["controls"] = lit
+                if _media_zone(dev):
+                    state["on"] = state["source"] is not None
             for key in (*AUDIO_TEXT, "channel"):
                 if key in dev:
                     state[key] = p.get_serial(dev[key]).strip()
@@ -622,9 +633,7 @@ class House:
         elif kind in MEDIA and action == "media_off":
             if not dev.get("media_off"):
                 raise web.HTTPBadRequest(text=f"'{dev_id}' no tiene 'media_off'")
-            for ref in dev["media_off"]:
-                await self._pulse_ref(ref)
-                await asyncio.sleep(0.15)  # una orden tras otra, como al tocarlas en el panel
+            await self._media_off(dev)
         elif kind in MEDIA and action.startswith("mode:"):
             mode = next((m for m in dev.get("modes", []) if m["id"] == action[5:]), None)
             if mode is None:
@@ -654,9 +663,23 @@ class House:
         finally:
             self.panel._write(build_smart_digital(ref["so"], ref["join"], False))  # noqa: SLF001
 
+    async def _media_off(self, dev: dict[str, Any]) -> None:
+        """Apagar de una zona de medios: el Apagado del menú y los apagados de sonido, TV y decodificador."""
+        for ref in dev["media_off"]:
+            await self._pulse_ref(ref)
+            await asyncio.sleep(0.15)  # una orden tras otra, como al tocarlas en el panel
+
     async def _power(self, dev: dict[str, Any], action: str) -> None:
         """Encendido de audio o TV: un botón que alterna ('power') o dos botones ('power_on', 'power_off')."""
         current = self.state_of(dev).get("on")
+        if _media_zone(dev):
+            # Se prende eligiendo un medio; aquí solo se apaga.
+            if action == "off" or (action == "toggle" and current):
+                await self._media_off(dev)
+                return
+            if action == "on" and current:
+                return
+            raise web.HTTPBadRequest(text="Para prender el sonido, elige un medio (Smart TV, DirecTV...)")
         if "power" in dev:
             await self._toggle(dev, "power", current, action)
             return
@@ -782,7 +805,11 @@ class House:
         for dev in discrete:
             self._ready_for(dev["id"])
             await self.panel.pulse(dev["power_off"])
-        sent = lights["sent"] + media["sent"] + len(discrete)
+        # Zonas de medios prendidas: su Apagar (TV, decodificador y sonido, como en el panel antiguo).
+        zones = [d for d in devices if _media_zone(d) and self.state_of(d).get("on")]
+        for dev in zones:
+            await self._media_off(dev)
+        sent = lights["sent"] + media["sent"] + len(discrete) + len(zones)
         skipped = lights["skipped"] + media["skipped"]
         log.info("cuarto %s: apagar todo (%d órdenes, %d sin control)", room_id, sent, skipped)
         return {"sent": sent, "skipped": skipped}
@@ -825,7 +852,14 @@ class House:
         zones = [d for d in self.devices.values() if d["type"] in MEDIA]  # el sonido de la TV también
         if not zones:
             raise web.HTTPNotFound(text="La casa no tiene zonas de audio")
+        on: list[dict[str, Any]] = []
+        if action == "off":
+            on = [d for d in zones if _media_zone(d) and self.state_of(d).get("on")]
+            for dev in on:
+                await self._media_off(dev)
+            zones = [d for d in zones if not _media_zone(d)]
         result = await self._bulk(zones, *how[action])
+        result["sent"] += len(on)
         log.info("casa: audio %s (%d órdenes, %d sin control)", action, result["sent"], result["skipped"])
         return result
 
