@@ -948,15 +948,13 @@ svg { display: block; }
 
 /* panel de medios: pestañas arriba, control del medio en el centro y volumen fijo abajo (como el panel de la casa) */
 .media-panel { gap: var(--s4); overflow: clip; } /* clip y no hidden: así el volumen puede quedar pegado al desplazarse */
-.media-tabs {
-  display: flex; gap: var(--s2); margin: 0 calc(-1 * var(--s5)); padding: 2px var(--s5) 4px;
-  overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: var(--s5);
-}
-.media-tabs::-webkit-scrollbar { display: none; }
+/* Cuadrícula que baja a otra fila: todos los medios a la vista, sin desplazarse ni cortarse en el borde. */
+.media-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); }
+.media-tab > span { display: grid; place-items: center; min-height: 2.4em; } /* dos líneas siempre: todos los cuadros iguales */
 .media-tab {
-  position: relative; flex: 1 0 auto; min-width: 92px; display: grid; justify-items: center; gap: 6px;
-  padding: var(--s3) var(--s3) 10px; border: 0; border-radius: var(--r-md); scroll-snap-align: start;
-  background: var(--sunk); color: var(--ink-2); font-size: var(--t-xs); font-weight: 650; white-space: nowrap;
+  position: relative; min-width: 0; display: grid; justify-items: center; gap: 6px;
+  padding: var(--s3) var(--s2) 10px; border: 0; border-radius: var(--r-md);
+  background: var(--sunk); color: var(--ink-2); font-size: var(--t-xs); font-weight: 650; text-align: center; line-height: 1.2;
   transition: background-color var(--d), color var(--d), box-shadow var(--d), transform var(--d-fast) var(--ease);
 }
 .media-tab:active:not(:disabled) { transform: scale(.96); }

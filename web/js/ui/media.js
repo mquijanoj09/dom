@@ -142,7 +142,10 @@ export function MediaPanel(dev, scope) {
       if (o.write) selectSource(live(dev), o.id);
     },
   }, icon(mediaIcon(o.name), "lg"), el("span", {}, o.name)));
-  const tabRow = el("div", { class: "media-tabs", role: "tablist", "aria-label": `Medios · ${dev.name}` }, ...tabs);
+  // Columnas según cuántos medios hay, para que ninguno quede solo en una fila: 4 → 4, 5 → 3 + 2, 7 → 4 + 3.
+  const n = options.length;
+  const cols = n <= 4 ? n : n === 5 || n === 6 ? 3 : 4;
+  const tabRow = el("div", { class: "media-tabs", role: "tablist", "aria-label": `Medios · ${dev.name}`, style: { gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` } }, ...tabs);
 
   const stageBox = el("div", { class: "media-stage-box" });
   let stage = null;
