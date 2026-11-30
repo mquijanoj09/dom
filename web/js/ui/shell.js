@@ -9,6 +9,7 @@ import { token } from "../api.js";
 import { StatusIndicator } from "./misc.js";
 import { openSheet } from "./sheet.js";
 import { ALL_KINDS } from "./all.js";
+import { goBack } from "../nav.js";
 
 const view = (d) => viewOf(store.devices.get(d.id) || d);
 const litCount = (room) => room.devices.filter((d) => d.type === "light" && canRead(d, "onOff") && view(d).state.on).length;
@@ -63,7 +64,7 @@ export function Topbar(route, nav) {
   const title = route.mode === "3d" ? "Modo 3D" : room ? room.name : all ? all.title : store.house.name;
   return [
     (room || all) && route.mode === "2d"
-      ? el("a", { class: "icon-btn", href: "#/", "aria-label": "Volver al inicio" }, icon("back"))
+      ? el("button", { class: "icon-btn", type: "button", "aria-label": "Volver", onclick: () => goBack("#/") }, icon("back"))
       : el("span", { class: "icon-btn", "aria-hidden": "true" }, icon(route.mode === "3d" ? "cube" : "home")),
     el("span", { class: "title" }, title),
     store.house.demo ? el("span", { class: "badge-demo", title: "Casa simulada: ningún estado viene de dispositivos reales" }, "DEMO") : null,

@@ -11,8 +11,19 @@ export function onRouteChange(fn) {
 /** Lleva a una ruta interna ("#/", "#/room/sala"). replace: true no deja entrada en el historial. */
 export function navigate(hash, { replace = false } = {}) {
   if (hash === location.hash || (hash === "#/" && !location.hash)) return;
-  history[replace ? "replaceState" : "pushState"](null, "", hash);
+  // 'depth': cuántas pantallas hay detrás dentro de la app, para que "Volver" sepa si puede ir atrás.
+  const depth = (history.state?.depth || 0) + (replace ? 0 : 1);
+  history[replace ? "replaceState" : "pushState"]({ depth }, "", hash);
   listeners.forEach((fn) => fn());
+}
+
+/**
+ * Volver a la pantalla anterior (por ejemplo, de un cuarto a "Todas las luces" si se entró desde ahí).
+ * Si se abrió la app directamente en esta pantalla, no hay a dónde volver: va a 'fallback'.
+ */
+export function goBack(fallback = "#/") {
+  if (history.state?.depth > 0) history.back();
+  else navigate(fallback, { replace: true });
 }
 
 // Atrás y adelante (gesto o botón del sistema) y cambios de hash que no pasen por navigate().
