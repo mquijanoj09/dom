@@ -114,6 +114,19 @@ def _as_ref(value: Any, where: str) -> int | dict[str, int]:
     return _as_int(value, where)
 
 
+def _check_buttons(items: Any, where: str) -> None:
+    """Lista de botones simples: {"name", "press"} y, si el panel lo informa, "feedback" (activo)."""
+    if not isinstance(items, list):
+        raise ConfigError(f"{where} debe ser una lista")
+    for i, b in enumerate(items):
+        if not isinstance(b, dict) or not b.get("name") or "press" not in b:
+            raise ConfigError(f"{where}[{i}] necesita 'name' y 'press'")
+        b.setdefault("id", slug(b["name"]))
+        b["press"] = _as_ref(b["press"], f"{where}[{i}].press")
+        if "feedback" in b:
+            b["feedback"] = _as_int(b["feedback"], f"{where}[{i}].feedback")
+
+
 def build_smart_digital(obj: int, join: int, value: bool) -> bytes:
     """Digital de un smart object: sub-paquete 0x38 con [00 00 00][id] y dentro un digital normal.
     Es el espejo de lo que la librería decodifica al recibir; no está verificado con un procesador real."""
@@ -234,9 +247,22 @@ def load_config(path: Path) -> dict[str, Any]:
                 raise ConfigError(f"'{dev_id}'.sources[{i}] necesita 'name' y 'press'"
                                   " (o, mientras no se conozca el join, \"verified\": false en el equipo)")
             src.setdefault("id", slug(src["name"]))
-            for key in ("press", "feedback"):
-                if key in src:
-                    src[key] = _as_int(src[key], f"'{dev_id}'.sources[{i}].{key}")
+            # 'press' puede ser un botón de smart object: así se pulsa el mismo botón de medio del panel antiguo
+            # (DirecTV, Placa, Smart TV...), y el programa de la casa hace el resto (prender, entradas, audio).
+            if "press" in src:
+                src["press"] = _as_ref(src["press"], f"'{dev_id}'.sources[{i}].press")
+            if "feedback" in src:
+                src["feedback"] = _as_int(src["feedback"], f"'{dev_id}'.sources[{i}].feedback")
+            # 'remote': true (el equipo mismo tiene el control) o el id del equipo cuyo control se muestra.
+            if "remote" in src and not isinstance(src["remote"], (bool, str)):
+                raise ConfigError(f"'{dev_id}'.sources[{i}].remote debe ser true/false o el id de un equipo")
+            # 'controls': botones propios del medio (entradas HDMI/RCA de la placa, FM/AM y presintonías de la radio).
+            _check_buttons(src.setdefault("controls", []), f"'{dev_id}'.sources[{i}].controls")
+        # 'modes': modos de sonido del receptor (Stereo, Pro Logic...). Solo se pulsan.
+        if "modes" in dev:
+            if kind not in MEDIA:
+                raise ConfigError(f"'{dev_id}'.modes solo va en un equipo de sonido o TV")
+            _check_buttons(dev["modes"], f"'{dev_id}'.modes")
         if "plan" in dev:
             pos = dev["plan"]
             if not isinstance(pos, dict):
@@ -264,6 +290,13 @@ def load_config(path: Path) -> dict[str, Any]:
                 raise ConfigError(f"'{dev_id}'.fixtures[{i}] debe ser {{\"x\": ..., \"y\": ...}} en una luz")
             fix["x"], fix["y"] = _as_float(fix.get("x"), f"'{dev_id}'.fixtures[{i}].x"), _as_float(fix.get("y"), f"'{dev_id}'.fixtures[{i}].y")
         dev.setdefault("room", "Casa")
+    ids = {d["id"]: d for d in cfg["devices"]}
+    for dev in cfg["devices"]:
+        for src in dev.get("sources", []):
+            if isinstance(src.get("remote"), str) and ids.get(src["remote"], {}).get("type") != "tv":
+                raise ConfigError(f"'{dev['id']}': la fuente '{src['name']}' usa el control de '{src['remote']}', que no es una TV de la configuración")
+        if "screen" in dev and ids.get(dev["screen"], {}).get("type") != "tv":
+            raise ConfigError(f"'{dev['id']}'.screen: '{dev['screen']}' no es una TV de la configuración")
     return cfg
 
 
@@ -343,6 +376,7 @@ class House:
             for k in (*AUDIO_TEXT, "channel"):
                 add(k, JoinType.SERIAL)
             found += [(JoinType.DIGITAL, s["feedback"]) for s in dev.get("sources", []) if "feedback" in s]
+            found += [(JoinType.DIGITAL, c["feedback"]) for s in dev.get("sources", []) for c in s.get("controls", []) if "feedback" in c]
         return found
 
     # --- capacidades ----------------------------------------------------------------
@@ -396,9 +430,16 @@ class House:
                     "write": any("press" in s for s in dev["sources"]),
                     # 'remote': al elegir esa fuente (por ejemplo la TV) la interfaz muestra el control remoto.
                     # 'write': falso si todavía no se conoce su join; la interfaz la muestra deshabilitada.
-                    "options": [{"id": s["id"], "name": s["name"], "remote": bool(s.get("remote")), "write": "press" in s}
+                    # 'device': el equipo (TV, DirecTV...) cuyo control remoto se muestra con esa fuente.
+                    # 'controls': botones propios de la fuente; 'read' si el panel dice cuál está activo.
+                    "options": [{"id": s["id"], "name": s["name"], "remote": bool(s.get("remote")), "write": "press" in s,
+                                 **({"device": s["remote"]} if isinstance(s.get("remote"), str) else {}),
+                                 **({"controls": [{"id": c["id"], "name": c["name"], "read": "feedback" in c} for c in s["controls"]]}
+                                    if s.get("controls") else {})}
                                 for s in dev["sources"]],
                 }
+            if dev.get("modes"):
+                caps["soundModes"] = {"write": True, "options": [{"id": m["id"], "name": m["name"]} for m in dev["modes"]]}
             playback = [a for a in ("play", "pause", "previous", "next") if a in dev]
             if playback:
                 caps["playback"] = {"write": True, "actions": playback}
@@ -464,6 +505,9 @@ class House:
             if dev.get("sources"):
                 active = [s["id"] for s in dev["sources"] if "feedback" in s and p.get_digital(s["feedback"])]
                 state["source"] = active[0] if active else None
+                lit = [c["id"] for s in dev["sources"] for c in s.get("controls", []) if "feedback" in c and p.get_digital(c["feedback"])]
+                if any(s.get("controls") for s in dev["sources"]):
+                    state["controls"] = lit
             for key in (*AUDIO_TEXT, "channel"):
                 if key in dev:
                     state[key] = p.get_serial(dev[key]).strip()
@@ -560,6 +604,18 @@ class House:
             if action not in dev:
                 raise web.HTTPBadRequest(text=f"'{dev_id}' no tiene join '{action}'")
             await self.panel.pulse(dev[action])
+        elif kind in MEDIA and action.startswith("control:") and action.count(":") == 2:
+            _, src_id, ctl_id = action.split(":")
+            src = next((s for s in dev.get("sources", []) if s["id"] == src_id), None)
+            ctl = next((c for c in (src or {}).get("controls", []) if c["id"] == ctl_id), None)
+            if ctl is None:
+                raise web.HTTPBadRequest(text=f"'{dev_id}' no tiene el botón '{ctl_id}' en la fuente '{src_id}'")
+            await self._pulse_ref(ctl["press"])
+        elif kind in MEDIA and action.startswith("mode:"):
+            mode = next((m for m in dev.get("modes", []) if m["id"] == action[5:]), None)
+            if mode is None:
+                raise web.HTTPBadRequest(text=f"'{dev_id}' no tiene el modo de sonido '{action[5:]}'")
+            await self._pulse_ref(mode["press"])
         elif kind == "tv" and action.startswith("key:"):
             key = action[4:]
             if key not in dev.get("keys", {}):
@@ -633,7 +689,7 @@ class House:
                 raise web.HTTPBadRequest(text=f"La zona '{dev_id}' no tiene la fuente {value!r}")
             if "press" not in src:
                 raise web.HTTPBadRequest(text=f"La fuente {value!r} de '{dev_id}' todavía no tiene join ('press')")
-            await self.panel.pulse(src["press"])
+            await self._pulse_ref(src["press"])
             log.info("fuente %s -> %s", dev_id, value)
             return
 

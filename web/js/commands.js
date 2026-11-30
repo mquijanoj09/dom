@@ -182,6 +182,10 @@ export const tvKey = (dev, key) => fire(dev, `key:${key}`);
 export const tvDigit = (dev, digit) => fire(dev, `digit:${digit}`);
 export const tvChannel = (dev, up) => fire(dev, up ? "channel_up" : "channel_down");
 export const playback = (dev, action) => fire(dev, action);
+/** Botón propio de un medio (entrada HDMI/RCA de la placa, FM/AM de la radio...). */
+export const mediaControl = (dev, sourceId, controlId) => fire(dev, `control:${sourceId}:${controlId}`);
+/** Modo de sonido del receptor (Stereo, Pro Logic...). */
+export const soundMode = (dev, modeId, name) => fire(dev, `mode:${modeId}`, `Modo «${name}» enviado.`);
 
 export async function selectSource(dev, sourceId) {
   if (!canAct() || isPending(dev.id, "source") || dev.state.source === sourceId) return;

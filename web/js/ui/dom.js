@@ -86,6 +86,13 @@ const PATHS = {
   door: "M6 3h12v18H6zM14.5 12h.01M3 21h18",
   stairs: "M3 20h5v-5h5v-5h5V5h3",
   layers: "M12 4 3 8.5l9 4.5 9-4.5zM3 12.5l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5",
+  // medios del panel de sonido y TV
+  satellite: "M5 20l3.5-3.5M4.5 9.5a10 10 0 0 0 10 10L4.5 9.5zM10 14l3-3M14 4a6 6 0 0 1 6 6M14 7.5a2.5 2.5 0 0 1 2.5 2.5",
+  plate: "M6 3h12v18H6zM9.5 8h5v3h-5zM10.5 15.5h3",
+  box: "M4 9h16v7H4zM8 20h8M15.5 12.5h1",
+  radio: "M4 9h16v11H4zM6 9l11-5M8.5 14.5m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M14 13h3M14 16h3",
+  game: "M7 9h10a4 4 0 0 1 4 4v1.5a2.5 2.5 0 0 1-4.6 1.4L15 14H9l-1.4 1.9A2.5 2.5 0 0 1 3 14.5V13a4 4 0 0 1 4-4zM8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01",
+  disc: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",
 };
 
 export function icon(name, cls = "") {

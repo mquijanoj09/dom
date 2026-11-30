@@ -12,6 +12,7 @@ import { CurtainControl } from "./curtains.js";
 import { SensorReading, SceneButton } from "./misc.js";
 import { RoomVisualizer2D } from "./visualizer.js";
 import { SoundPanel } from "./sound.js";
+import { mediaDevicesOf } from "./media.js";
 import { ZonesSheet } from "./shell.js";
 import { navigate } from "../nav.js";
 
@@ -99,7 +100,8 @@ function RoomOverview(room, categories, scope, { goTo }) {
         buttons.forEach((b) => { b.disabled = !canAct(); });
       };
     } else if (cat.key === "audio") {
-      const zones = room.devices.filter(cat.match);
+      const inMedia = mediaDevicesOf(room.devices);
+      const zones = room.devices.filter(cat.match).filter((d) => !inMedia.has(d.id));
       const power = (on) => zones.forEach((d) => {
         const live = store.devices.get(d.id);
         if (!canRead(d, "onOff")) tvPower(live, on ? "on" : "off");
@@ -225,8 +227,10 @@ export function RoomDetail(roomId, scope) {
     filter?.select("shade");
     requestAnimationFrame(() => document.getElementById(`dev-${d.id}`)?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
   };
+  // La TV, el DirecTV y demás equipos que ya están dentro de un panel de medios no salen aparte.
+  const inMedia = mediaDevicesOf(room.devices);
   for (const cat of CATEGORIES) {
-    const devices = room.devices.filter(cat.match);
+    const devices = room.devices.filter(cat.match).filter((d) => !inMedia.has(d.id));
     if (!devices.length) continue; // nunca categorías vacías
     categories.push({ ...cat, count: devices.length });
     const grid = el("div", { class: "grid" });

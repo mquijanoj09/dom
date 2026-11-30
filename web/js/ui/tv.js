@@ -115,7 +115,7 @@ export function RemoteKeys(dev, { withVolumeSteps = false } = {}) {
   const parts = [];
 
   if (["up", "down", "left", "right", "ok"].some(has)) {
-    parts.push(el("div", { class: "dpad", role: "group", "aria-label": "Navegación" },
+    parts.push(el("div", { class: "dpad", role: "group", "aria-label": "Navegación", dataset: { part: "nav" } },
       has("up") ? key(dev, "up", { cls: "d-up", iconName: "up" }) : null,
       has("left") ? key(dev, "left", { cls: "d-left", iconName: "back" }) : null,
       has("ok") ? key(dev, "ok", { cls: "d-ok", label: "OK" }) : null,
@@ -123,7 +123,7 @@ export function RemoteKeys(dev, { withVolumeSteps = false } = {}) {
       has("down") ? key(dev, "down", { cls: "d-down", iconName: "down" }) : null));
   }
   const nav = ["back", "home", "menu", "guide", "info", "exit"].filter(has);
-  if (nav.length) parts.push(el("div", { class: "rk-row" }, ...nav.map((k) => key(dev, k, { iconName: KEY_ICON[k] }))));
+  if (nav.length) parts.push(el("div", { class: "rk-row", dataset: { part: "nav" } }, ...nav.map((k) => key(dev, k, { iconName: KEY_ICON[k] }))));
 
   const rockers = [];
   if (withVolumeSteps && cap(dev, "volume")?.step) {
@@ -140,10 +140,10 @@ export function RemoteKeys(dev, { withVolumeSteps = false } = {}) {
     down.addEventListener("click", press(down, () => tvChannel(live(dev), false)));
     rockers.push(el("div", { class: "rocker" }, up, el("span", { class: "rocker-label" }, "CH"), down));
   }
-  if (rockers.length) parts.push(el("div", { class: "rockers" }, ...rockers));
+  if (rockers.length) parts.push(el("div", { class: "rockers", dataset: { part: "nav" } }, ...rockers));
 
   const playback = ["rewind", "play", "pause", "forward"].filter(has);
-  if (playback.length) parts.push(el("div", { class: "rk-row" }, ...playback.map((k) => key(dev, k, { iconName: KEY_ICON[k] }))));
+  if (playback.length) parts.push(el("div", { class: "rk-row", dataset: { part: "play" } }, ...playback.map((k) => key(dev, k, { iconName: KEY_ICON[k] }))));
 
   if (cap(dev, "keypad")) {
     const pad = el("div", { class: "keypad", hidden: true });
@@ -158,7 +158,7 @@ export function RemoteKeys(dev, { withVolumeSteps = false } = {}) {
       pad.hidden = !pad.hidden;
       toggle.setAttribute("aria-expanded", String(!pad.hidden));
     });
-    parts.push(el("div", { class: "keypad-wrap" }, toggle, pad));
+    parts.push(el("div", { class: "keypad-wrap", dataset: { part: "keys" } }, toggle, pad));
   }
   if (!parts.length) return null;
   const node = el("div", { class: "remote", role: "group", "aria-label": `Control remoto · ${dev.name}` }, ...parts);

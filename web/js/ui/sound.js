@@ -10,11 +10,14 @@ import { store, viewOf } from "../store.js";
 import { cap, audioStateText, tvStateText } from "../model.js";
 import { volumeControl, nowPlaying, Transport } from "./audio.js";
 import { PowerButtons, MuteButton, SourceChips, RemoteKeys, wantsRemote } from "./tv.js";
+import { MediaPanel, isMediaZone } from "./media.js";
 
 const live = (dev) => store.devices.get(dev.id) || dev;
 const stateText = (dev, v) => (dev.type === "tv" ? tvStateText(dev, v) : audioStateText(dev, v));
 
 export function SoundPanel(dev, scope) {
+  // Zona con medios (DirecTV, placa, Smart TV...): el panel de pestañas, como el de la casa.
+  if (isMediaZone(dev)) return MediaPanel(dev, scope);
   const state = el("span", { class: "state" });
   const power = PowerButtons(dev);
   const mute = MuteButton(dev);

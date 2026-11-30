@@ -58,7 +58,7 @@ class DemoHouse:
                 if isinstance(join, int):
                     self._press_map[join] = (dev, f"key:{name}")
             for i, src in enumerate(dev.get("sources", [])):
-                if "press" in src:
+                if isinstance(src.get("press"), int):  # los de smart object no los simula el procesador falso
                     self._press_map[src["press"]] = (dev, f"source:{i}")
             for key in ("level_set", "cct_set", "position_set", "volume_set"):
                 if key in dev:
