@@ -1,9 +1,9 @@
 // Inicio: identidad de la casa, accesos a los cuartos, ambientes, luces encendidas,
 // controles de toda la casa y un resumen.
 
-import { el, icon } from "./dom.js";
+import { el, icon, activityRing } from "./dom.js";
 import { store, viewOf, canAct, isPending } from "../store.js";
-import { roomsOf, roomGroups, scenesOf, houseControlsOf, summarize, roomStatusText, roomIcon, greeting, canRead, canWrite, sourceName, isSound, isPlanOnly } from "../model.js";
+import { roomsOf, roomGroups, scenesOf, houseControlsOf, summarize, roomStatusText, activeKinds, roomIcon, greeting, canRead, canWrite, sourceName, isSound, isPlanOnly } from "../model.js";
 import { toggleLight, tvPower, houseLights, houseAudio, controllableLights } from "../commands.js";
 import { SceneButton, StatusIndicator } from "./misc.js";
 import { openSheet } from "./sheet.js";
@@ -50,6 +50,8 @@ export function RoomTile(room, scope, { onOpen = null, note = null } = {}) {
     }, 0) / Math.max(1, lights.length);
     tile.style.setProperty("--glow", glow.toFixed(2));
     tile.dataset.lit = String(sum.lightsOn > 0);
+    tile.dataset.audio = String(sum.audioOn > 0);
+    activityRing(tile, activeKinds(sum)); // borde del color de lo prendido; mitad y mitad si hay dos cosas
   };
   room.devices.forEach((d) => scope.watch(d.id, update));
   scope.watch("link", update);
@@ -218,7 +220,10 @@ function OthersSheet(rooms) {
 /** Tarjeta "Otros": junta todos los dispositivos de las zonas agrupadas para mostrar su estado. */
 function OthersTile(rooms, scope) {
   const group = { name: "Otros", icon: "rooms", devices: rooms.flatMap((r) => r.devices) };
-  const note = (sum) => (sum.lightsOn ? `${sum.lightsOn} ${sum.lightsOn === 1 ? "luz encendida" : "luces encendidas"}` : `${rooms.length} zonas`);
+  const note = (sum) => [
+    sum.lightsOn ? `${sum.lightsOn} ${sum.lightsOn === 1 ? "luz" : "luces"}` : "",
+    sum.audioOn ? "sonido" : "",
+  ].filter(Boolean).join(" · ") || `${rooms.length} zonas`;
   return RoomTile(group, scope, { onOpen: () => OthersSheet(rooms), note });
 }
 

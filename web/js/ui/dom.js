@@ -97,6 +97,23 @@ const PATHS = {
   plus: "M6 12h12M12 6v12",
 };
 
+/**
+ * Borde del color de lo que está prendido (luces, sonido, cortinas). Con dos o más, el borde se reparte
+ * en partes iguales de cada color. Sin nada prendido, sin borde.
+ */
+export function activityRing(node, kinds) {
+  if (!kinds.length) {
+    delete node.dataset.ring;
+    node.style.removeProperty("--ring");
+    return;
+  }
+  const colors = kinds.map((k) => `var(--${k === "light" ? "lamp" : k})`);
+  const step = 100 / colors.length;
+  node.style.setProperty("--ring", colors.length === 1 ? colors[0]
+    : `linear-gradient(90deg, ${colors.map((c, i) => `${c} ${i * step}% ${(i + 1) * step}%`).join(", ")})`);
+  node.dataset.ring = kinds.join(" ");
+}
+
 export function icon(name, cls = "") {
   const node = svg("svg", { viewBox: "0 0 24 24", class: `ico ${cls}`.trim(), "aria-hidden": "true", focusable: "false" });
   const d = PATHS[name] || PATHS.sparkle;

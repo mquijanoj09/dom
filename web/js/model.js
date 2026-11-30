@@ -69,6 +69,11 @@ export function summarize(devices, view) {
   return s;
 }
 
+/** Qué está prendido en un resumen, en orden fijo: luces, sonido, cortinas en movimiento. */
+export function activeKinds(sum) {
+  return [sum.lightsOn > 0 && "light", sum.audioOn > 0 && "audio", sum.moving > 0 && "shade"].filter(Boolean);
+}
+
 export function roomStatusText(sum) {
   const parts = [];
   if (sum.lightsKnown) parts.push(sum.lightsOn ? `${sum.lightsOn} ${sum.lightsOn === 1 ? "luz encendida" : "luces encendidas"}` : "Luces apagadas");

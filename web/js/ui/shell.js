@@ -2,9 +2,9 @@
 // selector de modo 2D/3D, avisos de conexión y la vista de 3D "próximamente".
 // El dock inferior no se arma aquí: lo llena cada vista con sus propios controles (p. ej. los filtros del cuarto).
 
-import { el, svg, icon } from "./dom.js";
+import { el, svg, icon, activityRing } from "./dom.js";
 import { store, watch, viewOf, linkReady } from "../store.js";
-import { roomsOf, roomGroups, roomIcon, canRead } from "../model.js";
+import { roomsOf, roomGroups, roomIcon, canRead, summarize, roomStatusText, activeKinds } from "../model.js";
 import { token } from "../api.js";
 import { StatusIndicator } from "./misc.js";
 import { openSheet } from "./sheet.js";
@@ -74,15 +74,18 @@ export function Topbar(route, nav) {
 export function RoomList(rooms, scope, currentId = null) {
   return el("div", { class: "room-list" }, ...rooms.map((r) => {
     const state = el("span", { class: "s" });
+    const row = el("a", { href: `#/room/${r.id}`, "aria-current": r.id === currentId ? "page" : null },
+      el("span", { class: "glyph", "aria-hidden": "true" }, icon(roomIcon(r))),
+      el("span", { class: "t" }, r.name), state, icon("chevron", "sm"));
     const update = () => {
-      const n = litCount(r);
-      state.textContent = n ? `${n} ${n === 1 ? "luz encendida" : "luces encendidas"}` : "Apagado";
+      const sum = summarize(r.devices, view);
+      const kinds = activeKinds(sum);
+      state.textContent = kinds.length ? roomStatusText(sum).split(" · ").filter((t) => !/apagad/i.test(t)).join(" · ") : "Apagado";
+      activityRing(row, kinds); // se ve de una vez qué cuarto tiene algo prendido
     };
     r.devices.forEach((d) => scope.watch(d.id, update));
     update();
-    return el("a", { href: `#/room/${r.id}`, "aria-current": r.id === currentId ? "page" : null },
-      el("span", { class: "glyph", "aria-hidden": "true" }, icon(roomIcon(r))),
-      el("span", { class: "t" }, r.name), state, icon("chevron", "sm"));
+    return row;
   }));
 }
 

@@ -338,7 +338,15 @@ svg { display: block; }
 .room-tile:focus-visible { outline-offset: 2px; border-radius: var(--r-lg); }
 .room-tile .glyph { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: var(--sunk); color: var(--ink-2); transition: background-color var(--d), color var(--d); }
 .room-tile[data-lit="true"] .glyph { background: var(--lamp); color: var(--lamp-ink); box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--lamp) 80%, transparent); }
-.room-tile[data-lit="true"] { box-shadow: var(--sh-1), inset 0 0 0 1px color-mix(in srgb, var(--lamp) 40%, transparent); }
+/* Sonido prendido (sin luces): el icono en morado. */
+.room-tile[data-audio="true"]:not([data-lit="true"]) .glyph { background: var(--audio); color: #fff; box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--audio) 80%, transparent); }
+/* Borde del color de lo prendido (ver activityRing): un color, o mitad y mitad si hay dos cosas prendidas. */
+[data-ring]::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; padding: 2px;
+  background: var(--ring);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
 .room-tile .text { display: grid; gap: 2px; min-width: 0; width: 100%; }
 /* Todas las tarjetas iguales: el nombre en una sola línea (todos caben; si alguno no, termina en "…"). */
 .room-tile .name { font-weight: 650; font-size: var(--t-sm); line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -791,6 +799,7 @@ svg { display: block; }
 /* lista de zonas dentro de una hoja ("Otros") */
 .room-list { display: grid; gap: var(--s3); }
 .room-list a {
+  position: relative;
   display: flex; align-items: center; gap: var(--s3); min-height: 68px; padding: var(--s3);
   border-radius: var(--r-md); background: var(--sunk); text-decoration: none; color: var(--ink);
 }
