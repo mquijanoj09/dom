@@ -287,6 +287,7 @@ svg { display: block; }
 .stat .k { font-size: var(--t-xs); font-weight: 600; color: var(--ink-3); }
 .stat .v { font: 650 26px/1.15 var(--font-display); letter-spacing: -.02em; }
 .stat .v small { font-size: var(--t-sm); font-weight: 600; color: var(--ink-3); margin-left: 2px; }
+.stat .n { font-size: var(--t-xs); font-weight: 600; color: var(--ink-2); }
 .stat.lit { background: linear-gradient(160deg, color-mix(in srgb, var(--lamp) 20%, var(--surface)), var(--surface) 70%); }
 
 /* escenas */

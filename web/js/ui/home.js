@@ -3,9 +3,10 @@
 
 import { el, icon, activityRing } from "./dom.js";
 import { store, viewOf, canAct, isPending } from "../store.js";
-import { roomsOf, roomGroups, houseControlsOf, summarize, roomStatusText, activeKinds, roomIcon, greeting, canRead, canWrite, sourceName, isSound, isPlanOnly } from "../model.js";
+import { roomsOf, roomGroups, houseControlsOf, summarize, roomStatusText, activeKinds, roomIcon, greeting, shadeOpen, canRead, canWrite, sourceName, isSound, isPlanOnly } from "../model.js";
 import { toggleLight, tvPower, houseLights, houseAudio, controllableLights } from "../commands.js";
 import { StatusIndicator } from "./misc.js";
+import { mediaDevicesOf } from "./media.js";
 import { openSheet } from "./sheet.js";
 import { RoomList } from "./shell.js";
 import { CurtainControl, ShadeGroupControl } from "./curtains.js";
@@ -63,10 +64,13 @@ export function RoomTile(room, scope, { onOpen = null, note = null } = {}) {
 
 function Stat(k, scope, compute) {
   const v = el("span", { class: "v num" });
-  const node = el("div", { class: "stat" }, el("span", { class: "k" }, k), v);
+  const sub = el("span", { class: "n" });
+  const node = el("div", { class: "stat" }, el("span", { class: "k" }, k), v, sub);
   const update = () => {
-    const { value, unit = "", lit = false } = compute();
+    const { value, unit = "", lit = false, note = "" } = compute();
     v.replaceChildren(String(value), unit ? el("small", {}, unit) : "");
+    sub.textContent = note;
+    sub.hidden = !note;
     node.classList.toggle("lit", lit);
   };
   scope.watch("*", update);
@@ -283,13 +287,28 @@ export function HomeOverview(scope) {
       return { value: s.lightsKnown ? s.lightsOn : "—", unit: s.lightsKnown ? ` de ${s.lightsKnown}` : "", lit: s.lightsOn > 0 };
     }));
   }
-  if (sum0.shades) stats.append(Stat("Cortinas", scope, () => {
-    const s = summarize(all, view);
-    return { value: s.moving || s.shades, unit: s.moving ? " moviéndose" : "" };
+  // Cortinas: cuántas abiertas y cuántas cerradas (y las que se mueven o aún no tienen posición).
+  const shades = all.filter((d) => d.type === "shade" && d.scope !== "house");
+  if (shades.length) stats.append(Stat("Cortinas abiertas", scope, () => {
+    let open = 0, closed = 0, moving = 0, unknown = 0;
+    for (const d of shades) {
+      const st = view(d).state;
+      const pos = shadeOpen(d, st);
+      if (st.motion) moving += 1;
+      else if (!pos) unknown += 1;
+      else if (pos.value <= 1) closed += 1;
+      else open += 1;
+    }
+    const note = [closed && `${closed} ${closed === 1 ? "cerrada" : "cerradas"}`, moving && `${moving} en movimiento`,
+      unknown && `${unknown} sin posición`].filter(Boolean).join(" · ");
+    return { value: open, unit: ` de ${shades.length}`, note };
   }));
-  if (sum0.audio) stats.append(Stat("Audio activo", scope, () => {
-    const s = summarize(all, view);
-    return { value: s.audioOn, unit: ` de ${s.audio}` };
+  // Sonido: por cuarto (zonas de sonido), no por cada TV o decodificador.
+  const inMedia = mediaDevicesOf(all);
+  const zones = all.filter((d) => isSound(d) && !inMedia.has(d.id));
+  if (zones.length) stats.append(Stat("Sonido activo", scope, () => {
+    const s = summarize(zones, view);
+    return { value: s.audioOn, unit: ` de ${zones.length}` };
   }));
   for (const d of all.filter((x) => x.type === "sensor").slice(0, 2)) {
     stats.append(Stat(`${d.name} · ${d.room}`, scope, () => {
