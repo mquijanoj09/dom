@@ -97,8 +97,8 @@ function VolumeBar(dev) {
   const mute = canWritable(dev, "mute")
     ? el("button", { type: "button", class: "vb-btn", onclick: () => toggleMute(live(dev)) }, icon("mute"))
     : null;
-  const down = vol?.step ? el("button", { type: "button", class: "vb-btn", "aria-label": `Bajar volumen · ${dev.name}`, onclick: () => stepVolume(live(dev), false) }, el("span", {}, "−")) : null;
-  const up = vol?.step ? el("button", { type: "button", class: "vb-btn", "aria-label": `Subir volumen · ${dev.name}`, onclick: () => stepVolume(live(dev), true) }, el("span", {}, "+")) : null;
+  const down = vol?.step ? el("button", { type: "button", class: "vb-btn", "aria-label": `Bajar volumen · ${dev.name}`, onclick: () => stepVolume(live(dev), false) }, icon("minus")) : null;
+  const up = vol?.step ? el("button", { type: "button", class: "vb-btn", "aria-label": `Subir volumen · ${dev.name}`, onclick: () => stepVolume(live(dev), true) }, icon("plus")) : null;
   const meter = el("i");
   const level = vol?.read ? el("div", { class: "vb-level" }, el("div", { class: "meter", "aria-hidden": "true" }, meter), el("span", { class: "num" })) : el("span", { class: "vb-label" }, "Volumen");
   if (!mute && !down && !up) return null;

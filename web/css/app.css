@@ -1003,6 +1003,7 @@ svg { display: block; }
 }
 .vb-btn:active:not(:disabled) { transform: scale(.92); background: color-mix(in srgb, var(--audio) 22%, var(--surface)); }
 .vb-btn:disabled { opacity: .45; }
+.vb-btn .ico { stroke-width: 2.2; }
 .vb-btn[aria-pressed="true"] { background: var(--audio); color: #fff; }
 .volume-bar .meter { background: var(--line); }
 .volume-bar .meter i { background: var(--audio); }
