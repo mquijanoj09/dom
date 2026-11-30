@@ -1152,23 +1152,24 @@ svg { display: block; }
 
 /* ------------------------------------------------------------------ pantalla de carga
    El foco se enciende, irradia y aparece el nombre; al conectar, la pantalla se desvanece sobre la app.
-   Mismo color de fondo que el arranque de iOS (background_color del manifest), así no hay salto. */
+   Mismo color de fondo que el arranque de iOS (background_color del manifest), así no hay salto.
+   Usa los colores de la app: el negro cálido del tema oscuro, el ámbar de las luces y el crema del texto. */
 .splash {
   position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 6px;
-  background: #141D27; color: #F5F1EA;
+  background: #0E0D0C; color: #F5F1EA;
 }
 .no-splash .splash { display: none; }
 .splash .logo { width: 148px; height: 148px; overflow: visible; }
 .splash .logo * { transform-box: fill-box; transform-origin: center; }
-.splash .bulb { fill: #FFC757; transform-origin: 50% 40%; animation: splash-pop 620ms var(--ease-spring) both, splash-light 520ms var(--ease) 260ms backwards; }
-.splash .rings circle { fill: #FFC757; opacity: 0; animation: splash-ring 1.8s var(--ease) infinite; }
+.splash .bulb { fill: #F4B45A; transform-origin: 50% 40%; animation: splash-pop 620ms var(--ease-spring) both, splash-light 520ms var(--ease) 260ms backwards; }
+.splash .rings circle { fill: #F4B45A; opacity: 0; animation: splash-ring 1.8s var(--ease) infinite; }
 .splash .rings circle:nth-child(1) { animation-delay: 700ms; }
 .splash .rings circle:nth-child(2) { animation-delay: 560ms; }
 .splash .rings circle:nth-child(3) { animation-delay: 420ms; }
 .splash .name { margin: 0; font: 700 38px/1 var(--font-display); letter-spacing: -.03em; animation: splash-name 560ms var(--ease) 380ms both; }
 .splash.out { animation: splash-out 380ms var(--ease) both; pointer-events: none; }
 @keyframes splash-pop { from { opacity: 0; transform: scale(.55); } }
-@keyframes splash-light { from { fill: #4A4334; } }
+@keyframes splash-light { from { fill: #3A3126; } }
 @keyframes splash-ring { 0% { opacity: 0; transform: scale(.85); } 30% { opacity: .16; } 100% { opacity: 0; transform: scale(1.18); } }
 @keyframes splash-name { from { opacity: 0; transform: translateY(10px); } }
 @keyframes splash-out { to { opacity: 0; transform: scale(1.04); } }
