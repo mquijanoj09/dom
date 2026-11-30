@@ -205,6 +205,12 @@ def load_config(path: Path) -> dict[str, Any]:
                 f"'{dev_id}' (light) necesita al menos 'press', 'feedback' o 'level'"
                 " (o, solo para el plano, 'fixtures' o 'plan' con \"verified\": false)"
             )
+        # 'on_by_level': el dimmer no obedece a un botón de prender; se prende fijando el nivel (on_level, 100 por
+        # defecto) y se apaga con 0. Necesita 'level_set' (el analógico que fija el nivel) y 'level' (su estado).
+        if "on_by_level" in dev:
+            if kind != "light" or not dev.get("level_set") or "level" not in dev:
+                raise ConfigError(f"'{dev_id}'.on_by_level solo va en una luz con 'level_set' y 'level'")
+            dev["on_level"] = _as_float(dev.get("on_level", 100), f"'{dev_id}'.on_level")
         if kind == "light" and "level_set" in dev and "level" not in dev:
             raise ConfigError(f"'{dev_id}': 'level_set' necesita también 'level' para confirmar el nivel")
         if kind == "light" and "cct_set" in dev and "cct" not in dev:
@@ -426,7 +432,7 @@ class House:
         caps: dict[str, Any] = {}
         if kind == "light":
             if any(k in dev for k in ("press", "feedback", "level")):  # sin joins (solo plano) no hay nada que ofrecer
-                caps["onOff"] = {"read": "feedback" in dev or "level" in dev, "write": "press" in dev}
+                caps["onOff"] = {"read": "feedback" in dev or "level" in dev, "write": "press" in dev or bool(dev.get("on_by_level"))}
             if "level" in dev:
                 caps["brightness"] = {"read": True, "write": "level_set" in dev, "min": 0, "max": 100, "unit": "%"}
             if "cct" in dev:
@@ -637,6 +643,14 @@ class House:
         dev = self._ready_for(dev_id)
         kind = dev["type"]
         if kind == "light":
+            if "press" not in dev and dev.get("on_by_level"):
+                current = self.state_of(dev).get("on")
+                if action not in ("toggle", "on", "off"):
+                    raise web.HTTPBadRequest(text=f"La acción '{action}' no existe para '{dev_id}'")
+                want = (not current) if action == "toggle" else action == "on"
+                if current is None or bool(current) != want:
+                    self._light_to_level(dev, dev["on_level"] if want else 0)
+                return
             if "press" not in dev:
                 raise web.HTTPBadRequest(text=f"'{dev_id}' es solo de lectura: no tiene join 'press'")
             await self._toggle(dev, "press", self.state_of(dev).get("on"), action)
@@ -791,6 +805,11 @@ class House:
             raise web.HTTPBadRequest(text=f"'{name}' debe estar entre {lo:g} y {hi:g}")
         return value
 
+    def _light_to_level(self, dev: dict[str, Any], pct: float) -> None:
+        """Prende (nivel) o apaga (0) una luz que se maneja fijando su nivel."""
+        self._send_analog_once(dev["level_set"], round(pct / 100 * dev.get("level_max", 65535)))
+        log.info("nivel %s -> %s %%", dev["id"], pct)
+
     def _send_analog_once(self, join: int, raw: int) -> None:
         # La librería guarda los analógicos fijados y los repite al reconectar. Para un volumen o un
         # nivel eso sería repetir una orden vieja, así que lo olvidamos apenas se envía.
@@ -904,6 +923,12 @@ class House:
         sent = skipped = 0
         for dev in devices:
             current = self.state_of(dev).get(state_key)
+            if join_key == "press" and "press" not in dev and dev.get("on_by_level") and current is not None:
+                if current != want:
+                    self._ready_for(dev["id"])
+                    self._light_to_level(dev, dev["on_level"] if want else 0)
+                    sent += 1
+                continue
             if join_key not in dev or current is None:
                 skipped += 1  # sin botón o sin estado no hay forma segura de dejarlo como se pidió
                 continue
