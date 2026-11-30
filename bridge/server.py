@@ -262,6 +262,8 @@ def load_config(path: Path) -> dict[str, Any]:
                 isinstance(panes.get(k), (int, float)) and 0 < panes[k] < 1 for k in panes
             ) or not set(panes) <= {"split", "top", "bottom"}:
                 raise ConfigError(f"'{dev_id}'.panes debe ser {{\"split\", \"top\", \"bottom\"}} con valores entre 0 y 1, en una cortina")
+        if "members_sequential" in dev and (kind != "shade" or not dev.get("members")):
+            raise ConfigError(f"'{dev_id}'.members_sequential solo va en un grupo de cortinas ('members')")
         if "members_delay_s" in dev:
             dev["members_delay_s"] = _as_float(dev["members_delay_s"], f"'{dev_id}'.members_delay_s")
         if "members_direct" in dev and (kind != "shade" or not dev.get("members")):
@@ -369,6 +371,7 @@ class House:
         self._motion: dict[str, tuple[str, asyncio.TimerHandle, float, float | None]] = {}
         # Cortinas sin sensor con 'travel_s': posición estimada por tiempo, en %. None = aún no se sabe.
         self._estimate: dict[str, float | None] = {}
+        self._group_tasks: dict[str, asyncio.Task[None]] = {}  # secuencias de grupos de cortinas en curso
         if not demo:
             self._estimate.update(self._load_estimates())
 
@@ -664,6 +667,9 @@ class House:
             if action not in dev:
                 raise web.HTTPBadRequest(text=f"La cortina '{dev_id}' no tiene join '{action}'")
             members = [self.devices[m] for m in dev.get("members", [])]
+            if members and dev.get("members_sequential"):
+                await self._group_sequence(dev, members, action)
+                return
             if members and dev.get("members_direct"):
                 # El botón del grupo en el programa corta el recorrido a los ~16 s con un Parar general, y las
                 # cortinas de 20 s quedan a medias. Cada una recibe su propia orden, que sí completa el recorrido.
@@ -730,6 +736,37 @@ class House:
             await asyncio.sleep(0.1)
         finally:
             self.panel._write(build_smart_digital(ref["so"], ref["join"], False))  # noqa: SLF001
+
+    async def _group_sequence(self, dev: dict[str, Any], members: list[dict[str, Any]], action: str) -> None:
+        """Grupo de cortinas de a una: cada cortina arranca cuando termina la anterior (los motores no
+        arrancan todos a la vez). La orden vuelve de inmediato; 'stop' corta la secuencia y para a todas."""
+        old = self._group_tasks.pop(dev["id"], None)
+        if old and not old.done():
+            old.cancel()
+        if action == "stop":
+            for member in members:
+                if "stop" in member:
+                    await self.panel.pulse(member["stop"])
+                self._set_motion(member, None)
+            self._set_motion(dev, None)
+            return
+
+        async def run() -> None:
+            try:
+                self._set_motion(dev, action)
+                for member in members:
+                    if action not in member:
+                        continue
+                    await self.panel.pulse(member[action])
+                    self._set_motion(member, action)
+                    self._set_motion(dev, action)  # el grupo sigue "en movimiento" hasta la última
+                    await asyncio.sleep(member.get("travel_s", DEFAULT_TRAVEL_S) + 0.7)
+            finally:
+                self._set_motion(dev, None)
+
+        task = asyncio.get_running_loop().create_task(run())
+        self._group_tasks[dev["id"]] = task
+        task.add_done_callback(lambda t: t.cancelled() or t.exception())  # no dejar errores sin leer
 
     async def _media_off(self, dev: dict[str, Any]) -> None:
         """Apagar de una zona de medios: el Apagado del menú y los apagados de sonido, TV y decodificador."""
