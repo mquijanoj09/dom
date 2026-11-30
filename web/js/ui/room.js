@@ -148,12 +148,13 @@ function RoomOverview(room, categories, scope, { goTo }) {
   scope.watch("link", renderHero);
   renderHero();
 
-  // Ambientes propios del cuarto, arriba de todo.
+  // Ambientes propios del cuarto, al final.
   const scenes = roomScenesOf(store.house, room);
   const sceneRow = scenes.length
     ? el("div", { class: "ov-scenes" }, el("p", { class: "eyebrow" }, "Ambientes"), el("div", { class: "scenes" }, ...scenes.map((sc) => SceneButton(sc, scope))))
     : null;
-  return el("section", { class: "section overview", "aria-label": `Resumen de ${room.name}` }, sceneRow, hero, el("div", { class: "ov-rows" }, ...rows));
+  // Orden: primero cada categoría (iluminación, cortinas, sonido), luego todo el cuarto y al final los ambientes.
+  return el("section", { class: "section overview", "aria-label": `Resumen de ${room.name}` }, el("div", { class: "ov-rows" }, ...rows), hero, sceneRow);
 }
 
 /** Contenido de la barra de abajo: los filtros del cuarto y, separado, el acceso a las demás zonas. */
