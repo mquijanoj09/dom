@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Dom</title>
 <meta name="apple-mobile-web-app-title" content="Dom">
 <meta name="theme-color" content="#F3F0EA" media="(prefers-color-scheme: light)">
@@ -15,6 +15,14 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/app.css">
 <link rel="modulepreload" href="/js/main.js">
+<script>
+  // Sin zoom: pellizco (Safari de iOS ignora user-scalable=no, así que se frenan los gestos) y doble toque (touch-action en el CSS).
+  (function () {
+    var stop = function (e) { e.preventDefault(); };
+    ["gesturestart", "gesturechange", "gestureend"].forEach(function (t) { document.addEventListener(t, stop, { passive: false }); });
+    document.addEventListener("touchmove", function (e) { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  })();
+</script>
 <script>
   // La pantalla de carga sale una vez por sesión: si iOS recarga la app, no vuelve a aparecer.
   try { if (sessionStorage.getItem("dom-splash")) document.documentElement.classList.add("no-splash"); } catch (e) {}

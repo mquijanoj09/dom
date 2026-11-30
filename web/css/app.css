@@ -99,6 +99,8 @@ body {
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
 button, input { font: inherit; color: inherit; }
+html { touch-action: manipulation; -webkit-text-size-adjust: 100%; } /* sin zoom por doble toque */
+input { font-size: 16px; } /* iOS hace zoom al enfocar un campo menor de 16 px */
 button { cursor: pointer; -webkit-user-select: none; user-select: none; }
 button:disabled { cursor: not-allowed; }
 a { color: inherit; }
@@ -521,6 +523,14 @@ svg { display: block; }
 /* El nombre de cada luz toma su tono: cálida en ámbar, blanca en blanco frío, multicolor en rosado. */
 /* Colores de tono: los usan el nombre de la luz en el plano y el punto "Luces" de la leyenda. */
 .viz { --tone-warm: color-mix(in srgb, var(--lamp) 70%, var(--ink)); --tone-white: color-mix(in srgb, #9FB8D6 30%, var(--ink)); --tone-color: color-mix(in srgb, rgb(236 132 220) 75%, var(--ink)); }
+/* Puntos de la leyenda (claros, no el color del texto) y luz blanca legible en modo claro. */
+.viz { --dot-warm: var(--lamp); --dot-white: #B9CCE6; --dot-color: rgb(236 132 220); }
+@media (prefers-color-scheme: dark) { .viz { --dot-white: #E7EEF8; } }
+.viz .legend .cat-dot { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent); }
+@media (prefers-color-scheme: light) {
+  .viz-node[data-tone="white"] .viz-bulb { stroke: color-mix(in srgb, var(--ink) 45%, transparent); }
+  .viz-node[data-tone="white"][data-on="true"] .viz-bulb { filter: drop-shadow(0 0 5px rgba(110, 150, 205, .9)); }
+}
 .viz-label.light.tone-warm { fill: var(--tone-warm); }
 .viz-label.light.tone-white, .viz-label.light.tone-neutral { fill: var(--tone-white); }
 .viz-label.light.tone-color { fill: var(--tone-color); }

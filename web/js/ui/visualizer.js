@@ -95,6 +95,7 @@ function lampNode(dev, defs, { x, y, glowR, pendant, cord = 0 }, scope) {
     glow.style.opacity = String(lvl * 0.85);
     if (pool) pool.style.opacity = String(lvl * 0.8);
     g.dataset.on = String(Boolean(v.state.on));
+    g.dataset.tone = d.tone || "warm"; // el CSS distingue la luz blanca, que en modo claro casi no se ve
     g.dataset.pending = String(v.pending);
     // Apagada conserva un toque de su tono, para distinguir en el plano la luz cálida de la blanca.
     const rgb = lightRgb(d, v.state);
@@ -499,9 +500,9 @@ function floorPlan(room, scope) {
  */
 function toneSwatch(room) {
   const tones = [...new Set(room.devices.filter((d) => d.type === "light").map((d) => (d.tone === "neutral" ? "white" : d.tone || "warm")))];
-  if (tones.length === 1) return `var(--tone-${tones[0]})`;
+  if (tones.length === 1) return `var(--dot-${tones[0]})`;
   const step = 100 / tones.length;
-  return `linear-gradient(135deg, ${tones.map((t, i) => `var(--tone-${t}) ${i * step}% ${(i + 1) * step}%`).join(", ")})`;
+  return `linear-gradient(135deg, ${tones.map((t, i) => `var(--dot-${t}) ${i * step}% ${(i + 1) * step}%`).join(", ")})`;
 }
 
 /** RoomVisualizer2D: devuelve el bloque visual del cuarto. */
