@@ -17,9 +17,11 @@ const view = (d) => viewOf(store.devices.get(d.id) || d);
 /** Estado corto para el acceso rápido de un cuarto. */
 function tileStatus(sum) {
   const parts = [];
-  if (sum.lightsKnown) parts.push(sum.lightsOn ? `${sum.lightsOn} ${sum.lightsOn === 1 ? "luz" : "luces"}` : "Apagado");
+  if (sum.lightsOn) parts.push(`${sum.lightsOn} ${sum.lightsOn === 1 ? "luz" : "luces"}`);
   if (sum.moving) parts.push("Cortina en movimiento");
   if (sum.audioOn) parts.push(sum.audioSource || "Sonido");
+  // "Apagado" solo si de verdad no hay nada prendido (antes salía "Apagado · Blu-ray").
+  if (!parts.length && sum.lightsKnown) parts.push("Apagado");
   // Nada informa su estado: al menos decir qué hay, en vez de "Sin dispositivos".
   if (!parts.length && sum.lights) parts.push(sum.lights === 1 ? "1 luz" : `${sum.lights} luces`);
   if (!parts.length && sum.shades) parts.push(sum.shades === 1 ? "1 cortina" : `${sum.shades} cortinas`);
