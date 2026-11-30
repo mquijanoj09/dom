@@ -26,6 +26,32 @@ function press(btn, action) {
   };
 }
 
+/**
+ * Mantener hundido: da un paso al tocar y, si se sigue sosteniendo, lo repite hasta soltar (volumen).
+ * Cada repetición espera a que la anterior termine, así no se amontonan órdenes en el puente.
+ */
+export function holdRepeat(btn, run, { delay = 420, every = 90 } = {}) {
+  let timer = null;
+  let held = false;
+  const stop = () => { held = false; clearTimeout(timer); };
+  const loop = async () => {
+    if (!held) return;
+    await run();
+    if (held) timer = setTimeout(loop, every);
+  };
+  btn.addEventListener("pointerdown", (e) => {
+    if (e.button || btn.disabled) return;
+    held = true;
+    btn.setPointerCapture?.(e.pointerId);
+    navigator.vibrate?.(6);
+    run();
+    timer = setTimeout(loop, delay);
+  });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach((t) => btn.addEventListener(t, stop));
+  btn.addEventListener("contextmenu", (e) => e.preventDefault()); // el toque largo no abre el menú del navegador
+  btn.addEventListener("click", (e) => { if (e.detail === 0 && !btn.disabled) run(); }); // teclado: un paso por pulsación
+}
+
 function key(dev, name, { cls = "", label = null, iconName = null } = {}) {
   const btn = el("button", { type: "button", class: `rk ${cls}`.trim(), "aria-label": `${KEY_LABEL[name] || name} · ${dev.name}` });
   btn.append(iconName ? icon(iconName) : el("span", {}, label ?? KEY_LABEL[name]));

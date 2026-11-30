@@ -7,6 +7,7 @@ import { createSlider } from "./slider.js";
 import { store, viewOf, canAct, targetOf } from "../store.js";
 import { cap, canRead, sourceName } from "../model.js";
 import { stepVolume, playback, channel } from "../commands.js";
+import { holdRepeat } from "./tv.js";
 
 const live = (dev) => store.devices.get(dev.id) || dev;
 const isOn = (dev, st) => (canRead(dev, "onOff") ? Boolean(st.on) : true);
@@ -37,8 +38,10 @@ export function volumeControl(dev, { vertical = false } = {}) {
   // Solo subir y bajar: el nivel (si se conoce) se muestra, pero se cambia por pasos.
   const meter = el("i");
   const label = el("span", { class: "num", style: { fontSize: "var(--t-xs)", color: "var(--ink-3)" } });
-  const down = el("button", { class: "btn quiet", type: "button", "aria-label": `Bajar volumen de ${dev.name}`, onclick: () => stepVolume(live(dev), false) }, "−");
-  const up = el("button", { class: "btn quiet", type: "button", "aria-label": `Subir volumen de ${dev.name}`, onclick: () => stepVolume(live(dev), true) }, "+");
+  const down = el("button", { class: "btn quiet", type: "button", "aria-label": `Bajar volumen de ${dev.name}` }, "−");
+  const up = el("button", { class: "btn quiet", type: "button", "aria-label": `Subir volumen de ${dev.name}` }, "+");
+  holdRepeat(down, () => stepVolume(live(dev), false));
+  holdRepeat(up, () => stepVolume(live(dev), true));
   const mid = vol.read
     ? el("div", { style: { display: "grid", gap: "6px" } }, el("div", { class: "meter", "aria-hidden": "true" }, meter), label)
     : el("span", { class: "note", style: { textAlign: "center" } }, "Volumen");

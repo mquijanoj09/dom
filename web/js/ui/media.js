@@ -12,7 +12,7 @@ import { el, icon } from "./dom.js";
 import { store, viewOf, canAct } from "../store.js";
 import { cap, canRead } from "../model.js";
 import { selectSource, mediaControl, soundMode, toggleMute, stepVolume, mediaOff } from "../commands.js";
-import { RemoteKeys } from "./tv.js";
+import { RemoteKeys, holdRepeat } from "./tv.js";
 
 const live = (dev) => store.devices.get(dev.id) || dev;
 
@@ -92,8 +92,11 @@ function VolumeBar(dev) {
   const mute = canWritable(dev, "mute")
     ? el("button", { type: "button", class: "vb-btn", onclick: () => toggleMute(live(dev)) }, icon("mute"))
     : null;
-  const down = vol?.step ? el("button", { type: "button", class: "vb-btn", "aria-label": `Bajar volumen · ${dev.name}`, onclick: () => stepVolume(live(dev), false) }, icon("minus")) : null;
-  const up = vol?.step ? el("button", { type: "button", class: "vb-btn", "aria-label": `Subir volumen · ${dev.name}`, onclick: () => stepVolume(live(dev), true) }, icon("plus")) : null;
+  const down = vol?.step ? el("button", { type: "button", class: "vb-btn", "aria-label": `Bajar volumen · ${dev.name}` }, icon("minus")) : null;
+  const up = vol?.step ? el("button", { type: "button", class: "vb-btn", "aria-label": `Subir volumen · ${dev.name}` }, icon("plus")) : null;
+  // Mantener hundido sigue subiendo o bajando el volumen hasta soltar.
+  if (down) holdRepeat(down, () => stepVolume(live(dev), false));
+  if (up) holdRepeat(up, () => stepVolume(live(dev), true));
   const meter = el("i");
   const level = vol?.read ? el("div", { class: "vb-level" }, el("div", { class: "meter", "aria-hidden": "true" }, meter), el("span", { class: "num" })) : el("span", { class: "vb-label" }, "Volumen");
   if (!mute && !down && !up) return null;

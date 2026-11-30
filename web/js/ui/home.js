@@ -224,7 +224,9 @@ function HouseLightsControl(all, scope) {
 }
 
 function HouseAudioControl(all, scope) {
-  const zones = all.filter(isSound);
+  // Una zona por cuarto con sonido: las TV y decodificadores ya están dentro del panel de medios de su cuarto.
+  const inMedia = mediaDevicesOf(all);
+  const zones = all.filter((d) => isSound(d) && !inMedia.has(d.id));
   const power = zones.filter((d) => canWrite(d, "onOff") && canRead(d, "onOff"));
   const mute = zones.filter((d) => canWrite(d, "mute") && canRead(d, "mute"));
   if (!power.length && !mute.length) return null;
