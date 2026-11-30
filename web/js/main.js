@@ -13,6 +13,7 @@ import { navigate, onRouteChange } from "./nav.js";
 import { initSheet, closeSheet } from "./ui/sheet.js";
 import { HomeOverview } from "./ui/home.js";
 import { RoomDetail, forgetRoomFilters } from "./ui/room.js";
+import { AllDevices, ALL_KINDS } from "./ui/all.js";
 import { Sidebar, Topbar, Banners, ComingSoon3D } from "./ui/shell.js";
 
 const $ = (id) => document.getElementById(id);
@@ -25,6 +26,8 @@ function parseRoute() {
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   if (parts[0] === "3d") return { mode: "3d", room: null };
   if (parts[0] === "room" && parts[1]) return { mode: "2d", room: decodeURIComponent(parts[1]) };
+  // Toda la casa por categoría: #/all/luces, #/all/sonido, #/all/cortinas.
+  if (parts[0] === "all" && parts[1]) return { mode: "2d", room: null, all: parts[1] };
   return { mode: "2d", room: null };
 }
 
@@ -35,7 +38,7 @@ const nav = {
 };
 
 const VIEWS = {
-  "2d": (route, s) => (route.room ? RoomDetail(route.room, s) : HomeOverview(s)),
+  "2d": (route, s) => (route.room ? RoomDetail(route.room, s) : route.all ? AllDevices(route.all, s) : HomeOverview(s)),
   "3d": () => ComingSoon3D(nav),
 };
 
@@ -76,7 +79,8 @@ function render({ animate = true } = {}) {
   $("view").replaceChildren(content);
 
   const room = route.room && roomsOf(store.house).find((r) => r.id === route.room);
-  document.title = route.mode === "3d" ? `3D · ${store.house.name}` : room ? `${room.name} · ${store.house.name}` : store.house.name;
+  const page = route.all && ALL_KINDS[route.all]?.title;
+  document.title = route.mode === "3d" ? `3D · ${store.house.name}` : room ? `${room.name} · ${store.house.name}` : page ? `${page} · ${store.house.name}` : store.house.name;
 
   if (sameRoute) {
     window.scrollTo(0, scrollY); // un snapshot nuevo (reconexión) no debe mover la pantalla

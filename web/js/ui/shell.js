@@ -8,6 +8,7 @@ import { roomsOf, roomGroups, roomIcon, canRead, summarize, roomStatusText, acti
 import { token } from "../api.js";
 import { StatusIndicator } from "./misc.js";
 import { openSheet } from "./sheet.js";
+import { ALL_KINDS } from "./all.js";
 
 const view = (d) => viewOf(store.devices.get(d.id) || d);
 const litCount = (room) => room.devices.filter((d) => d.type === "light" && canRead(d, "onOff") && view(d).state.on).length;
@@ -47,7 +48,7 @@ export function Sidebar(route, nav, scope) {
       el("h1", {}, house.name),
       el("div", { class: "line" }, StatusIndicator(scope), house.demo ? el("span", { class: "badge-demo" }, "DEMO") : null)),
     el("nav", { "aria-label": "Secciones" },
-      el("a", { href: "#/", "aria-current": route.mode === "2d" && !route.room ? "page" : null }, icon("home", "sm"), el("span", { class: "t" }, "Inicio")),
+      el("a", { href: "#/", "aria-current": route.mode === "2d" && !route.room && !route.all ? "page" : null }, icon("home", "sm"), el("span", { class: "t" }, "Inicio")),
       rooms.length ? el("p", { class: "eyebrow label" }, "Zonas") : null,
       ...main.map(link),
       others.length ? el("p", { class: "eyebrow label" }, "Otros") : null,
@@ -58,9 +59,10 @@ export function Sidebar(route, nav, scope) {
 
 export function Topbar(route, nav) {
   const room = route.room ? roomsOf(store.house).find((r) => r.id === route.room) : null;
-  const title = route.mode === "3d" ? "Modo 3D" : room ? room.name : store.house.name;
+  const all = route.all ? ALL_KINDS[route.all] : null;
+  const title = route.mode === "3d" ? "Modo 3D" : room ? room.name : all ? all.title : store.house.name;
   return [
-    room && route.mode === "2d"
+    (room || all) && route.mode === "2d"
       ? el("a", { class: "icon-btn", href: "#/", "aria-label": "Volver al inicio" }, icon("back"))
       : el("span", { class: "icon-btn", "aria-hidden": "true" }, icon(route.mode === "3d" ? "cube" : "home")),
     el("span", { class: "title" }, title),

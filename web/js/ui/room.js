@@ -5,11 +5,11 @@
 
 import { el, icon } from "./dom.js";
 import { store, viewOf, canAct } from "../store.js";
-import { roomsOf, roomScenesOf, summarize, roomStatusText, CATEGORIES, cap, canRead, canWrite, shadeStateText, audioStateText, tvStateText, formatReading } from "../model.js";
+import { roomsOf, summarize, roomStatusText, CATEGORIES, cap, canRead, canWrite, shadeStateText, audioStateText, tvStateText, formatReading } from "../model.js";
 import { roomLights, controllableLights, roomOn, roomOff, roomShades, tvPower } from "../commands.js";
 import { LightControl, LightDetail, hasAdvancedLight } from "./lights.js";
 import { CurtainControl } from "./curtains.js";
-import { SensorReading, SceneButton } from "./misc.js";
+import { SensorReading } from "./misc.js";
 import { RoomVisualizer2D } from "./visualizer.js";
 import { SoundPanel } from "./sound.js";
 import { mediaDevicesOf } from "./media.js";
@@ -150,13 +150,8 @@ function RoomOverview(room, categories, scope, { goTo }) {
   scope.watch("link", renderHero);
   renderHero();
 
-  // Ambientes propios del cuarto, al final.
-  const scenes = roomScenesOf(store.house, room);
-  const sceneRow = scenes.length
-    ? el("div", { class: "ov-scenes" }, el("p", { class: "eyebrow" }, "Ambientes"), el("div", { class: "scenes" }, ...scenes.map((sc) => SceneButton(sc, scope))))
-    : null;
-  // Orden: primero cada categoría (iluminación, cortinas, sonido), luego todo el cuarto y al final los ambientes.
-  return el("section", { class: "section overview", "aria-label": `Resumen de ${room.name}` }, el("div", { class: "ov-rows" }, ...rows), hero, sceneRow);
+  // Orden: primero cada categoría (iluminación, cortinas, sonido) y luego todo el cuarto.
+  return el("section", { class: "section overview", "aria-label": `Resumen de ${room.name}` }, el("div", { class: "ov-rows" }, ...rows), hero);
 }
 
 /** Contenido de la barra de abajo: los filtros del cuarto y, separado, el acceso a las demás zonas. */

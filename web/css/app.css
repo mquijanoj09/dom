@@ -549,6 +549,24 @@ svg { display: block; }
 }
 .card.wide { grid-column: 1 / -1; }
 .card-head { display: flex; align-items: center; gap: var(--s3); min-height: 48px; }
+/* Cabecera que lleva a otra página (tarjetas de "Toda la casa"): toda la franja se puede tocar. */
+.card-head.openable { position: relative; }
+.card-link { display: grid; place-items: center; width: 36px; height: 36px; margin-left: auto; flex: none; border-radius: 50%; color: var(--ink-3); }
+.card-link::before { content: ""; position: absolute; inset: -6px; }
+.card-head.openable:active { opacity: .7; }
+/* Página de toda la casa por categoría */
+.all-page .all-actions { margin: var(--s4) 0 var(--s2); }
+.all-page .all-actions .btn { flex: 1; min-width: 0; }
+.all-section { display: grid; gap: var(--s3); }
+/* En "Todo el sonido" cada cuarto va compacto: medios, volumen y Apagar. El control remoto está en el cuarto. */
+.all-page .media-stage-box, .all-page .media-modes { display: none; }
+.all-page .volume-bar { position: static; }
+.all-room {
+  position: relative; display: flex; align-items: center; gap: var(--s3); min-height: 52px; padding: 6px var(--s3) 6px 6px;
+  border-radius: var(--r-md); background: var(--sunk); color: var(--ink); text-decoration: none; font-weight: 650;
+}
+.all-room .glyph { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--surface); color: var(--ink-2); }
+.all-room .t { flex: 1; min-width: 0; }
 .card-head .text { flex: 1; min-width: 0; }
 .card-head .name { display: block; font-weight: 650; font-size: var(--t-h3); line-height: 1.2; letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .card-head .state { display: flex; align-items: center; gap: 6px; margin-top: 2px; font-size: var(--t-sm); color: var(--ink-2); }

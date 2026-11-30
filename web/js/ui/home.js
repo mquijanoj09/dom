@@ -3,9 +3,9 @@
 
 import { el, icon, activityRing } from "./dom.js";
 import { store, viewOf, canAct, isPending } from "../store.js";
-import { roomsOf, roomGroups, scenesOf, houseControlsOf, summarize, roomStatusText, activeKinds, roomIcon, greeting, canRead, canWrite, sourceName, isSound, isPlanOnly } from "../model.js";
+import { roomsOf, roomGroups, houseControlsOf, summarize, roomStatusText, activeKinds, roomIcon, greeting, canRead, canWrite, sourceName, isSound, isPlanOnly } from "../model.js";
 import { toggleLight, tvPower, houseLights, houseAudio, controllableLights } from "../commands.js";
-import { SceneButton, StatusIndicator } from "./misc.js";
+import { StatusIndicator } from "./misc.js";
 import { openSheet } from "./sheet.js";
 import { RoomList } from "./shell.js";
 import { CurtainControl, ShadeGroupControl } from "./curtains.js";
@@ -139,6 +139,18 @@ function ActiveNow(rooms, scope) {
   return section;
 }
 
+/**
+ * Hace que la cabecera de una tarjeta de "Toda la casa" lleve a su página (todas las luces, todo el sonido,
+ * todas las cortinas). Los botones de la tarjeta siguen funcionando como antes.
+ */
+function openable(card, key, title) {
+  if (!card) return null;
+  const head = card.querySelector(".card-head");
+  head.classList.add("openable");
+  head.append(el("a", { class: "card-link", href: `#/all/${key}`, "aria-label": `Ver ${title.toLowerCase()} de la casa` }, icon("chevron", "sm")));
+  return card;
+}
+
 /** Tarjeta para toda la casa: icono, nombre, estado y acciones. */
 function HouseCard({ iconName, tone, name, scope, watchIds, render }) {
   const stateText = el("span", { class: "state" });
@@ -233,7 +245,6 @@ export function HomeOverview(scope) {
   const house = store.house;
   const rooms = roomsOf(house);
   const { main, others } = roomGroups(house);
-  const scenes = scenesOf(house);
   const general = houseControlsOf(house);
   const all = rooms.flatMap((r) => r.devices);
 
@@ -276,18 +287,13 @@ export function HomeOverview(scope) {
       ? el("nav", { class: "room-tiles", "aria-label": "Zonas" }, ...main.map((r) => RoomTile(r, scope)), others.length ? OthersTile(others, scope) : null)
       : el("div", { class: "empty" }, el("b", {}, "Todavía no hay cuartos"), "Agrega dispositivos con su 'room' en la configuración del puente.")));
 
-  if (scenes.length) {
-    out.append(el("section", { class: "section", "aria-labelledby": "scenes-h" },
-      el("div", { class: "section-head" }, el("h2", { id: "scenes-h" }, "Ambientes"), el("span", { class: "count" }, `${scenes.length}`)),
-      el("div", { class: "scenes" }, ...scenes.map((s) => SceneButton(s, scope)))));
-  }
-
-  out.append(ActiveNow(rooms, scope));
-
-  const grid = el("div", { class: "grid" }, HouseLightsControl(all, scope), HouseAudioControl(all, scope));
+  // Orden: Zonas, Toda la casa, Encendido ahora y Resumen.
+  const grid = el("div", { class: "grid" },
+    openable(HouseLightsControl(all, scope), "luces", "Todas las luces"),
+    openable(HouseAudioControl(all, scope), "sonido", "Todo el sonido"));
   for (const d of general) {
     // Un grupo de cortinas no se dibuja como ventana: cada una está en su propia posición.
-    if (d.type === "shade") grid.append(d.members?.length ? ShadeGroupControl(d, scope) : CurtainControl(d, scope));
+    if (d.type === "shade") grid.append(openable(d.members?.length ? ShadeGroupControl(d, scope) : CurtainControl(d, scope), "cortinas", "Todas las cortinas"));
     else if (d.type === "light") grid.append(LightControl(d, scope));
     else if (isSound(d)) grid.append(SoundPanel(d, scope));
   }
@@ -297,6 +303,8 @@ export function HomeOverview(scope) {
       el("p", { id: "general-d", class: "section-sub" }, "Controles que actúan sobre varios cuartos a la vez."),
       grid));
   }
+
+  out.append(ActiveNow(rooms, scope));
 
   if (stats.childElementCount) {
     out.append(el("section", { class: "section", "aria-labelledby": "stats-h" },
