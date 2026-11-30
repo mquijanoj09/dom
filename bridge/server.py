@@ -262,6 +262,8 @@ def load_config(path: Path) -> dict[str, Any]:
                 isinstance(panes.get(k), (int, float)) and 0 < panes[k] < 1 for k in panes
             ) or not set(panes) <= {"split", "top", "bottom"}:
                 raise ConfigError(f"'{dev_id}'.panes debe ser {{\"split\", \"top\", \"bottom\"}} con valores entre 0 y 1, en una cortina")
+        if "members_delay_s" in dev:
+            dev["members_delay_s"] = _as_float(dev["members_delay_s"], f"'{dev_id}'.members_delay_s")
         if "members_direct" in dev and (kind != "shade" or not dev.get("members")):
             raise ConfigError(f"'{dev_id}'.members_direct solo va en un grupo de cortinas ('members')")
         # Estado del motor que da el programa (módulo de relés): en alto mientras sube, baja o está parado.
@@ -665,12 +667,18 @@ class House:
             if members and dev.get("members_direct"):
                 # El botón del grupo en el programa corta el recorrido a los ~16 s con un Parar general, y las
                 # cortinas de 20 s quedan a medias. Cada una recibe su propia orden, que sí completa el recorrido.
-                for member in members:
-                    if action in member:
-                        await self.panel.pulse(member[action])
+                # Los motores no arrancan si se mandan los cuatro a la vez (de a uno sí): se escalonan.
+                gap = float(dev.get("members_delay_s", 0))
+                for i, member in enumerate(members):
+                    if action not in member:
+                        continue
+                    await self.panel.pulse(member[action])
+                    self._set_motion(member, None if action == "stop" else action)
+                    if gap and action != "stop" and i < len(members) - 1:
+                        await asyncio.sleep(gap)
             else:
                 await self.panel.pulse(dev[action])
-            for target in (dev, *members):
+            for target in (dev, *([] if dev.get("members_direct") else members)):
                 self._set_motion(target, None if action == "stop" else action)
         elif kind in MEDIA and action in ("toggle", "on", "off"):
             await self._power(dev, action)
