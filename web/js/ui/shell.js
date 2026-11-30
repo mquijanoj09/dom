@@ -131,11 +131,31 @@ export function Banners() {
     }
     return null;
   };
+  // Sin conexión o conectando: ventana al centro con el fondo oscurecido, que bloquea toda la app (como la
+  // de Crestron) hasta que haya conexión. Los demás avisos (solo lectura, demo) siguen como tarjeta arriba.
+  const blocking = (b) => b && (b[0] === "bad" || b[0] === "warn");
+  const gate = el("div", { class: "gate", role: "alertdialog", "aria-modal": "true", "aria-labelledby": "gate-t", hidden: true });
+  document.body.append(gate);
+  const app = document.getElementById("app");
+  const setGate = (b) => {
+    const on = Boolean(blocking(b));
+    if (on) {
+      const failing = b[0] === "bad" && b[1] === "alert"; // el procesador no responde: no es una espera
+      gate.replaceChildren(el("div", { class: "gate-card", dataset: { tone: b[0] } },
+        failing ? icon("alert", "lg") : el("span", { class: "spinner gate-spin", "aria-hidden": "true" }),
+        el("b", { id: "gate-t" }, b[2]),
+        el("p", {}, failing ? b[3] : "Intentando conectar… no se puede usar la app hasta que se conecte.")));
+    }
+    gate.hidden = !on;
+    // Nada detrás recibe toques, foco ni lector de pantalla mientras está la ventana.
+    if (app) app.inert = on;
+  };
   const show = (b) => {
     const key = b ? b[2] : "";
     if (key === shown) return; // el mismo aviso no se vuelve a dibujar ni a animar
     shown = key;
-    box.replaceChildren(b ? el("div", { class: "banner", dataset: { tone: b[0] }, role: b[0] === "bad" ? "alert" : null },
+    setGate(b);
+    box.replaceChildren(b && !blocking(b) ? el("div", { class: "banner", dataset: { tone: b[0] }, role: null },
       icon(b[1]), el("div", {}, el("b", {}, b[2]), b[3])) : "");
   };
   const update = () => {
