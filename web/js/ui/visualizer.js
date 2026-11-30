@@ -15,6 +15,7 @@ import { toggleLight } from "../commands.js";
 
 const live = (dev) => store.devices.get(dev.id) || dev;
 let uid = 0;
+const COOL_GLOW_RGB = "96 156 255"; // resplandor de la luz blanca en modo claro
 
 function trunc(text, n) {
   return text.length > n ? text.slice(0, n - 1) + "…" : text;
@@ -91,7 +92,10 @@ function lampNode(dev, defs, { x, y, glowR, pendant, cord = 0 }, scope) {
     const d = live(dev);
     const v = viewOf(d);
     const lvl = lightLevel(d, v.state);
-    tint(lightRgb(d, v.state));
+    // La luz blanca es casi blanca sobre el fondo crema del modo claro y su resplandor no se vería: ahí se pinta
+    // de azul frío, con la misma fuerza que el ámbar de la cálida.
+    const light = window.matchMedia?.("(prefers-color-scheme: light)").matches;
+    tint(d.tone === "white" && light ? COOL_GLOW_RGB : lightRgb(d, v.state));
     glow.style.opacity = String(lvl * 0.85);
     if (pool) pool.style.opacity = String(lvl * 0.8);
     g.dataset.on = String(Boolean(v.state.on));
