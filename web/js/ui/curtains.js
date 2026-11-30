@@ -26,7 +26,14 @@ export function CurtainPositionVisualizer(dev, { large = false } = {}) {
   const sun = el("span", { class: "sun", "aria-hidden": "true" });
   // Sin posición conocida no se dibuja una tela a medias (confundía): solo un signo de pregunta.
   const unknown = el("span", { class: "unknown", "aria-hidden": "true" }, "?");
-  const node = el("div", { class: `window${large ? " lg" : ""}`, dataset: { style } }, sun, ...fabrics, motion, unknown, pct);
+  // Divisiones de la ventana real ('panes'): travesaño horizontal y un vertical en cada paño.
+  const p = dev.panes;
+  const frames = p ? [
+    p.split ? el("span", { class: "mul h", style: { top: `${p.split * 100}%` } }) : null,
+    p.top ? el("span", { class: "mul v", style: { left: `${p.top * 100}%`, top: "5px", height: p.split ? `calc(${p.split * 100}% - 5px)` : "auto", bottom: p.split ? "auto" : "5px" } }) : null,
+    p.bottom && p.split ? el("span", { class: "mul v", style: { left: `${p.bottom * 100}%`, top: `${p.split * 100}%`, bottom: "5px" } }) : null,
+  ].filter(Boolean) : [];
+  const node = el("div", { class: `window${large ? " lg" : ""}`, dataset: p ? { style, panes: "true" } : { style } }, sun, ...frames, ...fabrics, motion, unknown, pct);
   return {
     el: node,
     paint({ open, known, motion: dir, label }) {

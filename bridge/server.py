@@ -248,6 +248,14 @@ def load_config(path: Path) -> dict[str, Any]:
                 dev[key] = _as_int(dev[key], f"'{dev_id}'.{key}")
         if "travel_s" in dev:
             dev["travel_s"] = _as_float(dev["travel_s"], f"'{dev_id}'.travel_s")
+        # 'panes': cómo se divide la ventana de la cortina, solo para el dibujo (fracciones de 0 a 1):
+        # 'split' = altura del travesaño horizontal; 'top' y 'bottom' = dónde va el vertical de cada paño.
+        if "panes" in dev:
+            panes = dev["panes"]
+            if kind != "shade" or not isinstance(panes, dict) or not all(
+                isinstance(panes.get(k), (int, float)) and 0 < panes[k] < 1 for k in panes
+            ) or not set(panes) <= {"split", "top", "bottom"}:
+                raise ConfigError(f"'{dev_id}'.panes debe ser {{\"split\", \"top\", \"bottom\"}} con valores entre 0 y 1, en una cortina")
         # Estado del motor que da el programa (módulo de relés): en alto mientras sube, baja o está parado.
         for key in ("up_feedback", "down_feedback", "stop_feedback"):
             if key in dev:
@@ -565,7 +573,7 @@ class House:
             "has_level": "level" in d,
             "can_press": d["type"] not in ("light", "scene") or "press" in d,
         }
-        for key in ("tone", "style", "plan", "verified", "travel_s", "members", "speakers", "fixtures", "screen"):
+        for key in ("tone", "style", "plan", "verified", "travel_s", "members", "speakers", "fixtures", "screen", "panes"):
             if key in d:
                 info[key] = d[key]
         return info

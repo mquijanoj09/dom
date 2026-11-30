@@ -688,6 +688,11 @@ svg { display: block; }
 @media (prefers-color-scheme: dark) { .window { background: linear-gradient(180deg, #1D2A3D, #2C3D55 60%, #3B3A44); } }
 .window::after { content: ""; position: absolute; left: 50%; top: 5px; bottom: 5px; width: 2px; margin-left: -1px; background: var(--surface-2); opacity: .9; }
 .window .fabric { position: absolute; z-index: 1; background: var(--shade); }
+/* Marcos de la ventana real ('panes'), detrás de la tela. Sin ellos, una sola división al centro. */
+.window[data-panes]::after { display: none; }
+.window .mul { position: absolute; z-index: 0; background: var(--surface-2); opacity: .95; }
+.window .mul.h { left: 5px; right: 5px; height: 3px; margin-top: -1.5px; }
+.window .mul.v { width: 2px; margin-left: -1px; }
 /* Sol detrás de la tela: se descubre al abrir y brilla más cuando la cortina está abierta del todo. */
 .window .sun {
   position: absolute; z-index: 0; top: 14%; right: 16%; width: 34%; aspect-ratio: 1; border-radius: 50%;
