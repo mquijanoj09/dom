@@ -242,10 +242,17 @@ def load_config(path: Path) -> dict[str, Any]:
             if not isinstance(pos, dict):
                 raise ConfigError(f"'{dev_id}': 'plan' debe ser {{\"x\": ..., \"y\": ...}}")
             pos["x"], pos["y"] = _as_float(pos.get("x"), f"'{dev_id}'.plan.x"), _as_float(pos.get("y"), f"'{dev_id}'.plan.y")
-            if "w" in pos:  # ancho de la ventana de una cortina, en metros
-                if kind != "shade" or _as_float(pos["w"], f"'{dev_id}'.plan.w") <= 0:
-                    raise ConfigError(f"'{dev_id}'.plan.w (ancho en metros) solo va en una cortina y debe ser mayor que cero")
+            if "w" in pos:  # ancho de la ventana de una cortina o de la pantalla de una TV, en metros
+                if kind not in ("shade", "tv") or _as_float(pos["w"], f"'{dev_id}'.plan.w") <= 0:
+                    raise ConfigError(f"'{dev_id}'.plan.w (ancho en metros) solo va en una cortina o una TV y debe ser mayor que cero")
                 pos["w"] = float(pos["w"])
+            if "wall" in pos:  # pared donde cuelga una TV: el dibujo queda a lo largo de esa pared
+                if kind != "tv" or pos["wall"] not in ("top", "bottom", "left", "right"):
+                    raise ConfigError(f"'{dev_id}'.plan.wall solo va en una TV y debe ser top, bottom, left o right")
+        # 'screen': un equipo (DirecTV, Blu-ray...) que se ve en la pantalla de otra TV del mismo cuarto.
+        # En el plano queda ubicado con esa TV, sin dibujo propio.
+        if "screen" in dev and (kind != "tv" or not isinstance(dev["screen"], str)):
+            raise ConfigError(f"'{dev_id}'.screen debe ser el id de una TV y solo va en una TV")
         if kind == "scene" and "room" not in dev:
             dev.setdefault("scope", "house")  # un ambiente sin cuarto es de toda la casa (se ve en Inicio)
         for i, spk in enumerate(dev.get("speakers", [])):
@@ -480,7 +487,7 @@ class House:
             "has_level": "level" in d,
             "can_press": d["type"] not in ("light", "scene") or "press" in d,
         }
-        for key in ("tone", "style", "plan", "verified", "travel_s", "members", "speakers", "fixtures"):
+        for key in ("tone", "style", "plan", "verified", "travel_s", "members", "speakers", "fixtures", "screen"):
             if key in d:
                 info[key] = d[key]
         return info

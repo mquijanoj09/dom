@@ -221,6 +221,60 @@ function ceilingSpeakers(dev, points, mode, scope) {
   return nodes.map((n) => n.g);
 }
 
+/**
+ * TV en el plano, vista desde arriba: una pantalla delgada pegada a su pared ('plan.wall'). Encendida, deja
+ * un abanico de luz hacia el cuarto. Tocarla abre el panel de sonido, donde están la TV y sus equipos.
+ * 'plan': centro de la pantalla en metros; 'w': ancho en metros (1.2 si no se dice).
+ */
+function tvNode(dev, S, scope) {
+  const { x: mx, y: my, w: mw = 1.2, wall = "top" } = dev.plan;
+  const vertical = wall === "left" || wall === "right";
+  const len = mw * S;
+  const thick = 9;
+  const cx = mx * S;
+  const cy = my * S;
+  // Hacia dónde mira la pantalla (hacia adentro del cuarto).
+  const dir = { top: [0, 1], bottom: [0, -1], left: [1, 0], right: [-1, 0] }[wall] || [0, 1];
+  const r = vertical
+    ? { x: cx - thick / 2, y: cy - len / 2, width: thick, height: len }
+    : { x: cx - len / 2, y: cy - thick / 2, width: len, height: thick };
+  const reach = Math.max(len * 0.9, 80);
+  const [dx, dy] = dir;
+  const half = len / 2;
+  const ends = vertical ? [[cx, cy - half], [cx, cy + half]] : [[cx - half, cy], [cx + half, cy]];
+  const far = vertical
+    ? [[cx + dx * reach, cy - half * 1.6], [cx + dx * reach, cy + half * 1.6]]
+    : [[cx - half * 1.6, cy + dy * reach], [cx + half * 1.6, cy + dy * reach]];
+  const gid = `vt${++uid}`;
+  // Degradado de la pared hacia el cuarto: opaco junto a la pantalla, transparente al final.
+  const grad = svg("linearGradient", { id: gid, x1: dx < 0 ? 1 : 0, y1: dy < 0 ? 1 : 0, x2: dx > 0 ? 1 : 0, y2: dy > 0 ? 1 : 0 },
+    svg("stop", { offset: "0", class: "viz-tv-beam-0" }), svg("stop", { offset: "1", class: "viz-tv-beam-1" }));
+  const beam = svg("polygon", { points: [ends[0], ends[1], far[1], far[0]].map((p) => p.join(",")).join(" "), fill: `url(#${gid})`, class: "viz-tv-beam" });
+  const title = svg("title", {});
+  const pad = 10;
+  const g = svg("g", {}, title,
+    svg("defs", {}, grad),
+    beam,
+    svg("rect", { x: r.x - pad, y: r.y - pad, width: r.width + pad * 2, height: r.height + pad * 2, rx: 8, class: "focus-ring" }),
+    svg("rect", { ...r, rx: 3, class: "viz-tv" }),
+    svg("rect", { x: r.x + 2, y: r.y + 2, width: r.width - 4, height: r.height - 4, rx: 1.5, class: "viz-tv-screen" }));
+  const act = activateFor(dev);
+  if (act) interactive(g, dev, act);
+  else g.setAttribute("role", "img");
+  const update = () => {
+    const d = live(dev);
+    const v = viewOf(d);
+    g.dataset.on = String(canRead(d, "onOff") && Boolean(v.state.on));
+    const text = describe(d);
+    title.textContent = text;
+    g.setAttribute("aria-label", act ? `${text}. Abre el panel de sonido y TV` : text);
+  };
+  scope.watch(dev.id, update);
+  scope.watch("link", update);
+  update();
+  return { g, box: { x0: r.x - pad, y0: r.y - pad, x1: r.x + r.width + pad, y1: r.y + r.height + pad } };
+}
+
 // --- vistas ------------------------------------------------------------------------
 
 function schematic(room, scope) {
@@ -331,6 +385,14 @@ function floorPlan(room, scope) {
   const unplaced = [];
   for (const d of room.devices) {
     if (d.type === "sensor") continue;
+    // Un equipo que se ve en la pantalla de otra TV del cuarto (DirecTV, Blu-ray...) queda ubicado con ella.
+    if (d.type === "tv" && d.screen && room.devices.some((t) => t.id === d.screen && t.plan)) continue;
+    if (d.type === "tv" && d.plan && !d.speakers?.length) {
+      const { g, box: b } = tvNode(d, S, scope);
+      front.append(g);
+      groups.push([d, "tv", [b]]);
+      continue;
+    }
     if (d.type === "audio" || d.type === "tv") {
       // El sonido se ubica por sus parlantes; si no están, en la posición del equipo.
       const points = (d.speakers?.length ? d.speakers : d.plan ? [d.plan] : []).map((p) => ({ x: p.x * S, y: p.y * S }));

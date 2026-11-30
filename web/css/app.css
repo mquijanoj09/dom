@@ -128,9 +128,11 @@ svg { display: block; }
 .topbar {
   position: sticky; top: 0; z-index: 20;
   display: flex; align-items: center; gap: var(--s3);
+  /* Un respiro bajo la barra de estado: iOS difumina y apaga la franja que queda justo debajo de la hora y la batería,
+     y el título y el selector 2D/3D, pegados a ella, se veían borrosos. */
   min-height: 56px; margin: 0 calc(-1 * max(var(--gutter), env(safe-area-inset-left)));
-  padding: env(safe-area-inset-top) max(var(--gutter), env(safe-area-inset-right)) 0 max(var(--gutter), env(safe-area-inset-left));
-  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  padding: calc(env(safe-area-inset-top) + var(--s5)) max(var(--gutter), env(safe-area-inset-right)) var(--s2) max(var(--gutter), env(safe-area-inset-left));
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
   -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px);
   border-bottom: 1px solid transparent;
   transition: border-color var(--d) var(--ease);
@@ -497,6 +499,14 @@ svg { display: block; }
 .viz-label.light.tone-color { fill: var(--tone-color); }
 .viz-label.audio { fill: var(--audio); }
 .viz-label.shade { fill: var(--shade); }
+.viz-label.tv { fill: var(--audio); }
+.viz-tv { fill: var(--ink); opacity: .85; }
+.viz-tv-screen { fill: var(--ink-2); transition: fill var(--d) var(--ease); }
+.viz-node[data-on="true"] .viz-tv-screen { fill: var(--audio); }
+.viz-tv-beam { opacity: 0; transition: opacity var(--d-slow) var(--ease); pointer-events: none; }
+.viz-node[data-on="true"] .viz-tv-beam { opacity: 1; }
+.viz-tv-beam-0 { stop-color: var(--audio); stop-opacity: .32; }
+.viz-tv-beam-1 { stop-color: var(--audio); stop-opacity: 0; }
 .viz.is-plan .viz-bulb { stroke-width: 3; }
 @media (prefers-color-scheme: dark) {
   .viz-sky-0 { stop-color: #1C2A3E; } .viz-sky-1 { stop-color: #3A3646; }
